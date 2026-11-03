@@ -115,9 +115,9 @@ BODY = '''<header class="top hx"><div class="wrap">
     <div class="aud3-t">
       <span class="hand">Audit offert</span><h2 class="h2 aud-h">Mon outil préféré (offert) pour transformer ton management</h2>
       <div class="aud3-o">
-        <a class="ao ex" href="''' + AUDIT + '''"><span class="ao-k">⚡ Version express · 3 min</span><b>Mon profil en 3 minutes</b>
+        <a class="ao ex" href="''' + AUDIT + '''"><span class="ao-k">Version express · 3 min</span><b>Mon profil en 3 minutes</b>
           <span class="ao-t">Ton <strong>style dominant</strong> et ton <strong>point de vigilance</strong>.</span><span class="ao-c">Commencer →</span></a>
-        <a class="ao co" href="''' + AUDIT + '''"><span class="ao-k">✦ Audit complet · 10 min</span><b>Mon analyse détaillée</b>
+        <a class="ao co" href="''' + AUDIT + '''"><span class="ao-k">Audit complet · 10 min</span><b>Mon analyse détaillée</b>
           <span class="ao-t">Radar de maturité et <strong>plan d’action sur 3 semaines</strong>.</span><span class="ao-c">Commencer →</span></a>
       </div>
     </div>
@@ -192,7 +192,7 @@ BODY = '''<header class="top hx"><div class="wrap">
     <p>Après plus de 12 ans à manager des équipes, j’ai eu un jour une envie folle : accompagner des managers ! Parce que les concepts théoriques des livres de management, c’est bien 2 secondes, mais la réalité est beaucoup plus complexe…</p>
     <p><b>Mes managers chouchous :</b> les experts qu’on vient de nommer managers. Ceux qui étaient les meilleurs dans leur métier et à qui personne n’a jamais appris à manager une équipe.</p>
     <p>Je m’attaque à des sujets qui font peur : recadrer un collaborateur, poser sa posture, animer une réunion qui sert vraiment à quelque chose, déléguer sans perdre le contrôle. Et je les rends accessibles, actionnables, humains.</p>
-    <p class="ab-sign">Parce qu’on ne naît pas manager. Ça s’apprend. Et c’est exactement ce que je suis là pour faire. 💚</p></div>
+    <p class="ab-sign">Parce qu’on ne naît pas manager. Ça s’apprend. Et c’est exactement ce que je suis là pour faire.</p></div>
 </div>
 <div class="wrap"><div class="why2">
   <div class="why2-a"><span class="hand">Pourquoi je peux te former ?</span>

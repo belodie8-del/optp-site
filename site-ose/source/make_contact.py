@@ -22,7 +22,7 @@ BODY = '''<header class="top hx"><div class="wrap">
     <h1>Tu as des questions ou <em>un projet en tête ?</em></h1>
     <p class="lede">Une question sur les formations, besoin d’y voir plus clair ou envie d’échanger autour d’un sujet management ?</p>
     <p class="kch-s">Remplis le formulaire juste en dessous et raconte-moi ton besoin, je te répondrai avec plaisir.</p></div>
-  <div class="kch-v"><img src="''' + ARCH_T + '''" alt="Élodie Boyer" width="420" height="540"><p class="kch-bub">Travaillons ensemble 💚</p></div>
+  <div class="kch-v"><img src="''' + ARCH_T + '''" alt="Élodie Boyer" width="420" height="540"><p class="kch-bub">Travaillons ensemble</p></div>
 </div></section>
 
 <section class="room kcc" id="ecrire"><div class="wrap kcg">

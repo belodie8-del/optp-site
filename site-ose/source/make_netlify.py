@@ -90,7 +90,7 @@ def merci(s):
     <p class="kch-s">En attendant, tu peux faire l’audit offert ou découvrir les formations.</p>
     <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn rdvbtn" href="https://auditmanagerial.oseprendretaplace.fr/">Faire l’audit offert</a>
       <a class="btn" href="/formations" style="background:#fff;color:var(--pine);border:2px solid var(--line)">Voir les formations</a></p></div>
-  <div class="kch-v"><img src="''' + re.search(r'<div class="kch-v"><img src="([^"]+)"', s).group(1) + '''" alt="Élodie Boyer" width="420" height="540"><p class="kch-bub">À très vite 💚</p></div>
+  <div class="kch-v"><img src="''' + re.search(r'<div class="kch-v"><img src="([^"]+)"', s).group(1) + '''" alt="Élodie Boyer" width="420" height="540"><p class="kch-bub">À très vite</p></div>
 </div></section>
 </main>''' + s[b + len('</main>'):].replace("var f=document.getElementById('kf');", "var f=document.getElementById('kf');if(!f)return;")
 
