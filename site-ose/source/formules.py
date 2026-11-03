@@ -2,7 +2,7 @@
 name kept just under it, and a "Par où commencer ?" chooser on the formations page. Applied to built pages, after anim.py:
     python3 formules.py formations-test.html accueil-A.html accueil-test.html
 The 3-module offers are "parcours", as on the home page ("pack" is the Winter Pack's word)."""
-import sys
+import re, sys
 
 POC = '''<section class="room mint" id="par-ou-commencer"><div class="wrap">
   <div class="ctr"><span class="hand">Trouve ta formule</span><h2 class="h2">Par où commencer ?</h2>
@@ -50,6 +50,11 @@ CSS_FORMATIONS = '''
 CSS_PROGRAMME = '''
 .mdg-n{opacity:.85;}
 @media (max-width:560px){.mdg-t .mdg-n{display:block;font-size:14px;}.mdg-s{display:none;}}
+'''
+CSS_HOME_CTA = '''
+.eq-cta{display:flex;justify-content:center;margin-top:40px;}
+.eq-cta .btn{width:auto;padding-inline:34px;}
+.eq-cta + .eq-more{margin-top:18px;}
 '''
 CSS_HOME = '''
 /* home: offers titled by situation, own name underneath */
@@ -107,7 +112,18 @@ def home(s):
     s = _rep(s, 'formations">Découvrir la formation', 'formations#parcours-complet">Découvrir la formation')
     s = _rep(s, 'formations">Voir le détail des deux parcours',
              'formations#par-ou-commencer">Pas sûr·e de ta formule ? Trouve-la en 1 clic')
-    return _css(s, CSS_HOME)
+    return home_cta(_css(s, CSS_HOME))
+
+def home_cta(s):
+    """Clear buttons from the home page to the formations page: all the offers, and the detail of the 6 modules."""
+    form = re.search(r'href="([^"#]*formations)#parcours-complet"', s).group(1)
+    s = _rep(s, '<p class="eq-more">',
+             '<div class="eq-cta"><a class="btn rdvbtn" href="%s">Découvrir toutes les formules <span aria-hidden="true">→</span></a></div>\n  '
+             '<p class="eq-more">' % form)
+    s = _rep(s, '</ol>\n  <div class="kit2">',
+             '</ol>\n  <div class="eq-cta"><a class="btn soft" href="%s#programme">Voir le détail des 6 modules <span aria-hidden="true">→</span></a></div>\n'
+             '  <div class="kit2">' % form)
+    return _css(s, CSS_HOME_CTA)
 
 if __name__ == '__main__':
     for path in sys.argv[1:]:
