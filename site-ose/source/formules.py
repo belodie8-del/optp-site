@@ -77,8 +77,28 @@ def programme(s):
              '<p class="mdg-t gb">Modules 4 à 6 · <b>Management d’équipe</b><span class="mdg-n"><span class="mdg-s"> · </span>Booste ton équipe</span></p>')
     return _css(s, CSS_PROGRAMME)
 
+FAQ_PRISE_DE_POSTE = ('<details class="fq"><summary>Cette formation convient-elle à un nouveau manager en prise de poste ?</summary>'
+    '<div class="fq-a"><p>Oui. Le premier module, RESET, est pensé pour la prise de poste : il pose ce qu’on attend vraiment de toi '
+    'maintenant que tu as ce titre, avec le Mémo des Premières Semaines pour tes débuts. Tu le retrouves dans Ose Prendre Ta Place '
+    'et dans le parcours Posture de manager (Incarne ta posture).</p></div></details>')
+CSS_SEO_TEXTS = '''
+.fh-sub{margin:14px 0 0;font-weight:800;font-size:clamp(17px,1.5vw,19px);line-height:1.45;color:var(--pine);max-width:46ch;}
+.fh-sub + .lede{margin-top:14px;}
+'''
+
+def seo_texts(s):
+    """The words the target types in Google (prise de poste, nouveau manager, passer de collaborateur à manager), added
+    without touching the H1, the prices, the offer names or the sales copy."""
+    s = _rep(s, '<em>Moi si.</em></h1>\n',
+             '<em>Moi si.</em></h1>\n    <p class="fh-sub">Formation au management avec coaching individuel, pour celles et ceux qui passent de collaborateur à manager.</p>\n')
+    s = _rep(s, '<p class="sub">Que tu le sois depuis quelques semaines ou depuis plusieurs années.</p>',
+             '<p class="sub">Que tu sois nouveau manager, en pleine prise de poste depuis quelques semaines, ou que tu le sois depuis plusieurs années.</p>')
+    s = _rep(s, 'C’est exactement ce qu’on fait ensemble.</p></div></details>',
+             'C’est exactement ce qu’on fait ensemble.</p></div></details>' + FAQ_PRISE_DE_POSTE)
+    return _css(s, CSS_SEO_TEXTS)
+
 def formations(s):
-    s = programme(s)
+    s = seo_texts(programme(s))
     s = _rep(s, '<section class="room" id="offres">', POC + '<section class="room" id="offres">')
     s = _rep(s, 'href="#offres">Découvrir les formules', 'href="#par-ou-commencer">Découvrir les formules')
     s = _rep(s, '<article class="oc"><div class="oc-a"><span class="trk-k">Ose Prendre Ta Place</span><h3>C’est la transformation complète !</h3>',

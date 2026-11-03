@@ -38,33 +38,32 @@ def faq(page_html, url, skip=()):
             qa.append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
     return {'@type': 'FAQPage', '@id': url + '#faq', 'url': url, 'inLanguage': 'fr-FR', 'mainEntity': qa}
 
-def _course(name, alt, anchor, desc, price, modules):
-    return {'@type': 'Course', 'name': name, 'alternateName': alt, 'description': desc, 'url': MAIN + 'formations#' + anchor, 'inLanguage': 'fr',
-            'provider': {'@id': ORG_ID}, 'coursePrerequisites': 'Aucun',
-            'syllabusSections': [{'@type': 'Syllabus', 'name': m} for m in modules],
-            'offers': {'@type': 'Offer', 'price': price, 'priceCurrency': 'EUR', 'category': 'Paid', 'url': MAIN + 'formations#offres'},
-            'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'instructor': {'@id': PERSON_ID}}}
-
-COURSES = [
-    _course('Ose Prendre Ta Place', 'Parcours complet', 'parcours-complet',
-            'Formation en management en ligne : 6 modules et 6 séances de coaching individuel avec Élodie Boyer, sur 12 semaines, '
-            'avec un groupe WhatsApp privé et des lives réservés aux managers du programme.', '1497',
-            ['RESET', 'La Lecture d’Équipe', 'Posture & Crédibilité', 'Courage & Influence', 'L’Alliance Individuelle', 'Le Collectif']),
-    _course('Incarne ta posture', 'Posture de manager', 'posture-de-manager',
-            'Parcours de 3 modules pour les managers qui viennent de prendre leur poste ou qui ont encore l’impression de faire semblant : construire sa posture de manager, avec 3 séances de coaching individuel avec Élodie Boyer.', '897',
-            ['RESET', 'La Lecture d’Équipe', 'Posture & Crédibilité']),
-    _course('Booste ton équipe', 'Management d’équipe', 'management-equipe',
-            'Parcours de 3 modules pour les managers dont l’équipe n’avance pas comme ils veulent : agir concrètement sur son management individuel et collectif, avec 3 séances de coaching '
-            'individuel avec Élodie Boyer.', '897',
-            ['Courage & Influence', 'L’Alliance Individuelle', 'Le Collectif']),
-]
+# Course markup for the formations page, as written by Élodie (one Course, the 3 offers)
+COURSE_LD = '''<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Ose Prendre Ta Place",
+  "description": "Formation au management avec coaching individuel, pour ceux qui passent de collaborateur à manager.",
+  "inLanguage": "fr-FR",
+  "provider": {"@type":"Organization","name":"EB Formation Consulting"},
+  "instructor": {"@type":"Person","name":"Élodie Boyer","jobTitle":"Formatrice en management"},
+  "hasCourseInstance": [{"@type":"CourseInstance","courseMode":"online","courseWorkload":"P12W"}],
+  "offers": [
+    {"@type":"Offer","name":"Incarne Ta Posture","price":"897","priceCurrency":"EUR","category":"Paid"},
+    {"@type":"Offer","name":"Booste Ton Équipe","price":"897","priceCurrency":"EUR","category":"Paid"},
+    {"@type":"Offer","name":"Ose Prendre Ta Place","price":"1497","priceCurrency":"EUR","category":"Paid"}
+  ]
+}
+</script>
+'''
 
 def main_ld(path, page_html):
     """JSON-LD for a page of the main site."""
     url = MAIN + path
     nodes = [SITE, ORG, PERSON]
     if path == 'formations':
-        nodes += COURSES + [faq(page_html, url, skip=('Ce que tu vas travailler',))]
+        return ld(*nodes, faq(page_html, url, skip=('Ce que tu vas travailler',))) + COURSE_LD
     return ld(*nodes)
 
 WP_TOOLS = ['L’entretien de parcours professionnel', 'L’entretien annuel', 'La réunion d’équipe', 'La trame du OTO',
