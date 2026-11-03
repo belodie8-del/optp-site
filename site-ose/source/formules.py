@@ -54,7 +54,6 @@ CSS_PROGRAMME = '''
 CSS_HOME_CTA = '''
 .eq-cta{display:flex;justify-content:center;margin-top:40px;}
 .eq-cta .btn{width:auto;padding-inline:34px;}
-.eq-cta + .eq-more{margin-top:18px;}
 '''
 CSS_HOME = '''
 /* home: offers titled by situation, own name underneath */
@@ -100,7 +99,7 @@ def formations(s):
                  ('de suivre un pack sur 6 semaines', 'de suivre un parcours de 3 modules sur 6 semaines')]:
         s = _rep(s, a, b)
     s = _rep(s, 'Les packs et Ose Prendre Ta Place', 'Les parcours de 3 modules et Ose Prendre Ta Place', 2)
-    return _css(s, CSS_FORMATIONS)
+    return nav(_css(s, CSS_FORMATIONS))
 
 def home(s):
     s = _rep(s, '<article class="trk"><span class="trk-k">3 modules</span><h3>Incarne ta posture</h3>',
@@ -112,16 +111,21 @@ def home(s):
     s = _rep(s, 'formations">Découvrir la formation', 'formations#parcours-complet">Découvrir la formation')
     s = _rep(s, 'formations">Voir le détail des deux parcours',
              'formations#par-ou-commencer">Pas sûr·e de ta formule ? Trouve-la en 1 clic')
-    return home_cta(_css(s, CSS_HOME))
+    return nav(home_cta(_css(s, CSS_HOME)))
+
+def nav(s):
+    """The menu's "Les formations" always opens the formations page at its top."""
+    if 'href="#offres" aria-current="page">Les formations</a>' in s:
+        return _rep(s, 'href="#offres" aria-current="page">Les formations</a>', 'href="#top" aria-current="page">Les formations</a>')
+    form = re.search(r'href="([^"#]*formations)#parcours-complet"', s).group(1)
+    return _rep(s, '<nav class="nav" aria-label="Menu"><a href="#formations">Les formations</a>',
+                '<nav class="nav" aria-label="Menu"><a href="%s">Les formations</a>' % form)
 
 def home_cta(s):
-    """Clear buttons from the home page to the formations page: all the offers, and the detail of the 6 modules."""
+    """A clear button from the home programme to the detail of the 6 modules on the formations page."""
     form = re.search(r'href="([^"#]*formations)#parcours-complet"', s).group(1)
-    s = _rep(s, '<p class="eq-more">',
-             '<div class="eq-cta"><a class="btn rdvbtn" href="%s">Découvrir toutes les formules <span aria-hidden="true">→</span></a></div>\n  '
-             '<p class="eq-more">' % form)
     s = _rep(s, '</ol>\n  <div class="kit2">',
-             '</ol>\n  <div class="eq-cta"><a class="btn soft" href="%s#programme">Voir le détail des 6 modules <span aria-hidden="true">→</span></a></div>\n'
+             '</ol>\n  <div class="eq-cta"><a class="btn rdvbtn" href="%s#programme">Voir le détail des 6 modules <span aria-hidden="true">→</span></a></div>\n'
              '  <div class="kit2">' % form)
     return _css(s, CSS_HOME_CTA)
 
