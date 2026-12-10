@@ -5,7 +5,7 @@ OUT = '/tmp/claude-0/-home-user-optp-site/1386eaca-821b-50a5-926e-8bdc38c36a33/s
 PAGES = [
  ('netlify', '1 · Régler Netlify', 'oseprendretaplace-formation.netlify.app',
   ['Netlify → ton site <b>oseprendretaplace-formation</b> → « Domain management ». Sur les lignes <b>oseprendretaplace.fr</b> et <b>www.oseprendretaplace.fr</b> : « Options » → « Remove domain ». Tu n’en as plus besoin, et l’adresse netlify.app reste ainsi l’adresse du site.',
-   'Ouvre <b>https://oseprendretaplace-formation.netlify.app/contact</b> et envoie-toi un message de test.',
+   'Ouvre <b>https://oseprendretaplace.fr/contact</b> et envoie-toi un message de test.',
    'Netlify → « Forms » : le message doit apparaître. S’il n’apparaît pas, clique sur « Enable form detection », puis redépose le ZIP (étape 4).',
    'Forms → « Form notifications » → « Add notification » → « Email notification » : mets <b>contact@oseprendretaplace.fr</b> pour recevoir chaque message.'],
   []),
@@ -19,7 +19,7 @@ PAGES = [
   [('Page d’accueil', 'www.oseprendretaplace.fr → nouveau site', 'redirection-accueil.html'),
    ('Page de vente (les formations)', 'www.oseprendretaplace.fr/formations → nouveau site', 'redirection-formations.html'),
    ('Page de contact', 'www.oseprendretaplace.fr/contact → nouveau site', 'redirection-contact.html')]),
- ('blog', '3 · Le blog (reste sur Systeme.io)', 'oseprendretaplace.systeme.io/leblogose',
+ ('blog', '3 · Le blog (reste sur Systeme.io)', 'www.oseprendretaplace.fr/blog',
   ['Pas de redirection sur le blog : il reste sur Systeme.io pour que tes nouveaux articles s’ajoutent tout seuls.',
    'Ouvre la mise en page du blog et garde l’élément « liste des articles ». Supprime les autres sections.',
    'Au-dessus de la liste, ajoute un élément « Code HTML » avec le bloc 1. Sous la liste, un second élément « Code HTML » avec le bloc 2.'],

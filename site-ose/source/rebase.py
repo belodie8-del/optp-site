@@ -1,5 +1,5 @@
 """Replaces the @@SITE@@ placeholder of the generated pages with the public address of the new site (site_base.txt, no trailing slash).
-Today: https://oseprendretaplace-formation.netlify.app. If the site later moves to its own domain, change that one line and rebuild."""
+Today: https://oseprendretaplace.fr (until 10 Dec 2026: https://oseprendretaplace-formation.netlify.app). To change it, edit that one line and rebuild."""
 import glob
 BASE = open('site_base.txt', encoding='utf-8').read().strip().rstrip('/')
 n = 0

@@ -5,7 +5,7 @@ import json, re, html as H, datetime
 
 MAIN = open(__file__.rsplit('/', 1)[0] + '/site_base.txt', encoding='utf-8').read().strip().rstrip('/') + '/'
 WP = 'https://winterpack.oseprendretaplace.fr/'
-BLOG = 'https://oseprendretaplace.systeme.io/leblogose'
+BLOG = 'https://www.oseprendretaplace.fr/blog'
 AUDIT = 'https://auditmanagerial.oseprendretaplace.fr/'
 LINKEDIN = 'https://www.linkedin.com/in/elodie-boyer-299891143/'
 INSTA = 'https://www.instagram.com/elodie_boyer_off_management/'

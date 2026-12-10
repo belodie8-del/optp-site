@@ -20,7 +20,7 @@ ENV = 'data:image/svg+xml;base64,' + base64.b64encode(news.encode()).decode()
 
 AUDIT = 'https://auditmanagerial.oseprendretaplace.fr/'
 FORM = '@@SITE@@/formations'
-BLOG = 'https://oseprendretaplace.systeme.io/leblogose'
+BLOG = 'https://www.oseprendretaplace.fr/blog'
 CONTACT = '@@SITE@@/contact'
 RDV = 'https://calendly.com/eb-formationconsulting/30min'
 WPK = 'https://winterpack.oseprendretaplace.fr/'
@@ -64,8 +64,8 @@ AVIS = [
  ("J’avais l’habitude de manager tout le monde de la même façon pendant des années. La matrice me permet aujourd’hui de savoir manager toutes les personnalités de mon équipe ! Les vidéos ne sont pas de la grande théorie déconnectée de la réalité, bien au contraire. Merci Élodie pour ces prises de conscience.", "Mégane J.", "Manager d’agence", False),
  ("J’ai suivi la formation digitale et j’ai été très agréablement surpris par la qualité du contenu ! Des outils concrets pour évoluer dans le domaine du management ! Merci à Élodie pour ces précieux conseils !", "Adrien S.", "Responsable Commercial", True),
 ]
-POST_URLS = ['https://oseprendretaplace.systeme.io/leblogose/sachet-bonbons-management', 'https://oseprendretaplace.systeme.io/leblogose/annoncer-une-decision-difficile',
-             'https://oseprendretaplace.systeme.io/leblogose/solitude-du-manager', 'https://oseprendretaplace.systeme.io/leblogose/manager-la-gen-z']
+POST_URLS = ['https://www.oseprendretaplace.fr/blog/sachet-bonbons-management', 'https://www.oseprendretaplace.fr/blog/annoncer-une-decision-difficile',
+             'https://www.oseprendretaplace.fr/blog/solitude-du-manager', 'https://www.oseprendretaplace.fr/blog/manager-la-gen-z']
 POSTS = ['Ce que 82 000 abonnés et des sachets de bonbons m’ont appris sur le management',
          '« Ils ont décidé que... » : le réflexe toxique du manager',
          'Tu te souviens de la dernière fois que tu as déjeuné avec ton équipe ?',

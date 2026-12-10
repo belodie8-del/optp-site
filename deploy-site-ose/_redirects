@@ -1,3 +1,6 @@
+# The Netlify address sends visitors and Google to oseprendretaplace.fr
+https://oseprendretaplace-formation.netlify.app/* https://oseprendretaplace.fr/:splat      301!
+http://oseprendretaplace-formation.netlify.app/* https://oseprendretaplace.fr/:splat      301!
 # Pages of the new site
 /accueil                         /index.html                              200
 /formations                      /formations.html                         200
@@ -6,7 +9,7 @@
 /conditions-utilisation          /conditions-utilisation.html             200
 /politique-cookies               /politique-cookies.html                  200
 /merci                           /merci.html                              200
-# Blog on Systeme.io
-/blog                            https://oseprendretaplace.systeme.io/leblogose 301
+# Blog on Systeme.io, at www
+/blog                            https://www.oseprendretaplace.fr/blog 301
 # Everything else (payment, thank-you pages, member area, …) is on Systeme.io, at www
 /*                               https://www.oseprendretaplace.fr/:splat  301

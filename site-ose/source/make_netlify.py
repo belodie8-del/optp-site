@@ -1,4 +1,4 @@
-"""Whole new site for Netlify, served at the address of site_base.txt (today oseprendretaplace-formation.netlify.app): our pages
+"""Whole new site for Netlify, served at the address of site_base.txt (today https://oseprendretaplace.fr): our pages
 as static files, images as files, the contact form through Netlify Forms. www.oseprendretaplace.fr stays on Systeme.io (payment,
 thank-you pages, member area): every other path is sent there, and the 3 old Systeme.io site pages send visitors here (header snippets).
 Output: /home/user/optp-site/deploy-site-ose/, site-ose-netlify.zip and the snippets in site-ose/systemeio/."""
@@ -10,7 +10,8 @@ ZIP = R + 'site-ose-netlify.zip'
 BASE = open('site_base.txt', encoding='utf-8').read().strip().rstrip('/')
 SITE = BASE + '/'
 SIO = 'https://www.oseprendretaplace.fr'   # stays on Systeme.io
-BLOG = 'https://oseprendretaplace.systeme.io/leblogose'
+NETLIFY = 'oseprendretaplace-formation.netlify.app'   # the project's own Netlify address, sent to BASE
+BLOG = 'https://www.oseprendretaplace.fr/blog'
 OWN = ['accueil', 'formations', 'contact', 'politique-de-confidentialite', 'conditions-utilisation', 'politique-cookies']
 PAGES = [  # output file, source, path, title, description
  ('index.html', 'accueil-A.html', '', 'Formation management en ligne · Élodie Boyer · Ose prendre ta place',
@@ -101,8 +102,11 @@ open(OUT + 'merci.html', 'w', encoding='utf-8').write(build('contact-test.html',
 rules = [('/accueil', '/index.html', 200)] + [('/' + p, '/%s.html' % p, 200) for p in OWN[1:] + ['merci']] + [
          ('/blog', BLOG, 301), ('/*', SIO + '/:splat', 301)]
 open(OUT + '_redirects', 'w').write(
+    ('# The Netlify address sends visitors and Google to oseprendretaplace.fr\n' +
+     ''.join('%-48s %-40s %s\n' % (sch + '://' + NETLIFY + '/*', SITE + ':splat', '301!') for sch in ('https', 'http'))
+     if NETLIFY not in BASE else '') +
     '# Pages of the new site\n' + ''.join('%-32s %-40s %d\n' % r for r in rules[:-2]) +
-    '# Blog on Systeme.io\n' + '%-32s %-40s %d\n' % rules[-2] +
+    '# Blog on Systeme.io, at www\n' + '%-32s %-40s %d\n' % rules[-2] +
     '# Everything else (payment, thank-you pages, member area, …) is on Systeme.io, at www\n' + '%-32s %-40s %d\n' % rules[-1])
 open(OUT + '_headers', 'w').write('/img/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 open(OUT + 'robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % SITE)

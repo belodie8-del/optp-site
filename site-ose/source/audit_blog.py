@@ -8,7 +8,7 @@ import base64, re, sys
 AUDIT = 'https://auditmanagerial.oseprendretaplace.fr/'
 RAP = '/home/user/optp-site/site-ose/images/rapport/'
 HOSTED = {'r-p2': 'a71fdef0e4da', 'r-p3': '0ab6365ff618', 'r-p1': '08976028fd28'}   # sha1-12 names on the Netlify site
-SITE_IMG = 'https://oseprendretaplace-formation.netlify.app/img/%s.jpg'
+SITE_IMG = 'https://oseprendretaplace.fr/img/%s.jpg'
 
 def card(src):
     return ('<div class="as"><div class="aud3 bl-aud">\n'
