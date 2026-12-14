@@ -106,11 +106,9 @@ main = '''<main id="top">
   <div class="eh-t"><span class="hand">Pour les entreprises</span>
     <h1>Vos managers ont été promus pour leur expertise. <em>Je les forme à manager.</em></h1>
     <p class="eh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
-    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn eh-gh" href="#programmes">Voir les programmes</a></div>
-    <div class="eh-me"><img src="''' + arch + '''" alt="Élodie Boyer" width="72" height="72"><span><b>Élodie Boyer</b>Formatrice en management · +10 ans de terrain RH et management</span></div></div>
+    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div></div>
   <div class="eh-l"><p class="eh-lk">Ils m’ont confié leurs managers</p><ul class="eh-g">''' + tiles + '''</ul></div>
-</div>
-<div class="wrap"><ul class="eh-s"><li><b>300</b>managers formés</li><li><b>Sur site</b>dans vos locaux</li><li><b>12</b>participants max</li><li><b>OPCO</b>financement possible</li></ul></div></section>
+</div></section>
 
 <section class="room mint" id="offres"><div class="wrap">
   <div class="ctr"><span class="hand">Travailler ensemble</span><h2 class="h2">3 façons d’accompagner vos managers</h2>
@@ -164,7 +162,7 @@ ection class="room peach" id="etapes"><div class="wrap">
 
 CSS = '''
 /* entreprises (test) */
-.ent-hero{background:var(--pine);color:#fff;padding-block:clamp(56px,7vw,96px) 0;position:relative;overflow:hidden;}
+.ent-hero{background:var(--pine);color:#fff;padding-block:clamp(56px,7vw,96px);position:relative;overflow:hidden;}
 .ent-hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:rgba(255,255,255,.05);}
 .eh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;position:relative;}
 .eh .hand{color:var(--ember);}
