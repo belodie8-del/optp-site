@@ -109,11 +109,76 @@ def prog_card(title, dur, public, objs):
 programmes = ''.join('<div class="prg-g"><p class="prg-gt">%s</p><div class="prg">%s</div></div>' % (g, ''.join(prog_card(*p) for p in ps))
                      for g, ps in PROGRAMMES)
 
-AUDIT_STEPS = [('Cadrage', 'Nous fixons le cap.', 'Avec la direction ou les RH : vos objectifs, le périmètre, les managers concernés.'),
-               ('Questionnaire', 'Chaque manager répond.', 'Un questionnaire en ligne : style dominant, radar de maturité, points de vigilance.'),
-               ('Entretiens', 'J’écoute le terrain.', 'Des entretiens avec une partie des managers et de leurs collaborateurs.'),
-               ('Rapport', 'Je vous montre ce que je vois.', 'Les forces, les points de vigilance et les priorités de votre management.'),
-               ('Plan d’action', 'Nous décidons de la suite.', 'Une restitution, puis un plan d’action : formation sur mesure, ateliers, outils.')]
+# « Comment se déroule l’audit » (proposition C, chosen by Élodie): the steps, each with what it brings the company, and
+# an example of the company report, built on the vocabulary of her audit tool (4 styles, maturity on 6 themes, zone de
+# vigilance, priorities). All the figures in the report are fictitious and labelled as such.
+AUDIT_STEPS = [
+    ('Cadrage', 'Nous fixons le cap.', 'Avec la direction ou les RH : vos objectifs, le périmètre, les managers concernés.',
+     'L’audit répond à vos questions, pas à une grille toute faite.'),
+    ('Questionnaire', 'Chaque manager répond.', 'Un questionnaire en ligne, fait de situations concrètes. Il révèle le style de chaque manager et sa maturité sur 6 thèmes.',
+     'Des mesures, pas des impressions. Et chaque manager reçoit son propre rapport.'),
+    ('Entretiens', 'J’écoute le terrain.', 'Des entretiens avec une partie des managers et de leurs collaborateurs.',
+     'Le questionnaire dit quoi. Le terrain dit pourquoi.'),
+    ('Rapport', 'Je vous montre ce que je vois.', 'La maturité de votre management, thème par thème, les styles de vos managers et vos zones de vigilance.',
+     'Vous savez enfin où agir en premier.'),
+    ('Plan d’action', 'Nous décidons de la suite.', 'Une restitution, puis un plan d’action : formation sur mesure, ateliers, outils.',
+     'Vous investissez là où c’est utile.'),
+]
+THEMES = [('Adapter son style', 60), ('Communication', 52), ('Posture & crédibilité', 49), ('Relation & feedback', 72),
+          ('Cohésion d’équipe', 68), ('Conduire le changement', 41)]
+STYLES = [('Le Coach', 5, 'var(--pine)'), ('L’Architecte', 4, 'var(--teal)'), ('Le Partenaire', 2, 'var(--ember)'), ('Le Mentor', 1, '#FFCFA3')]
+
+def radar():
+    import math
+    cx, cy, R = 160, 118, 72
+    def pt(k, r):
+        a = math.radians(-90 + 60 * k)
+        return cx + r * math.cos(a), cy + r * math.sin(a)
+    poly = lambda rs: ' '.join('%.1f,%.1f' % pt(k, r) for k, r in enumerate(rs))
+    g = ''.join('<polygon points="%s"/>' % poly([R * f] * 6) for f in (1 / 3, 2 / 3, 1))
+    g += ''.join('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f"/>' % ((cx, cy) + pt(k, R)) for k in range(6))
+    vals = [R * v / 100 for _, v in THEMES]
+    dots = ''.join('<circle cx="%.1f" cy="%.1f" r="3.2"/>' % pt(k, r) for k, r in enumerate(vals))
+    labels = ''
+    for k, (name, v) in enumerate(THEMES):
+        x, y = pt(k, R + 14)
+        lines = name.split(' ', 1)
+        anchor = 'middle' if k in (0, 3) else ('start' if k in (1, 2) else 'end')
+        y0 = {0: y - 14 * (len(lines) - 1), 3: y + 10}.get(k, y + 4 - 7 * (len(lines) - 1))
+        labels += '<text x="%.1f" y="%.1f" text-anchor="%s">%s</text>' % (x, y0, anchor, ''.join(
+            '<tspan x="%.1f" dy="%d">%s</tspan>' % (x, 0 if i == 0 else 14, l) for i, l in enumerate(lines)))
+    return ('<svg class="au-rd" viewBox="0 0 320 236" role="img" aria-label="Radar de maturité, exemple"><g class="au-rg">%s</g>'
+            '<polygon class="au-rv" points="%s"/><g class="au-rp">%s</g><g class="au-rl">%s</g></svg>') % (g, poly(vals), dots, labels)
+
+def audit_block():
+    mean = sum(v for _, v in THEMES) // len(THEMES)
+    best = max(THEMES, key=lambda t: t[1])
+    prio = sorted(THEMES, key=lambda t: t[1])[:3]
+    total = sum(n for _, n, _ in STYLES)
+    steps_html = ''.join('<li><span class="au-n">%d</span><div><span class="au-k">%s</span><h4>%s</h4><p>%s</p><p class="au-w">%s</p></div></li>'
+                         % (i + 1, k, h, d, w) for i, (k, h, d, w) in enumerate(AUDIT_STEPS))
+    doc = ('<div class="au-d"><div class="au-dh"><div><span class="au-o">Audit managérial · rapport entreprise</span>'
+           '<b>Votre management, en un coup d’œil</b></div><span class="au-ex">Exemple</span></div>'
+           '<div class="au-kp"><div class="au-kt big"><b>%d<small>/100</small></b><span>Maturité moyenne de vos managers</span></div>' % mean +
+           '<div class="au-kt ok"><span class="au-tg">Point fort</span><b>%s</b><em>%d/100</em></div>' % best +
+           '<div class="au-kt lv"><span class="au-tg">Levier n°1</span><b>%s</b><em>%d/100</em></div></div>' % prio[0] +
+           '<p class="au-t">Maturité, thème par thème</p>' + radar() +
+           '<p class="au-t">Les styles de vos managers</p><div class="au-sb">' +
+           ''.join('<span style="flex:%d;background:%s"></span>' % (n, c) for _, n, c in STYLES) + '</div><ul class="au-lg">' +
+           ''.join('<li><i style="background:%s"></i>%s <b>%d</b></li>' % (c, nm, n) for nm, n, c in STYLES) + '</ul>'
+           '<p class="au-vg"><b>Zone de vigilance la plus fréquente :</b> Le Copain, chez 4 managers sur %d</p>' % total +
+           '<p class="au-t">Vos priorités, classées</p><ol class="au-p">' +
+           ''.join('<li><span>%d</span>%s<em>%d/100</em></li>' % (i + 1, n, v) for i, (n, v) in enumerate(prio)) + '</ol>'
+           '<p class="au-t">Votre plan d’action</p><ul class="au-a">' +
+           ''.join('<li>%s</li>' % t for t in ('Formation sur mesure', 'Ateliers', 'Outils')) + '</ul></div>')
+    return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
+            '<div class="au-g"><ol class="au-l">' + steps_html + '</ol><figure class="au-f">' + doc +
+            '<figcaption>Exemple illustratif : données fictives, pour une équipe de %d managers.</figcaption></figure></div>' % total +
+            '<div class="au-r"><div><p class="au-rk">Ce que vous recevez</p>' +
+            ul(['Un rapport sur le management de vos équipes', 'Vos priorités, classées', 'Un plan d’action concret, présenté lors d’une restitution']) +
+            '</div><div class="au-rc"><b>Sur devis</b><span>selon le nombre de managers</span><a class="btn rdvbtn" href="' + RDV +
+            '" target="_blank" rel="noopener">Parler de l’audit ' + ARR + '</a></div></div></div>')
+
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
          ('Proposition', 'Je construis sur mesure.', 'Un programme adapté et un devis. Financement OPCO possible.'),
@@ -172,10 +237,7 @@ main = '''<main id="top">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2><p class="sub">Aucun médecin ne vous prescrit un traitement sans vous avoir examiné : il pose d’abord un diagnostic. <b>Pour vos managers, c’est pareil.</b> Avant de les former, il faut savoir ce qui ne fonctionne pas.</p></div>
   ''' + DIAG + '''
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
-  <h3 class="aud-h3">Comment se déroule l’audit</h3>
-  ''' + steps(AUDIT_STEPS) + '''
-  <div class="aud-r"><div><p class="aud-rk">Ce que vous recevez</p>''' + ul(['Un rapport sur le management de vos équipes', 'Vos priorités, classées', 'Un plan d’action concret, présenté lors d’une restitution']) + '''</div>
-    <div class="aud-rc"><b>Sur devis</b><span>selon le nombre de managers</span><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Parler de l’audit ''' + ARR + '''</a></div></div>
+  ''' + audit_block() + '''
 </div></section>
 
 <section class="room peach" id="programmes"><div class="wrap">
@@ -260,7 +322,6 @@ CSS = '''
   .dx-cross{margin:0 auto 8px;width:36px;height:36px;padding:8px;} .dx-med .dx-c{font-size:19px;} .dx-sep{font-size:25px;gap:10px;}}
 .par-p{max-width:760px;margin:40px auto 0;text-align:center;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--pine);}
 .par-p em{font-style:normal;color:var(--ember-ink);}
-.aud-h3{margin:72px 0 0;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.8vw,34px);color:var(--ink);}
 .lg-band{background:var(--paper);border-bottom:1.5px dashed rgba(8,80,85,.16);padding-block:34px 38px;}
 .lg-k{margin:0 0 18px;text-align:center;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--ember-ink);}
 .lg-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;}
@@ -281,14 +342,7 @@ CSS = '''
 @media (max-width:560px){.ent-h .fh-s{gap:12px!important;} .ent-h .fh-s b{font-size:17px;} .ent-h .fh-s span{font-size:12.5px;line-height:1.35;}}
 .ent-h h1{max-width:20ch;font-size:clamp(38px,4.4vw,60px);}
 .nv{display:inline-block;margin-bottom:6px;padding:5px 12px;border-radius:999px;background:var(--ember);color:#2B1304;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
-.aud-e .stp,.room#etapes .stp{margin-top:44px;}
-@media (min-width:1021px){.aud-e .stp{grid-template-columns:repeat(5,minmax(0,1fr));} .aud-e .stp::before{left:10%;right:10%;}}
-.aud-r{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px 40px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:28px;background:var(--mint);}
-.aud-rk{margin:0 0 12px;font-family:var(--display);font-size:24px;color:var(--pine);}
-.aud-rc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
-.aud-rc b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--ink);}
-.aud-rc > span{color:var(--muted);font-size:15px;margin-bottom:10px;}
-.aud-rc .btn{width:auto;}
+.room#etapes .stp{margin-top:44px;}
 .prg-g{margin-top:48px;}
 .prg-gt{margin:0 0 16px;font-family:var(--hand);font-size:30px;line-height:1;color:var(--ember-ink);}
 .prg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
@@ -319,8 +373,67 @@ CSS = '''
 .ent-cta{text-align:center;display:flex;flex-direction:column;align-items:center;}
 .ent-cta .ctas{justify-content:center;margin-top:10px;}
 .ent-cta .btn{width:auto;}
-@media (max-width:900px){.aud-r,.ref{grid-template-columns:minmax(0,1fr);} .prg{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:900px){.ref{grid-template-columns:minmax(0,1fr);} .prg{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:560px){.ref-p{grid-template-columns:minmax(0,1fr);}}
+.au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--mint);}
+.au-hd{text-align:center;}
+.au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
+.au-g{margin-top:40px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:start;}
+.au-l{list-style:none;margin:0;padding:0;display:grid;}
+.au-l li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed rgba(8,80,85,.2);}
+.au-l li:first-child{padding-top:0;} .au-l li:last-child{border-bottom:0;}
+.au-n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ember);color:#fff;font-family:var(--display);font-size:21px;}
+.au-l li:last-child .au-n{background:var(--pine);}
+.au-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.au-l h4{margin:4px 0;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;color:var(--ink);}
+.au-l p{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
+.au-l .au-w{margin-top:8px;padding-left:22px;position:relative;font-weight:800;color:var(--pine);}
+.au-w::before{content:"→";position:absolute;left:0;color:var(--ember);}
+.au-f{margin:0;}
+.au-f figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);}
+.au-d{padding:28px 30px 30px;border-radius:14px;background:#fff;box-shadow:0 34px 60px -32px rgba(8,80,85,.7);transform:rotate(.8deg);}
+.au-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:12px;border-bottom:4px double var(--pine);}
+.au-o{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.au-dh b{display:block;margin-top:4px;text-wrap:balance;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;color:var(--ink);}
+.au-ex{flex:none;padding:4px 10px;border-radius:999px;border:1.5px dashed var(--ember-ink);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-ink);}
+.au-kp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px;}
+.au-kt{display:flex;flex-direction:column;gap:3px;padding:12px 12px 11px;border-radius:14px;font-size:13.5px;line-height:1.3;color:var(--ink);}
+.au-kt.big{background:var(--pine);color:#fff;justify-content:center;}
+.au-kt.big b{font-family:var(--display);font-weight:400;font-size:38px;line-height:1;color:#fff;}
+.au-kt.big small{font-family:var(--body);font-size:14px;color:var(--on-pine-soft);}
+.au-kt.big span{font-size:12.5px;font-weight:700;color:var(--on-pine);}
+.au-kt.ok{background:var(--mint);} .au-kt.lv{background:var(--peach2);}
+.au-kt b{font-weight:800;} .au-kt em{font-style:normal;font-weight:800;}
+.au-kt.ok em,.au-kt.ok .au-tg{color:var(--teal);} .au-kt.lv em,.au-kt.lv .au-tg{color:var(--ember-ink);}
+.au-tg{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+.au-rd{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;}
+.au-rg polygon,.au-rg line{fill:none;stroke:rgba(8,80,85,.16);stroke-width:1;}
+.au-rv{fill:rgba(15,134,138,.16);stroke:var(--teal);stroke-width:2;stroke-linejoin:round;}
+.au-rp circle{fill:var(--teal);}
+.au-rl text{font-family:var(--body);font-size:11.5px;font-weight:700;fill:var(--muted);}
+.au-t{margin:18px 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.au-sb{display:flex;gap:3px;height:14px;border-radius:8px;overflow:hidden;}
+.au-lg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--ink);}
+.au-lg li{display:flex;align-items:center;gap:6px;}
+.au-lg i{width:10px;height:10px;border-radius:3px;}
+.au-vg{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--peach);border-left:3px solid var(--ember);font-size:13.5px;line-height:1.4;color:var(--ink);}
+.au-p{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+.au-p li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;line-height:1.3;font-weight:700;color:var(--ink);}
+.au-p li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pine);color:#fff;font-size:12px;font-weight:800;}
+.au-p em{font-style:normal;font-weight:800;color:var(--ember-ink);}
+.au-a{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
+.au-a li{padding:6px 12px;border-radius:999px;background:var(--mint);font-weight:700;font-size:13.5px;color:var(--pine);}
+.au-a li::before{content:"✓ ";color:var(--teal);}
+.au-r{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:28px 32px;border-radius:26px;background:#fff;}
+.au-rk{margin:0 0 12px;font-family:var(--display);font-size:24px;color:var(--pine);}
+.au-rc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.au-rc b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--ink);}
+.au-rc > span{color:var(--muted);font-size:15px;margin-bottom:10px;}
+.au-rc .btn{width:auto;}
+@media (max-width:960px){.au-g{grid-template-columns:minmax(0,1fr);gap:36px;} .au-f{max-width:620px;margin:0 auto;}}
+@media (max-width:860px){.au-r{grid-template-columns:minmax(0,1fr);padding:24px 22px;}}
+@media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;} .au-d{transform:none;padding:22px 18px;}
+  .au-kp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .au-kt.big{grid-column:1 / -1;} .au-dh b{font-size:21px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 i = head.rindex('</style>')
