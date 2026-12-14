@@ -150,15 +150,24 @@ NOT_THIS = [('Ce n’est pas', 'un audit social', 'Je ne regarde ni vos contrats
             ('Et ce n’est pas', 'un devis déguisé', 'Mon rapport vous dit ce qu’il faut travailler, pas ce qu’il faut m’acheter. Si vous voulez une proposition de formation derrière, vous me la demanderez. Si vous préférez traiter vos chantiers en interne, le plan d’action est à vous et vous en faites ce que vous voulez.')]
 ME_STATS = [('+ de 10 ans', 'à manager des équipes'), ('66 managers', 'dans un réseau de 500 collaborateurs'), ('300', 'managers formés')]
 
+# bloc 1 of her document (l'accroche), as the answer to bloc 2: it names the audit and what the company gets from it
+HOOK_MENTIONS = ['Une journée sur site', 'Un rapport de 20 pages', 'Un plan d’action sur 12 mois']
+
 def problem_block():
+    answer = ('<div class="xp-a"><div><span class="xp-al">L’audit managérial</span>'
+              '<p class="xp-q">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
+              '<p class="xp-r">Une journée dans votre entreprise, et vous le saurez. <em>Avec un plan d’action, pas un diagnostic de plus.</em></p></div>'
+              '<div><ul class="xp-m">' + ''.join('<li>%s%s</li>' % (CHK, m) for m in HOOK_MENTIONS) + '</ul>'
+              '<a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div></div>')
     return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
             '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
-            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>')
+            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul>' + answer + '</div>')
 
 def domains_block():
     col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
         '<li><span class="xd-n">%d</span><div><h4>%s</h4><p>%s</p></div></li>' % (start + i, h, t) for i, (h, t) in enumerate(items))))
     return ('<div class="xd"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3>'
+            '<p class="xd-p">L’audit mesure les pratiques managériales installées dans votre entreprise, pas le style d’un manager.</p>'
             '<p class="sub">Les trois premiers, c’est ce que vous avez installé pour vos managers. Les trois suivants, c’est ce qu’ils en font au quotidien. '
             '<b>Dans la grande majorité des entreprises, les seconds s’expliquent par les premiers.</b></p></div>'
             '<div class="xd-g">' + col('xd-a', 'Ce que vous avez installé pour vos managers', DOMAINS6[:3], 1) +
@@ -167,6 +176,12 @@ def domains_block():
 def notthis_block():
     return ('<div class="xn"><h3 class="au-h3">Ce que ce n’est pas</h3><ul class="xn-g">' +
             ''.join('<li><span class="xn-k">%s</span><p class="xn-s">%s</p><p>%s</p></li>' % (k, s_, t) for k, s_, t in NOT_THIS) + '</ul></div>')
+
+# bloc 10 of her document (l'appel), closing the audit part
+def call_block():
+    return ('<div class="xc"><div><h3 class="au-h3">On commence par 30 minutes</h3>'
+            '<p>Vous me racontez votre situation, je vous dis si un audit a du sens chez vous. Si ce n’est pas le cas, je vous le dis aussi.</p></div>'
+            '<a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je réserve mon appel ' + ARR + '</a></div>')
 
 def me_block():
     return ('<div class="xm"><div class="xm-v"><img src="' + TEAL_ARCH + '" alt="Élodie Boyer" width="420" height="540"></div>'
@@ -264,6 +279,7 @@ main = '''<main id="top">
   ''' + audit_block() + '''
   ''' + notthis_block() + '''
   ''' + me_block() + '''
+  ''' + call_block() + '''
 </div></section>
 
 <section class="room peach" id="programmes"><div class="wrap">
@@ -463,9 +479,21 @@ CSS = '''
 .xm-s span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--muted);}
 .xm-t > .xm-c{font-size:14.5px;color:var(--muted);}
 .xm-q{margin:22px 0 0;padding:20px 24px;border-left:4px solid var(--ember);border-radius:0 18px 18px 0;background:var(--peach);font-family:var(--display);font-size:20px;line-height:1.4;color:var(--pine);}
-@media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);} .xd-g{grid-template-columns:minmax(0,1fr);} .xd-x{padding:20px 0;background:none;} .xd-x i{transform:rotate(90deg);}
+.xp-a{grid-column:1/-1;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 44px;align-items:center;padding:clamp(24px,3.4vw,38px);border-radius:26px;background:#fff;}
+.xp-al{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.xp-q{margin:8px 0 10px;font-size:17px;line-height:1.5;color:var(--muted);}
+.xp-r{margin:0;font-family:var(--display);font-size:clamp(24px,2.5vw,31px);line-height:1.2;color:var(--pine);text-wrap:balance;}
+.xp-r em{display:block;font-style:normal;color:var(--ember-ink);}
+.xp-m{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;}
+.xp-m li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;font-weight:800;font-size:16px;color:var(--ink);}
+.xp-m svg{width:24px;height:24px;} .xp-m circle{fill:var(--teal);} .xp-m path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.xd-p{max-width:760px;margin:12px auto 0;font-family:var(--display);font-size:clamp(21px,2vw,25px);line-height:1.3;color:var(--pine);text-wrap:balance;}
+.xc{margin-top:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(26px,3.6vw,44px);border-radius:34px;background:var(--mint);}
+.xc > div{flex:1 1 380px;min-width:0;}
+.xc p{margin:10px 0 0;max-width:54ch;font-size:17px;line-height:1.55;color:var(--ink);}
+@media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);} .xp-a{grid-template-columns:minmax(0,1fr);} .xd-g{grid-template-columns:minmax(0,1fr);} .xd-x{padding:20px 0;background:none;} .xd-x i{transform:rotate(90deg);}
   .xn-g{grid-template-columns:minmax(0,1fr);} .xm{grid-template-columns:minmax(0,1fr);gap:28px;} .xm-v{max-width:260px;margin-inline:auto;}}
-@media (max-width:560px){.xp,.xd,.xn,.xm{margin-top:64px;} .xp,.xn{padding:30px 20px;border-radius:28px;} .xp-l li{font-size:16.5px;} .xd-n{font-size:38px;} .xd-l li{grid-template-columns:36px minmax(0,1fr);}
+@media (max-width:560px){.xp,.xd,.xn,.xm,.xc{margin-top:64px;} .xp-a{padding:22px 18px;border-radius:20px;} .xc{padding:30px 20px;border-radius:28px;} .xp,.xn{padding:30px 20px;border-radius:28px;} .xp-l li{font-size:16.5px;} .xd-n{font-size:38px;} .xd-l li{grid-template-columns:36px minmax(0,1fr);}
   .xm-s{grid-template-columns:minmax(0,1fr);} .xm-s li{display:flex;align-items:baseline;gap:10px;} .xm-s b{flex:none;font-size:22px;white-space:nowrap;} .xm-s span{margin:0;} .xm-q{font-size:18px;padding:18px 20px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
