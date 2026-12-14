@@ -1,0 +1,227 @@
+"""TEST of a page for companies (vous): the new audit managérial, the custom programmes from Élodie's Drive, the CPAM du
+Gard and Groupe CREO work, the steps and an FAQ. Built from a copy of the formations page (header, logos, footer, styles),
+written to the scratchpad only: the real site is not touched.
+    python3 make_entreprise_test.py [output.html]"""
+import re, sys
+SRC = '/home/user/optp-site/site-ose/formations.html'
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/546659969943/scratchpad/ent/entreprises-test.html'
+SITE = 'https://oseprendretaplace.fr/'
+RDV = 'https://calendly.com/eb-formationconsulting/30min'
+CONTACT = SITE + 'contact'
+CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>'
+ARR = '<span aria-hidden="true">→</span>'
+
+s = open(SRC, encoding='utf-8').read()
+head = s[:s.index('<header')]
+header = s[s.index('<header'):s.index('</header>') + len('</header>')]
+tail = s[s.index('</main>'):]
+arch = re.search(r'<div class="arch"><img src="([^"]+)"', s).group(1)
+a = s.index('<div class="sp-band">')
+logos = s[a:s.index('</section>', a) if s.find('</section>', a) < s.find('<section', a) else s.index('<section', a)].strip()
+
+def rep(x, a, b):
+    assert x.count(a) == 1, a[:60]
+    return x.replace(a, b)
+
+head = rep(head, '<title>Les formations · Ose prendre ta place</title>', '<title>Entreprises · test</title>')
+header = rep(header, '<a href="#top" aria-current="page">Les formations</a>',
+             '<a href="%sformations">Les formations</a><a href="#top" aria-current="page">Entreprises</a>' % SITE)
+
+def ul(items, cls='pk-l'):
+    return '<ul class="%s">' % cls + ''.join('<li>%s<span>%s</span></li>' % (CHK, i) for i in items) + '</ul>'
+
+# ---- programmes, from the PDF programmes in the Drive (objectives as written there)
+PROGRAMMES = [
+ ('Prise de poste', [
+  ('Naviguer en toute confiance', '2 jours · 14 h', 'Toutes les personnes ayant une fonction managériale.',
+   ['Identifier les fondamentaux du management et de la fonction managériale', 'Développer l’engagement et la motivation des collaborateurs',
+    'Communiquer de manière claire et structurée', 'Animer des rituels managériaux', 'Gérer les fautes, les conflits et les erreurs']),
+  ('Du terrain au management : prendre sa place de responsable d’agence', '3 jours · 21 h · entièrement sur mesure',
+   'Responsables d’agence en prise de poste ou avec moins de 2 ans d’expérience managériale.',
+   ['Identifier les fondamentaux du management et de la fonction managériale', 'Structurer son temps et ses priorités de manager',
+    'Prioriser les missions de son équipe', 'Piloter les résultats de son équipe',
+    'Poser un cadre managérial équilibré entre bienveillance et exigence', 'Animer ses rituels managériaux'])]),
+ ('Managers confirmés', [
+  ('Naviguer vers l’excellence', '2 jours · 14 h', 'Managers avec plus de 6 mois d’expérience, après « Naviguer en toute confiance ».',
+   ['Renforcer le leadership et l’influence managériale', 'Développer les compétences d’écoute active et de communication',
+    'Optimiser l’impact des feedbacks', 'Gérer la motivation et l’engagement des équipes',
+    'Perfectionner la gestion de crise et les situations conflictuelles']),
+  ('De l’opérationnel au stratégique : affirmer sa posture de manager', '3 jours · 21 h · entièrement sur mesure',
+   'Responsables d’agence avec 2 ans d’expérience managériale.',
+   ['Renforcer son leadership et son influence managériale', 'Maîtriser l’art de la délégation',
+    'Piloter son agence avec une posture stratégique', 'Développer sa communication managériale',
+    'Prévenir les conflits et les situations de crise'])]),
+ ('Toute l’équipe', [
+  ('Avancer ensemble : comprendre sa posture pour faire équipe', 'Une demi-journée · 3 h 30', 'Tous les collaborateurs de l’entreprise.',
+   ['Comprendre l’impact de sa posture sur l’équipe', 'Adopter une posture proactive et constructive au quotidien',
+    'Renforcer son engagement et sa réactivité au quotidien'])]),
+ ('Travail temporaire', [
+  ('Sérénité & Efficacité : le parcours managérial du travail temporaire', '2 jours · 14 h', 'Toutes les personnes ayant une fonction managériale en agence.',
+   ['Construire sa posture managériale au sein d’une agence de travail temporaire', 'Développer les leviers d’engagement et de fidélisation en agence',
+    'Structurer sa communication pour aligner les équipes sur les enjeux', 'Piloter la performance opérationnelle par les rituels managériaux',
+    'Traiter l’erreur, la faute et le conflit']),
+  ('Piloter son agence de travail temporaire : management & développement commercial', '3 jours · 21 h',
+   'Responsables d’agence de travail temporaire, avec plus de 6 mois d’expérience managériale et commerciale.',
+   ['Connaître les fondamentaux du management et les leviers de performance', 'Développer des compétences en communication et en écoute active',
+    'Élaborer une stratégie commerciale adaptée au marché du travail temporaire', 'Structurer un plan de prospection efficace',
+    'Optimiser la prospection téléphonique', 'Gérer les objections et sécuriser les relances commerciales'])]),
+]
+
+def prog_card(title, dur, public, objs):
+    return ('<article class="prg-c"><span class="trk-k">%s</span><h3>%s</h3><p class="prg-p"><b>Pour qui :</b> %s</p>%s'
+            '<div class="prg-f"><span>Sur devis</span><a href="%s">Demander le programme %s</a></div></article>') % (dur, title, public, ul(objs), CONTACT, ARR)
+
+programmes = ''.join('<div class="prg-g"><p class="prg-gt">%s</p><div class="prg">%s</div></div>' % (g, ''.join(prog_card(*p) for p in ps))
+                     for g, ps in PROGRAMMES)
+
+AUDIT_STEPS = [('Cadrage', 'Nous fixons le cap.', 'Avec la direction ou les RH : vos objectifs, le périmètre, les managers concernés.'),
+               ('Questionnaire', 'Chaque manager répond.', 'Un questionnaire en ligne : style dominant, radar de maturité, points de vigilance.'),
+               ('Entretiens', 'J’écoute le terrain.', 'Des entretiens avec une partie des managers et de leurs collaborateurs.'),
+               ('Rapport', 'Je vous montre ce que je vois.', 'Les forces, les points de vigilance et les priorités de votre management.'),
+               ('Plan d’action', 'Nous décidons de la suite.', 'Une restitution, puis un plan d’action : formation sur mesure, ateliers, outils.')]
+STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
+         ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
+         ('Proposition', 'Je construis sur mesure.', 'Un programme adapté et un devis. Financement OPCO possible.'),
+         ('Démarrage', 'La formation commence.', 'Dans le mois qui suit la signature de la convention, selon le planning défini ensemble.')]
+
+def steps(items):
+    return '<ol class="stp">' + ''.join('<li><span class="stp-n">%d</span><span class="stp-k">%s</span><h3>%s</h3><p>%s</p></li>' % (i + 1, k, h, p)
+                                        for i, (k, h, p) in enumerate(items)) + '</ol>'
+
+FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un financement OPCO est possible.'),
+       ('Où se déroule la formation ?', 'En présentiel, dans vos locaux.'),
+       ('Combien de managers par session ?', '12 participants maximum.'),
+       ('Dans quel délai pouvons-nous démarrer ?', 'La formation commence dans le mois qui suit la signature de la convention de formation, selon le planning défini ensemble.'),
+       ('Les programmes peuvent-ils être adaptés à notre secteur ?', 'Oui. Chaque programme est construit à partir de vos situations réelles, comme les parcours des responsables d’agence du Groupe CREO ou la boussole du manager de la CPAM du Gard.'),
+       ('Comment les acquis sont-ils évalués ?', 'Par un QCM et, selon les programmes, par des mises en pratique.'),
+       ('Accueillez-vous des personnes en situation de handicap ?', 'Oui. Les besoins de chaque personne sont analysés avant la formation.'),
+       ('Quelle différence entre l’audit managérial et l’audit offert du site ?', 'L’audit offert est un questionnaire en ligne, pour un manager seul. L’audit managérial s’adresse à l’entreprise : il réunit les réponses de vos managers, des entretiens et vos objectifs, pour aboutir à un plan d’action.')]
+
+main = '''<main id="top">
+<section class="fh ent-h"><div class="wrap">
+  <div class="fh-t"><span class="hand">Entreprises · formation et accompagnement des managers</span>
+    <h1>Vos managers ont été promus pour leur expertise. <em>Je les forme à manager.</em></h1>
+    <p class="fh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
+    <p class="lede">Je travaille avec vos managers sur ce qu’ils vivent vraiment : leur posture, leurs rituels, leurs entretiens, leurs tensions d’équipe. Pour qu’ils repartent avec une méthode qu’ils appliquent dès le lendemain.</p>
+    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn ghost2" href="#programmes">Voir les programmes</a></div></div>
+  <div class="fh-v"><div class="arch"><img src="''' + arch + '''" alt="Élodie Boyer" width="420" height="540"></div>
+    <div class="fh-st"><b>12</b>participants max</div><div class="fh-st s2"><b>7</b>programmes</div></div>
+</div>
+<div class="wrap"><ul class="fh-s"><li><b>Sur site</b><span>la formation se déroule dans vos locaux</span></li><li><b>OPCO</b><span>financement possible</span></li><li><b>1 mois</b><span>pour démarrer après la signature de la convention</span></li></ul></div></section>
+
+''' + logos + '''
+
+<section class="room mint" id="offres"><div class="wrap">
+  <div class="ctr"><span class="hand">Travailler ensemble</span><h2 class="h2">3 façons d’accompagner vos managers</h2>
+    <p class="sub">Comprendre d’abord, former ensuite, outiller pour que ça tienne dans le temps.</p></div>
+  <div class="poc">
+    <a class="poc-c dark" href="#audit"><span class="trk-k">Nouveau · Audit managérial</span>
+      <p class="poc-q">Un état des lieux du management de vos équipes, et un plan d’action.</p>
+      <span class="poc-f"><b>Comprendre avant d’agir</b><span>Sur devis</span><span class="poc-a" aria-hidden="true">→</span></span></a>
+    <a class="poc-c" href="#programmes"><span class="trk-k">Formations sur mesure</span>
+      <p class="poc-q">Des programmes d’une demi-journée à 3 jours, dans vos locaux, construits à partir de vos situations.</p>
+      <span class="poc-f"><b>7 programmes</b><span>Sur devis · financement OPCO possible</span><span class="poc-a" aria-hidden="true">→</span></span></a>
+    <a class="poc-c" href="https://winterpack.oseprendretaplace.fr/"><span class="trk-k">Outils · Winter Pack PME</span>
+      <p class="poc-q">8 outils pour que tous vos managers mènent leurs entretiens avec la même méthode.</p>
+      <span class="poc-f"><b>Dès 490 €</b><span>De 5 à 20 managers</span><span class="poc-a" aria-hidden="true">→</span></span></a>
+  </div>
+</div></section>
+
+<section class="room" id="audit"><div class="wrap aud-e">
+  <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">Avant de former, comprendre.</h2>
+    <p class="sub">Un état des lieux du management de vos équipes, pour savoir où agir en priorité et ne former que sur ce qui compte.</p></div>
+  ''' + steps(AUDIT_STEPS) + '''
+  <div class="aud-r"><div><p class="aud-rk">Ce que vous recevez</p>''' + ul(['Un rapport sur le management de vos équipes', 'Vos priorités, classées', 'Un plan d’action concret, présenté lors d’une restitution']) + '''</div>
+    <div class="aud-rc"><b>Sur devis</b><span>selon le nombre de managers</span><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Parler de l’audit ''' + ARR + '''</a></div></div>
+</div></section>
+
+<section class="room peach" id="programmes"><div class="wrap">
+  <div class="ctr"><span class="hand">Formations sur mesure</span><h2 class="h2">Des programmes construits pour vos managers</h2>
+    <p class="sub">Chaque programme part de vos situations réelles. Voici ceux que j’anime déjà, à adapter à votre contexte.</p></div>
+  ''' + programmes + '''
+  <ul class="prg-i"><li>Sur site, dans vos locaux</li><li>12 participants maximum</li><li>Apports, mises en situation, jeux de rôles</li><li>Évaluation par QCM</li><li>Financement OPCO possible</li><li>Analyse des besoins pour les personnes en situation de handicap</li></ul>
+</div></section>
+
+<section class="room" id="realisations"><div class="wrap">
+  <div class="ctr"><span class="hand">Réalisations</span><h2 class="h2">Du sur-mesure, concrètement</h2></div>
+  <div class="ref">
+    <article class="ref-c big"><span class="trk-k">CPAM du Gard · Campus Manager</span><h3>La boussole du manager</h3>
+      <p>Le 4 décembre 2026, les managers de la CPAM du Gard ont retenu ensemble 12 pratiques managériales face aux situations qu’ils vivent : annoncer une réorganisation, gérer un conflit, déléguer sans tout refaire, reconnaître la performance sans prime ni promotion…</p>
+      <p>Chaque pratique est devenue une fiche : avec qui, sous quelle forme, combien de temps, étape par étape, et le piège à éviter.</p>
+      <ul class="ref-p"><li><b>Pilier 1</b>Porter les valeurs de la Sécurité sociale</li><li><b>Pilier 2</b>Piloter l’activité</li><li><b>Pilier 3</b>Animer le collectif</li><li><b>Pilier 4</b>Anticiper et adapter l’organisation</li></ul>
+      <p class="ref-n"><b>12</b> pratiques · <b>4</b> piliers · <b>12</b> fiches pratiques</p></article>
+    <article class="ref-c"><span class="trk-k">Groupe CREO</span><h3>Deux parcours pour ses responsables d’agence</h3>
+      <p><b>« Du terrain au management »</b> pour celles et ceux qui prennent leur poste, et <b>« De l’opérationnel au stratégique »</b> pour les responsables confirmés.</p>
+      <p>Deux programmes de 3 jours, entièrement construits autour du quotidien d’une agence : priorités, rituels, délégation, pilotage des résultats.</p></article>
+  </div>
+</div></section>
+
+<section class="room peach" id="etapes"><div class="wrap">
+  <div class="ctr"><span class="hand">Les étapes</span><h2 class="h2">Comment se passe une formation ?</h2></div>
+  ''' + steps(STEPS) + '''
+  <div class="ctarow center"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div>
+</div></section>
+
+<section class="room" id="faq"><div class="wrap fqw">
+  <div><span class="hand">FAQ</span><h2 class="h2">Vos questions</h2>
+    <p class="sub">Une autre question ? Parlons-en directement :</p><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div>
+  <div class="faq">''' + ''.join('<details class="fq"><summary>%s</summary><div class="fq-a"><p>%s</p></div></details>' % qa for qa in FAQ) + '''</div>
+</div></section>
+
+<section class="room mint" id="contact-ent"><div class="wrap ent-cta">
+  <span class="hand">Et maintenant ?</span><h2 class="h2">Parlons de vos managers.</h2>
+  <p class="sub">30 minutes pour comprendre votre situation et voir ensemble par où commencer : l’audit, une formation ou les outils.</p>
+  <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn soft" href="''' + CONTACT + '''">Demander un devis</a></div>
+</div></section>
+'''
+
+CSS = '''
+/* entreprises (test) */
+.ent-h h1{max-width:20ch;font-size:clamp(38px,4.4vw,60px);}
+.nv{display:inline-block;margin-bottom:6px;padding:5px 12px;border-radius:999px;background:var(--ember);color:#2B1304;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+.aud-e .stp,.room#etapes .stp{margin-top:44px;}
+@media (min-width:1021px){.aud-e .stp{grid-template-columns:repeat(5,minmax(0,1fr));} .aud-e .stp::before{left:10%;right:10%;}}
+.aud-r{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px 40px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:28px;background:var(--mint);}
+.aud-rk{margin:0 0 12px;font-family:var(--display);font-size:24px;color:var(--pine);}
+.aud-rc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.aud-rc b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--ink);}
+.aud-rc > span{color:var(--muted);font-size:15px;margin-bottom:10px;}
+.aud-rc .btn{width:auto;}
+.prg-g{margin-top:48px;}
+.prg-gt{margin:0 0 16px;font-family:var(--hand);font-size:30px;line-height:1;color:var(--ember-ink);}
+.prg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.prg-c{display:flex;flex-direction:column;gap:12px;padding:28px 28px 22px;border-radius:26px;background:var(--paper);border:2px solid var(--line);}
+.prg-c h3{margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;color:var(--ink);}
+.prg-p{margin:0;font-size:15px;color:var(--muted);}
+.prg-p b{color:var(--pine);}
+.prg-c .pk-l{font-size:15px;}
+.prg-f{margin-top:auto;padding-top:14px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.prg-f span{font-weight:800;color:var(--ink);}
+.prg-f a{font-weight:800;color:var(--ember-ink);text-decoration:none;}
+.prg-f a:hover{text-decoration:underline;}
+.prg-i{list-style:none;margin:44px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;}
+.prg-i li{padding:8px 16px;border-radius:999px;background:var(--paper);border:2px solid var(--line);font-size:14.5px;font-weight:700;color:var(--pine);}
+.ref{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;}
+.ref-c{display:flex;flex-direction:column;gap:12px;padding:clamp(26px,4vw,40px);border-radius:28px;background:var(--peach);border:2px solid var(--line);}
+.ref-c.big{background:var(--pine);border-color:var(--pine);color:#fff;}
+.ref-c.big .trk-k{color:var(--ember);}
+.ref-c h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.15;}
+.ref-c.big h3{color:#fff;}
+.ref-c p{margin:0;line-height:1.6;}
+.ref-c.big p{color:var(--on-pine-soft);}
+.ref-p{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.ref-p li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;line-height:1.4;color:#fff;}
+.ref-p b{display:block;font-family:var(--hand);font-size:22px;font-weight:700;color:var(--ember);}
+.ref-c.big .ref-n{margin-top:4px;font-weight:700;color:#fff;}
+.ref-n b{font-family:var(--display);font-weight:400;font-size:26px;color:#FFCFA3;}
+.ent-cta{text-align:center;display:flex;flex-direction:column;align-items:center;}
+.ent-cta .ctas{justify-content:center;margin-top:10px;}
+.ent-cta .btn{width:auto;}
+@media (max-width:900px){.aud-r,.ref{grid-template-columns:minmax(0,1fr);} .prg{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:560px){.ref-p{grid-template-columns:minmax(0,1fr);}}
+'''
+main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?')
+i = head.rindex('</style>')
+head = head[:i] + CSS + head[i:]
+open(OUT, 'w', encoding='utf-8').write(head + header + '\n' + main + tail)
+print('ok', OUT)
