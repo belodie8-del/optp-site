@@ -110,13 +110,13 @@ programmes = ''.join('<div class="prg-g"><p class="prg-gt">%s</p><div class="prg
                      for g, ps in PROGRAMMES)
 
 # « Comment se déroule l’audit » (proposition C, chosen by Élodie): the steps, each with what it brings the company, and
-# an example of the company report, built on the vocabulary of her audit tool (4 styles, maturity on 6 themes, zone de
-# vigilance, priorities). All the figures in the report are fictitious and labelled as such.
+# a simple preview of the report, in the words of her audit tool (her 6 maturity themes, her 4 styles). No figures: the
+# radar is decorative and the content is an example, labelled as such.
 AUDIT_STEPS = [
     ('Cadrage', 'Nous fixons le cap.', 'Avec la direction ou les RH : vos objectifs, le périmètre, les managers concernés.',
      'L’audit répond à vos questions, pas à une grille toute faite.'),
     ('Questionnaire', 'Chaque manager répond.', 'Un questionnaire en ligne, fait de situations concrètes. Il révèle le style de chaque manager et sa maturité sur 6 thèmes.',
-     'Des mesures, pas des impressions. Et chaque manager reçoit son propre rapport.'),
+     'Des mesures, pas des impressions.'),
     ('Entretiens', 'J’écoute le terrain.', 'Des entretiens avec une partie des managers et de leurs collaborateurs.',
      'Le questionnaire dit quoi. Le terrain dit pourquoi.'),
     ('Rapport', 'Je vous montre ce que je vois.', 'La maturité de votre management, thème par thème, les styles de vos managers et vos zones de vigilance.',
@@ -124,56 +124,33 @@ AUDIT_STEPS = [
     ('Plan d’action', 'Nous décidons de la suite.', 'Une restitution, puis un plan d’action : formation sur mesure, ateliers, outils.',
      'Vous investissez là où c’est utile.'),
 ]
-THEMES = [('Adapter son style', 60), ('Communication', 52), ('Posture & crédibilité', 49), ('Relation & feedback', 72),
-          ('Cohésion d’équipe', 68), ('Conduire le changement', 41)]
-STYLES = [('Le Coach', 5, 'var(--pine)'), ('L’Architecte', 4, 'var(--teal)'), ('Le Partenaire', 2, 'var(--ember)'), ('Le Mentor', 1, '#FFCFA3')]
+FORCES = ['Relation & feedback', 'Cohésion d’équipe']
+VIGIL = ['Conduire le changement', 'Posture & crédibilité']
+STYLES = ['Le Coach', 'L’Architecte', 'Le Partenaire', 'Le Mentor']
+PRIOS = ['Apprendre à conduire le changement', 'Renforcer la posture des managers', 'Clarifier la communication']
 
 def radar():
     import math
-    cx, cy, R = 160, 118, 72
-    def pt(k, r):
-        a = math.radians(-90 + 60 * k)
-        return cx + r * math.cos(a), cy + r * math.sin(a)
-    poly = lambda rs: ' '.join('%.1f,%.1f' % pt(k, r) for k, r in enumerate(rs))
-    g = ''.join('<polygon points="%s"/>' % poly([R * f] * 6) for f in (1 / 3, 2 / 3, 1))
-    g += ''.join('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f"/>' % ((cx, cy) + pt(k, R)) for k in range(6))
-    vals = [R * v / 100 for _, v in THEMES]
-    dots = ''.join('<circle cx="%.1f" cy="%.1f" r="3.2"/>' % pt(k, r) for k, r in enumerate(vals))
-    labels = ''
-    for k, (name, v) in enumerate(THEMES):
-        x, y = pt(k, R + 14)
-        lines = name.split(' ', 1)
-        anchor = 'middle' if k in (0, 3) else ('start' if k in (1, 2) else 'end')
-        y0 = {0: y - 14 * (len(lines) - 1), 3: y + 10}.get(k, y + 4 - 7 * (len(lines) - 1))
-        labels += '<text x="%.1f" y="%.1f" text-anchor="%s">%s</text>' % (x, y0, anchor, ''.join(
-            '<tspan x="%.1f" dy="%d">%s</tspan>' % (x, 0 if i == 0 else 14, l) for i, l in enumerate(lines)))
-    return ('<svg class="au-rd" viewBox="0 0 320 236" role="img" aria-label="Radar de maturité, exemple"><g class="au-rg">%s</g>'
-            '<polygon class="au-rv" points="%s"/><g class="au-rp">%s</g><g class="au-rl">%s</g></svg>') % (g, poly(vals), dots, labels)
+    pts = lambda vals, r=46: ' '.join('%.1f,%.1f' % (60 + r * v * math.cos(math.radians(-90 + 60 * k)), 60 + r * v * math.sin(math.radians(-90 + 60 * k)))
+                                      for k, v in enumerate(vals))
+    g = ''.join('<polygon points="%s"/>' % pts([f] * 6) for f in (1 / 3, 2 / 3, 1))
+    g += ''.join('<line x1="60" y1="60" x2="%.1f" y2="%.1f"/>' % (60 + 46 * math.cos(math.radians(-90 + 60 * k)), 60 + 46 * math.sin(math.radians(-90 + 60 * k))) for k in range(6))
+    return '<svg class="au-rd" viewBox="0 0 120 120" aria-hidden="true"><g class="au-rg">%s</g><polygon class="au-rv" points="%s"/></svg>' % (g, pts([.6, .52, .49, .78, .7, .38]))
 
 def audit_block():
-    mean = sum(v for _, v in THEMES) // len(THEMES)
-    best = max(THEMES, key=lambda t: t[1])
-    prio = sorted(THEMES, key=lambda t: t[1])[:3]
-    total = sum(n for _, n, _ in STYLES)
     steps_html = ''.join('<li><span class="au-n">%d</span><div><span class="au-k">%s</span><h4>%s</h4><p>%s</p><p class="au-w">%s</p></div></li>'
                          % (i + 1, k, h, d, w) for i, (k, h, d, w) in enumerate(AUDIT_STEPS))
-    doc = ('<div class="au-d"><div class="au-dh"><div><span class="au-o">Audit managérial · rapport entreprise</span>'
-           '<b>Votre management, en un coup d’œil</b></div><span class="au-ex">Exemple</span></div>'
-           '<div class="au-kp"><div class="au-kt big"><b>%d<small>/100</small></b><span>Maturité moyenne de vos managers</span></div>' % mean +
-           '<div class="au-kt ok"><span class="au-tg">Point fort</span><b>%s</b><em>%d/100</em></div>' % best +
-           '<div class="au-kt lv"><span class="au-tg">Levier n°1</span><b>%s</b><em>%d/100</em></div></div>' % prio[0] +
-           '<p class="au-t">Maturité, thème par thème</p>' + radar() +
-           '<p class="au-t">Les styles de vos managers</p><div class="au-sb">' +
-           ''.join('<span style="flex:%d;background:%s"></span>' % (n, c) for _, n, c in STYLES) + '</div><ul class="au-lg">' +
-           ''.join('<li><i style="background:%s"></i>%s <b>%d</b></li>' % (c, nm, n) for nm, n, c in STYLES) + '</ul>'
-           '<p class="au-vg"><b>Zone de vigilance la plus fréquente :</b> Le Copain, chez 4 managers sur %d</p>' % total +
-           '<p class="au-t">Vos priorités, classées</p><ol class="au-p">' +
-           ''.join('<li><span>%d</span>%s<em>%d/100</em></li>' % (i + 1, n, v) for i, (n, v) in enumerate(prio)) + '</ol>'
-           '<p class="au-t">Votre plan d’action</p><ul class="au-a">' +
-           ''.join('<li>%s</li>' % t for t in ('Formation sur mesure', 'Ateliers', 'Outils')) + '</ul></div>')
+    li = lambda items, cls: '<ul class="%s">%s</ul>' % (cls, ''.join('<li>%s</li>' % t for t in items))
+    doc = ('<div class="au-d"><div class="au-dh"><div><span class="au-o">Audit managérial</span><b>Rapport</b></div>'
+           '<span class="au-b">Ose prendre ta place</span></div>'
+           '<div class="au-m"><div class="au-rw">' + radar() + '<span>Maturité, thème par thème</span></div>'
+           '<div><p class="au-t">Vos forces</p>' + li(FORCES, 'au-x ok') + '<p class="au-t">Vos points de vigilance</p>' + li(VIGIL, 'au-x lv') + '</div></div>'
+           '<p class="au-t">Le style de vos managers</p>' + li(STYLES, 'au-s') +
+           '<p class="au-t">Vos priorités, classées</p><ol class="au-p">' + ''.join('<li><span>%d</span>%s</li>' % (i + 1, t) for i, t in enumerate(PRIOS)) + '</ol>'
+           '<p class="au-t">Votre plan d’action</p>' + li(['Formation sur mesure', 'Ateliers', 'Outils'], 'au-a') + '</div>')
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
             '<div class="au-g"><ol class="au-l">' + steps_html + '</ol><figure class="au-f">' + doc +
-            '<figcaption>Exemple illustratif : données fictives, pour une équipe de %d managers.</figcaption></figure></div>' % total +
+            '<figcaption>Exemple de rapport, à titre d’illustration</figcaption></figure></div>'
             '<div class="au-r"><div><p class="au-rk">Ce que vous recevez</p>' +
             ul(['Un rapport sur le management de vos équipes', 'Vos priorités, classées', 'Un plan d’action concret, présenté lors d’une restitution']) +
             '</div><div class="au-rc"><b>Sur devis</b><span>selon le nombre de managers</span><a class="btn rdvbtn" href="' + RDV +
@@ -389,40 +366,32 @@ CSS = '''
 .au-l p{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
 .au-l .au-w{margin-top:8px;padding-left:22px;position:relative;font-weight:800;color:var(--pine);}
 .au-w::before{content:"→";position:absolute;left:0;color:var(--ember);}
-.au-f{margin:0;}
+.au-f{margin:0;position:sticky;top:96px;}
 .au-f figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);}
-.au-d{padding:28px 30px 30px;border-radius:14px;background:#fff;box-shadow:0 34px 60px -32px rgba(8,80,85,.7);transform:rotate(.8deg);}
-.au-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:12px;border-bottom:4px double var(--pine);}
-.au-o{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.au-dh b{display:block;margin-top:4px;text-wrap:balance;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;color:var(--ink);}
-.au-ex{flex:none;padding:4px 10px;border-radius:999px;border:1.5px dashed var(--ember-ink);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-ink);}
-.au-kp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px;}
-.au-kt{display:flex;flex-direction:column;gap:3px;padding:12px 12px 11px;border-radius:14px;font-size:13.5px;line-height:1.3;color:var(--ink);}
-.au-kt.big{background:var(--pine);color:#fff;justify-content:center;}
-.au-kt.big b{font-family:var(--display);font-weight:400;font-size:38px;line-height:1;color:#fff;}
-.au-kt.big small{font-family:var(--body);font-size:14px;color:var(--on-pine-soft);}
-.au-kt.big span{font-size:12.5px;font-weight:700;color:var(--on-pine);}
-.au-kt.ok{background:var(--mint);} .au-kt.lv{background:var(--peach2);}
-.au-kt b{font-weight:800;} .au-kt em{font-style:normal;font-weight:800;}
-.au-kt.ok em,.au-kt.ok .au-tg{color:var(--teal);} .au-kt.lv em,.au-kt.lv .au-tg{color:var(--ember-ink);}
-.au-tg{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
-.au-rd{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;}
-.au-rg polygon,.au-rg line{fill:none;stroke:rgba(8,80,85,.16);stroke-width:1;}
-.au-rv{fill:rgba(15,134,138,.16);stroke:var(--teal);stroke-width:2;stroke-linejoin:round;}
-.au-rp circle{fill:var(--teal);}
-.au-rl text{font-family:var(--body);font-size:11.5px;font-weight:700;fill:var(--muted);}
-.au-t{margin:18px 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.au-sb{display:flex;gap:3px;height:14px;border-radius:8px;overflow:hidden;}
-.au-lg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--ink);}
-.au-lg li{display:flex;align-items:center;gap:6px;}
-.au-lg i{width:10px;height:10px;border-radius:3px;}
-.au-vg{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--peach);border-left:3px solid var(--ember);font-size:13.5px;line-height:1.4;color:var(--ink);}
-.au-p{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
-.au-p li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;line-height:1.3;font-weight:700;color:var(--ink);}
+.au-d{padding:30px 32px 32px;border-radius:12px;background:#fff;box-shadow:0 34px 60px -32px rgba(8,80,85,.75);transform:rotate(1.2deg);}
+.au-dh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:4px double var(--pine);}
+.au-o{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);}
+.au-dh b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.1;color:var(--ink);}
+.au-b{font-family:var(--hand);font-weight:700;font-size:20px;color:var(--ember-ink);}
+.au-m{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center;}
+.au-rw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);text-align:center;}
+.au-rd{width:120px;height:120px;}
+.au-rg polygon,.au-rg line{fill:none;stroke:rgba(8,80,85,.18);stroke-width:1;}
+.au-rv{fill:rgba(255,140,66,.3);stroke:var(--ember);stroke-width:2;}
+.au-t{margin:16px 0 8px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;color:var(--ember-ink);}
+.au-m .au-t:first-child{margin-top:0;}
+.au-x{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
+.au-x li{position:relative;padding-left:22px;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink);}
+.au-x li::before{position:absolute;left:0;top:1px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:800;line-height:1;}
+.au-x.ok li::before{content:"✓";background:var(--mint);color:var(--teal);}
+.au-x.lv li::before{content:"!";background:var(--peach2);color:var(--ember-ink);}
+.au-s{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+.au-s li{padding:5px 11px;border-radius:999px;border:1.5px solid rgba(8,80,85,.2);font-size:13.5px;font-weight:700;color:var(--pine);}
+.au-p{list-style:none;margin:0;padding:0;display:grid;gap:7px;}
+.au-p li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--ink);}
 .au-p li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pine);color:#fff;font-size:12px;font-weight:800;}
-.au-p em{font-style:normal;font-weight:800;color:var(--ember-ink);}
 .au-a{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
-.au-a li{padding:6px 12px;border-radius:999px;background:var(--mint);font-weight:700;font-size:13.5px;color:var(--pine);}
+.au-a li{padding:7px 12px;border-radius:999px;background:var(--mint);font-weight:700;font-size:14px;color:var(--pine);}
 .au-a li::before{content:"✓ ";color:var(--teal);}
 .au-r{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:28px 32px;border-radius:26px;background:#fff;}
 .au-rk{margin:0 0 12px;font-family:var(--display);font-size:24px;color:var(--pine);}
@@ -430,10 +399,11 @@ CSS = '''
 .au-rc b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--ink);}
 .au-rc > span{color:var(--muted);font-size:15px;margin-bottom:10px;}
 .au-rc .btn{width:auto;}
-@media (max-width:960px){.au-g{grid-template-columns:minmax(0,1fr);gap:36px;} .au-f{max-width:620px;margin:0 auto;}}
+@media (max-width:960px){.au-g{grid-template-columns:minmax(0,1fr);gap:40px;} .au-f{position:static;max-width:560px;margin:0 auto;}}
 @media (max-width:860px){.au-r{grid-template-columns:minmax(0,1fr);padding:24px 22px;}}
-@media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;} .au-d{transform:none;padding:22px 18px;}
-  .au-kp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .au-kt.big{grid-column:1 / -1;} .au-dh b{font-size:21px;}}
+@media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;} .au-d{transform:none;padding:24px 20px;}
+  .au-m{grid-template-columns:minmax(0,1fr);justify-items:center;} .au-m > div:last-child{width:100%;}
+  .au-dh{flex-direction:column;align-items:flex-start;gap:4px;} .au-dh b{font-size:28px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 i = head.rindex('</style>')
