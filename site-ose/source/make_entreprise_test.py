@@ -42,6 +42,13 @@ DIAG = ('<div class="dx">' +
         dx_row('dx-ok', 'Avec l’audit managérial', [SYMPT, ('search', 'L’audit managérial', 'on'), ('rx', 'Le plan d’action', '')]) +
         '</div>')
 
+WP = open('/home/user/optp-site/deploy-winter-pack/index.html', encoding='utf-8').read()
+_q = WP.index('id="qui"')
+WP_ROUND = re.search(r'<img class="blob elodie" src="([^"]+)"', WP[_q:]).group(1)
+_a = WP.index('id="avis"')
+WP_WALL = WP[WP.index('<p class="sp-google big">', _a):WP.index('</section>', _a)]
+WP_WALL = WP_WALL[:WP_WALL.rindex('</div>')]          # drop the closing div of its .wrap
+
 s = open(SRC, encoding='utf-8').read()
 head = s[:s.index('<header')]
 header = s[s.index('<header'):s.index('</header>') + len('</header>')]
@@ -150,15 +157,18 @@ RESULTS = ['Une photo manager par manager, pas une moyenne d’entreprise.',
            'Un plan d’action : chaque action a un responsable, une date et un indicateur.']
 
 def problem_block():
-    answer = ('<div class="xp-a"><div><span class="xp-al">À la fin de l’audit</span>'
-              '<p class="xp-q">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
-              '<p class="xp-r">Vous savez où agir en priorité.</p></div>'
-              '<ul class="xp-m">' + ''.join('<li>%s<span>%s</span></li>' % (CHK, m) for m in RESULTS) + '</ul>'
-              '<div class="xp-ab"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a>'
-              '<p class="xp-nb">Aucune obligation de formation.</p></div></div>')
-    return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
-            '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
-            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>' + answer)
+    notes = ''.join('<div><span class="w-pq">%s</span>%s</div>' % (a, b) for a, b in PROBLEM)
+    return ('<h2 class="h2">Je ne vais pas vous expliquer que le management est important.</h2>'
+            '<p class="w-cons">Vous le savez déjà :</p><div class="w-notes">' + notes + '</div>')
+
+# « À la fin de l'audit »: the Winter Pack « Pour qui » layout, a mint card of ticks and a yellow post-it
+def results_block():
+    return ('<span class="hand">À la fin de l’audit</span><h2 class="h2">Vous savez où agir en priorité.</h2>'
+            '<p class="sub">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
+            '<div class="w-for"><div class="w-yes"><ul class="w-marks">' +
+            ''.join('<li><span class="w-dot" aria-hidden="true"></span><span>%s</span></li>' % m for m in RESULTS) + '</ul></div>'
+            '<div class="w-postit"><h3>Aucune obligation de formation.</h3><p>' + NOT_THIS[2][2] + '</p></div></div>'
+            '<div class="ctarow"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div>')
 
 def domains_block():
     col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
@@ -178,12 +188,12 @@ def call_block():
             '<a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je réserve mon appel ' + ARR + '</a></div>')
 
 def me_block():
-    return ('<div class="xm"><div class="xm-v"><img src="' + TEAL_ARCH + '" alt="Élodie Boyer" width="420" height="540"></div>'
-            '<div class="xm-t"><span class="hand">Pourquoi moi</span><h3 class="au-h3">J’ai dirigé avant de former.</h3>'
-            '<p>Responsable d’agence, puis directrice de site chez Adecco, puis directrice adjointe d’un réseau de 500 collaborateurs et 66 managers, au comité de direction.</p>'
-            '<ul class="xm-s">' + ''.join('<li><b>%s</b><span>%s</span></li>' % st for st in ME_STATS) + '</ul>'
-            '<blockquote class="xm-q">Je ne viens pas vous expliquer le management avec un modèle. Je viens regarder ce qui se passe chez vous, et vous le dire franchement.</blockquote>'
-            '</div></div>')
+    return ('<div class="w-me"><img class="w-round" src="' + WP_ROUND + '" alt="Élodie Boyer" width="640" height="640">'
+            '<div><span class="hand">Pourquoi moi</span><h2 class="h2">J’ai dirigé avant de former.</h2>'
+            '<p class="sub">Responsable d’agence, puis directrice de site chez Adecco, puis directrice adjointe d’un réseau de 500 collaborateurs et 66 managers, au comité de direction.</p>'
+            '<div class="w-creds"><div><b>CNAM</b>Master en droit du travail</div><div><b>ESSEC</b>Certification management</div></div>'
+            '<p class="w-big">Je ne viens pas vous expliquer le management avec un modèle. Je viens regarder ce qui se passe chez vous, et vous le dire franchement.</p></div></div>'
+            '<ul class="w-stats">' + ''.join('<li><b>%s</b><span>%s</span></li>' % st for st in ME_STATS) + '</ul>')
 
 # The six steps Élodie sent on 14 December, word for word (apostrophes made typographic). They replace the dated steps above,
 # which stay only because make_audit_steps_visuals.py reads them. (label, headline, text)
@@ -215,13 +225,11 @@ STEP_ICONS = [
 ]
 # STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
 def audit_block():
-    """Her 6 steps, big numbers and her headline only (her style guide: « De gros chiffres, jamais un texte discret »).
-    The long text of each step stays in AUDIT_STEPS6 but is no longer shown (« trop de texte »)."""
-    items = ''.join('<li><span class="au-n">%02d</span><span class="au-k">%s</span><h4>%s</h4></li>' % (i + 1, k, h)
-                    for i, (k, h, t) in enumerate(AUDIT_STEPS6))
-    return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
-            '<ol class="au-l">' + items + '</ol>'
-            '<div class="au-no"><p class="au-nt">Aucune obligation de formation.</p><p>' + NOT_THIS[2][2] + '</p></div></div>')
+    """Her 6 steps: label and headline (the long text stays in AUDIT_STEPS6), in the step cards of the Winter Pack site."""
+    li = lambda i, k, h: '<li><span class="w-sn">%d</span><div><b>%s</b><p>%s</p></div></li>' % (i + 1, k, h)
+    track = lambda a, b: ('<div class="w-track"><ol>' + ''.join(li(i, k, h) for i, (k, h, t) in enumerate(AUDIT_STEPS6) if a <= i < b) + '</ol></div>')
+    return ('<span class="hand">L’audit, étape par étape</span><h2 class="h2">Comment se déroule l’audit</h2>'
+            '<div class="w-tracks">' + track(0, 3) + track(3, 6) + '</div>')
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -245,12 +253,12 @@ FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un fina
 main = '''<main id="top">
 <section class="fh ent-h"><div class="wrap">
   <div class="fh-t"><span class="hand">Entreprises · formation et accompagnement des managers</span>
-    <h1>Vos managers ont été promus pour leur expertise. <em>Je les forme à manager.</em></h1>
+    <h1>Vos managers ont été promus pour leur expertise. <span class="mark">Je les forme à manager.</span></h1>
     <p class="fh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
     <p class="lede">Je travaille avec vos managers sur ce qu’ils vivent vraiment : leur posture, leurs rituels, leurs entretiens, leurs tensions d’équipe. Pour qu’ils repartent avec une méthode qu’ils appliquent dès le lendemain.</p>
     <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn ghost2" href="#programmes">Voir les programmes</a></div></div>
   <div class="fh-v"><div class="arch"><img src="''' + arch + '''" alt="Élodie Boyer" width="420" height="540"></div>
-    <div class="fh-st"><b>12</b>participants max</div><div class="fh-st s2"><b>7</b>programmes</div></div>
+    <div class="fh-st"><b>12</b>participants max</div><div class="fh-st s2"><b>5</b>programmes</div></div>
 </div>
 <div class="wrap"><ul class="fh-s"><li><b>Sur site ou à distance</b><span>ou en format hybride, selon vos équipes</span></li><li><b>OPCO</b><span>financement possible</span></li><li><b>Démarrage rapide</b><span>selon le planning défini ensemble</span></li></ul></div></section>
 
@@ -282,11 +290,11 @@ main = '''<main id="top">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2><p class="sub">Aucun médecin ne vous prescrit un traitement sans vous avoir examiné : il pose d’abord un diagnostic. <b>Pour vos managers, c’est pareil.</b> Avant de les former, il faut savoir ce qui ne fonctionne pas.</p></div>
   ''' + DIAG + '''
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
-  ''' + problem_block() + '''
-  ''' + audit_block() + '''
-  ''' + me_block() + '''
-  ''' + call_block() + '''
 </div></section>
+<section class="room peach w-band" id="audit-constat"><div class="wrap">''' + problem_block() + '''</div></section>
+<section class="room mint w-band" id="audit-etapes"><div class="wrap">''' + audit_block() + '''</div></section>
+<section class="room w-band" id="audit-resultat"><div class="wrap">''' + results_block() + '''</div></section>
+<section class="room peach w-band" id="audit-moi"><div class="wrap">''' + me_block() + call_block() + '''</div></section>
 
 <section class="room peach" id="programmes"><div class="wrap">
   <div class="ctr"><span class="hand">Formations sur mesure</span><h2 class="h2">Des programmes construits pour vos managers</h2>
@@ -295,11 +303,13 @@ main = '''<main id="top">
   <ul class="prg-i"><li>Sur site, à distance ou hybride</li><li>12 participants maximum</li><li>Apports, mises en situation, jeux de rôles</li><li>Évaluation par QCM</li><li>Financement OPCO possible</li><li>Analyse des besoins pour les personnes en situation de handicap</li></ul>
 </div></section>
 
-<section class="room peach" id="etapes"><div class="wrap">
+<section class="room" id="etapes"><div class="wrap">
   <div class="ctr"><span class="hand">Les étapes</span><h2 class="h2">Comment se passe une formation ?</h2></div>
   ''' + steps(STEPS) + '''
   <div class="ctarow center"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div>
 </div></section>
+
+<section class="room peach" id="avis"><div class="wrap"><span class="hand">Ils en parlent mieux que moi</span><h2 class="h2">Ce qu’en disent les managers formés</h2>''' + WP_WALL + '''</div></section>
 
 <section class="room" id="faq"><div class="wrap fqw">
   <div><span class="hand">FAQ</span><h2 class="h2">Vos questions</h2>
@@ -311,11 +321,70 @@ main = '''<main id="top">
   <span class="hand">Et maintenant ?</span><h2 class="h2">Parlons de vos managers.</h2>
   <p class="sub">30 minutes pour comprendre votre situation et voir ensemble par où commencer : l’audit, une formation ou les outils.</p>
   <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn soft" href="''' + CONTACT + '''">Demander un devis</a></div>
+  <div class="w-sig"><i>Élodie</i></div>
 </div></section>
 '''
 
 CSS = '''
 /* entreprises (test) */
+/* blocks of the Winter Pack site (winterpack.oseprendretaplace.fr), prefixed w- */
+#top .ctr{text-align:left;align-items:flex-start;} #top .ctr .h2,#top .ctr .sub{margin-inline:0;}
+#top .ent-cta{text-align:left;align-items:flex-start;} #top .ent-cta .ctas{justify-content:flex-start;}
+#top .stp + .ctarow,#etapes .ctarow{justify-content:flex-start;}
+main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
+.w-cons{margin:0;font-family:var(--hand);font-weight:700;font-size:32px;line-height:1;color:var(--ember-ink);transform:rotate(-1deg);display:inline-block;}
+.w-notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px;margin-top:34px;}
+.w-notes div{grid-column:span 2;position:relative;padding:28px 24px 28px;border-radius:6px 6px 22px 6px;background:var(--paper);font-family:var(--display);font-size:19px;line-height:1.35;color:var(--ink);box-shadow:0 18px 30px -24px rgba(29,42,40,.5);--r:0deg;transform:rotate(var(--r));animation:wFloat 5.5s ease-in-out infinite;}
+.w-notes div:nth-child(1){--r:-1.6deg;} .w-notes div:nth-child(2){--r:1.2deg;background:#FFFBF7;animation-duration:6.5s;animation-delay:-2s;}
+.w-notes div:nth-child(3){--r:-.8deg;animation-duration:6s;animation-delay:-4s;}
+.w-notes div:nth-child(4){grid-column:2 / span 2;--r:1deg;animation-duration:6.2s;animation-delay:-1s;}
+.w-notes div:nth-child(5){grid-column:4 / span 2;--r:-1.2deg;background:#FFFBF7;animation-duration:5.8s;animation-delay:-3s;}
+.w-notes div::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(15,134,138,.22);border-radius:3px;transform:rotate(-3deg);}
+.w-notes div:hover{animation-play-state:paused;}
+.w-pq{display:block;margin-bottom:8px;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1;color:var(--ember-ink);}
+@keyframes wFloat{0%,100%{transform:translateY(0) rotate(var(--r));}50%{transform:translateY(-7px) rotate(calc(var(--r) * -.6));}}
+.w-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px;}
+.w-track{background:var(--paper);border-radius:28px;padding:32px 30px 12px;box-shadow:0 18px 40px -30px rgba(29,42,40,.35);}
+.w-track ol{list-style:none;margin:0;padding:0;}
+.w-track li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:24px;}
+.w-track li:not(:last-child)::before{content:"";position:absolute;left:21px;top:46px;bottom:2px;width:2px;background:repeating-linear-gradient(180deg,var(--teal) 0 5px,transparent 5px 10px);opacity:.5;}
+.w-sn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal);font-family:var(--display);font-size:19px;}
+.w-track + .w-track .w-sn{background:var(--peach2);color:var(--ember-ink);}
+.w-track + .w-track li:last-child .w-sn{background:var(--ember);color:#3A1A08;}
+.w-track b{display:block;margin-top:2px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.w-track li p{margin:4px 0 0;font-family:var(--display);font-size:clamp(20px,1.9vw,23px);line-height:1.25;color:var(--ink);text-wrap:balance;}
+.w-for{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;margin-top:30px;align-items:center;}
+.w-yes{padding:30px;border-radius:28px;background:var(--mint);}
+.w-marks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.w-marks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-weight:700;font-size:16.5px;line-height:1.5;color:var(--ink);}
+.w-dot{position:relative;width:26px;height:26px;border-radius:50%;background:var(--teal);}
+.w-dot::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.w-postit{position:relative;padding:32px 30px 28px;border-radius:4px 4px 18px 4px;background:#FFF1C9;transform:rotate(2deg);box-shadow:0 24px 30px -22px rgba(29,42,40,.55);}
+.w-postit::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(15,134,138,.25);border-radius:3px;transform:rotate(-4deg);}
+.w-postit h3{margin:0 0 12px;font-family:var(--hand);font-weight:700;font-size:34px;line-height:1;color:var(--ink);}
+.w-postit p{margin:0;font-family:var(--hand);font-weight:600;font-size:23px;line-height:1.25;color:var(--ink);}
+#audit-resultat .ctarow{margin-top:40px;justify-content:flex-start;}
+.w-me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;}
+.w-round{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -28px rgba(8,80,85,.45);}
+.w-creds{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px;}
+.w-creds div{padding:10px 18px;border-radius:999px;background:var(--paper);font-weight:700;font-size:14.5px;box-shadow:0 8px 20px -16px rgba(29,42,40,.5);}
+.w-creds b{margin-right:6px;font-family:var(--display);font-weight:400;font-size:20px;color:var(--pine);}
+.w-big{margin:22px 0 0;font-family:var(--hand);font-weight:700;font-size:clamp(28px,3vw,36px);line-height:1.15;color:var(--pine);transform:rotate(-1deg);}
+.w-stats{list-style:none;margin:56px 0 0;padding:28px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;border-top:1.5px dashed rgba(8,80,85,.16);border-bottom:1.5px dashed rgba(8,80,85,.16);}
+.w-stats li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;}
+.w-stats li + li{border-left:1.5px dashed rgba(8,80,85,.16);}
+.w-stats b{font-family:var(--display);font-weight:400;font-size:clamp(32px,4vw,50px);line-height:1;color:var(--pine);white-space:nowrap;}
+.w-stats li:nth-child(odd) b{color:var(--ember-ink);}
+.w-stats span{max-width:18ch;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--muted);}
+#audit-moi .xc{background:var(--paper);}
+.w-sig{margin-top:28px;}
+.w-sig i{display:inline-block;font-family:var(--hand);font-style:normal;font-weight:700;font-size:46px;line-height:1;color:var(--ember-ink);transform:rotate(-3deg);}
+@media (prefers-reduced-motion:reduce){.w-notes div{animation:none;}}
+@media (max-width:860px){.w-notes,.w-tracks,.w-for,.w-me{grid-template-columns:minmax(0,1fr);}
+  .w-notes div,.w-notes div:nth-child(4),.w-notes div:nth-child(5){grid-column:auto;--r:0deg;}
+  .w-postit{transform:rotate(1deg);} .w-round{max-width:280px;}}
+@media (max-width:560px){.w-stats{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0;} .w-stats li{padding:16px 0;} .w-stats li + li{border-left:0;border-top:1.5px dashed rgba(8,80,85,.16);}
+  .w-track{padding:26px 20px 8px;} .w-yes{padding:24px 20px;} .w-postit{padding:28px 22px 24px;}}
 .w3{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:none;}
 .w3-c{position:relative;display:flex;flex-direction:column;gap:12px;padding:30px 28px 24px;border-radius:26px;background:var(--paper);border:2px solid var(--line);box-shadow:0 24px 40px -34px rgba(8,80,85,.6);}
 .w3-c.dark{background:var(--pine);border-color:var(--pine);color:#fff;}
