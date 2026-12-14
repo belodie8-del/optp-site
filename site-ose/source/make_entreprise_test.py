@@ -17,7 +17,11 @@ header = s[s.index('<header'):s.index('</header>') + len('</header>')]
 tail = s[s.index('</main>'):]
 arch = re.search(r'<div class="arch"><img src="([^"]+)"', s).group(1)
 a = s.index('<div class="sp-band">')
-logos = s[a:s.index('</section>', a) if s.find('</section>', a) < s.find('<section', a) else s.index('<section', a)].strip()
+band = s[a:s.index('<section', a)]
+LOGOS = re.findall(r'<img src="([^"]+)" alt="([^"]+)"', band)
+RANDSTAD = 'data:image/svg+xml;base64,' + __import__('base64').b64encode(open('/home/user/optp-site/site-ose/images/clients/randstad.svg', 'rb').read()).decode()
+tiles = ('<li><img src="%s" alt="Randstad"></li>' % RANDSTAD + '<li class="txt">CPAM du Gard</li>' +
+         ''.join('<li><img src="%s" alt="%s"></li>' % (src, alt) for src, alt in LOGOS))
 
 def rep(x, a, b):
     assert x.count(a) == 1, a[:60]
@@ -92,24 +96,21 @@ FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un fina
        ('Où se déroule la formation ?', 'En présentiel, dans vos locaux.'),
        ('Combien de managers par session ?', '12 participants maximum.'),
        ('Dans quel délai pouvons-nous démarrer ?', 'La formation commence dans le mois qui suit la signature de la convention de formation, selon le planning défini ensemble.'),
-       ('Les programmes peuvent-ils être adaptés à notre secteur ?', 'Oui. Chaque programme est construit à partir de vos situations réelles, comme les parcours des responsables d’agence du Groupe CREO ou la boussole du manager de la CPAM du Gard.'),
+       ('Les programmes peuvent-ils être adaptés à notre secteur ?', 'Oui. Chaque programme est construit à partir de vos situations réelles et des réalités de votre secteur.'),
        ('Comment les acquis sont-ils évalués ?', 'Par un QCM et, selon les programmes, par des mises en pratique.'),
        ('Accueillez-vous des personnes en situation de handicap ?', 'Oui. Les besoins de chaque personne sont analysés avant la formation.'),
        ('Quelle différence entre l’audit managérial et l’audit offert du site ?', 'L’audit offert est un questionnaire en ligne, pour un manager seul. L’audit managérial s’adresse à l’entreprise : il réunit les réponses de vos managers, des entretiens et vos objectifs, pour aboutir à un plan d’action.')]
 
 main = '''<main id="top">
-<section class="fh ent-h"><div class="wrap">
-  <div class="fh-t"><span class="hand">Entreprises · formation et accompagnement des managers</span>
+<section class="ent-hero"><div class="wrap eh">
+  <div class="eh-t"><span class="hand">Pour les entreprises</span>
     <h1>Vos managers ont été promus pour leur expertise. <em>Je les forme à manager.</em></h1>
-    <p class="fh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
-    <p class="lede">Je travaille avec vos managers sur ce qu’ils vivent vraiment : leur posture, leurs rituels, leurs entretiens, leurs tensions d’équipe. Pour qu’ils repartent avec une méthode qu’ils appliquent dès le lendemain.</p>
-    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn ghost2" href="#programmes">Voir les programmes</a></div></div>
-  <div class="fh-v"><div class="arch"><img src="''' + arch + '''" alt="Élodie Boyer" width="420" height="540"></div>
-    <div class="fh-st"><b>12</b>participants max</div><div class="fh-st s2"><b>7</b>programmes</div></div>
+    <p class="eh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
+    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn eh-gh" href="#programmes">Voir les programmes</a></div>
+    <div class="eh-me"><img src="''' + arch + '''" alt="Élodie Boyer" width="72" height="72"><span><b>Élodie Boyer</b>Formatrice en management · +10 ans de terrain RH et management</span></div></div>
+  <div class="eh-l"><p class="eh-lk">Ils m’ont confié leurs managers</p><ul class="eh-g">''' + tiles + '''</ul></div>
 </div>
-<div class="wrap"><ul class="fh-s"><li><b>Sur site</b><span>la formation se déroule dans vos locaux</span></li><li><b>OPCO</b><span>financement possible</span></li><li><b>1 mois</b><span>pour démarrer après la signature de la convention</span></li></ul></div></section>
-
-''' + logos + '''
+<div class="wrap"><ul class="eh-s"><li><b>300</b>managers formés</li><li><b>Sur site</b>dans vos locaux</li><li><b>12</b>participants max</li><li><b>OPCO</b>financement possible</li></ul></div></section>
 
 <section class="room mint" id="offres"><div class="wrap">
   <div class="ctr"><span class="hand">Travailler ensemble</span><h2 class="h2">3 façons d’accompagner vos managers</h2>
@@ -142,21 +143,7 @@ main = '''<main id="top">
   <ul class="prg-i"><li>Sur site, dans vos locaux</li><li>12 participants maximum</li><li>Apports, mises en situation, jeux de rôles</li><li>Évaluation par QCM</li><li>Financement OPCO possible</li><li>Analyse des besoins pour les personnes en situation de handicap</li></ul>
 </div></section>
 
-<section class="room" id="realisations"><div class="wrap">
-  <div class="ctr"><span class="hand">Réalisations</span><h2 class="h2">Du sur-mesure, concrètement</h2></div>
-  <div class="ref">
-    <article class="ref-c big"><span class="trk-k">CPAM du Gard · Campus Manager</span><h3>La boussole du manager</h3>
-      <p>Le 4 décembre 2026, les managers de la CPAM du Gard ont retenu ensemble 12 pratiques managériales face aux situations qu’ils vivent : annoncer une réorganisation, gérer un conflit, déléguer sans tout refaire, reconnaître la performance sans prime ni promotion…</p>
-      <p>Chaque pratique est devenue une fiche : avec qui, sous quelle forme, combien de temps, étape par étape, et le piège à éviter.</p>
-      <ul class="ref-p"><li><b>Pilier 1</b>Porter les valeurs de la Sécurité sociale</li><li><b>Pilier 2</b>Piloter l’activité</li><li><b>Pilier 3</b>Animer le collectif</li><li><b>Pilier 4</b>Anticiper et adapter l’organisation</li></ul>
-      <p class="ref-n"><b>12</b> pratiques · <b>4</b> piliers · <b>12</b> fiches pratiques</p></article>
-    <article class="ref-c"><span class="trk-k">Groupe CREO</span><h3>Deux parcours pour ses responsables d’agence</h3>
-      <p><b>« Du terrain au management »</b> pour celles et ceux qui prennent leur poste, et <b>« De l’opérationnel au stratégique »</b> pour les responsables confirmés.</p>
-      <p>Deux programmes de 3 jours, entièrement construits autour du quotidien d’une agence : priorités, rituels, délégation, pilotage des résultats.</p></article>
-  </div>
-</div></section>
-
-<section class="room peach" id="etapes"><div class="wrap">
+ection class="room peach" id="etapes"><div class="wrap">
   <div class="ctr"><span class="hand">Les étapes</span><h2 class="h2">Comment se passe une formation ?</h2></div>
   ''' + steps(STEPS) + '''
   <div class="ctarow center"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div>
@@ -177,6 +164,32 @@ main = '''<main id="top">
 
 CSS = '''
 /* entreprises (test) */
+.ent-hero{background:var(--pine);color:#fff;padding-block:clamp(56px,7vw,96px) 0;position:relative;overflow:hidden;}
+.ent-hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:rgba(255,255,255,.05);}
+.eh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;position:relative;}
+.eh .hand{color:var(--ember);}
+.eh h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,4.2vw,56px);line-height:1.06;margin:10px 0 18px;color:#fff;max-width:18ch;}
+.eh h1 em{font-style:normal;font-family:var(--hand);font-weight:700;color:var(--ember);font-size:1.1em;display:inline-block;transform:rotate(-2deg);}
+.eh-sub{margin:0 0 28px;font-size:19px;line-height:1.55;color:var(--on-pine-soft);max-width:44ch;}
+.eh .ctas .btn{width:auto;}
+.btn.eh-gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);box-shadow:none;}
+.btn.eh-gh:hover{background:rgba(255,255,255,.1);color:#fff;}
+.eh-me{display:flex;align-items:center;gap:14px;margin-top:30px;}
+.eh-me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--ember);}
+.eh-me span{font-size:14.5px;line-height:1.45;color:var(--on-pine-soft);}
+.eh-me b{display:block;font-size:16px;color:#fff;}
+.eh-l{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:clamp(22px,3vw,32px);}
+.eh-lk{margin:0 0 18px;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--ember);text-align:center;}
+.eh-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.eh-g li{display:grid;place-items:center;height:96px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 18px 30px -24px rgba(0,0,0,.6);}
+.eh-g li img{display:block;max-height:46px;max-width:100%;width:auto;object-fit:contain;}
+.eh-g li img[alt="Actua"]{max-height:64px;}
+.eh-g li.txt{font-family:var(--display);font-size:22px;line-height:1.1;color:var(--pine);text-align:center;}
+.eh-s{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:26px 0 30px;border-top:1.5px dashed rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.eh-s li{display:flex;flex-direction:column;gap:2px;font-size:14.5px;color:var(--on-pine-soft);}
+.eh-s b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;color:#FFCFA3;}
+@media (max-width:900px){.eh{grid-template-columns:minmax(0,1fr);} .eh-s{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:420px){.eh-g li{height:84px;}}
 .ent-h h1{max-width:20ch;font-size:clamp(38px,4.4vw,60px);}
 .nv{display:inline-block;margin-bottom:6px;padding:5px 12px;border-radius:999px;background:var(--ember);color:#2B1304;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
 .aud-e .stp,.room#etapes .stp{margin-top:44px;}
