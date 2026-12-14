@@ -140,8 +140,13 @@ RECEIVE = ['Un niveau de maturité managériale, sur quatre niveaux, avec le sco
            'Un plan d’action sur 6 à 12 mois : qui fait quoi, dans quel ordre.']
 
 def audit_block():
-    steps_html = ''.join('<li><span class="au-n">%d</span><div><span class="au-k">%s</span><h4>%s</h4><p>%s</p><p class="au-w"><span>Pour vous</span>%s</p></div></li>'
-                         % (i + 1, k, h, d, w) for i, (k, h, d, w) in enumerate(AUDIT_STEPS))
+    tabs = ''.join('<button type="button" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s"%s><span>%d</span>%s</button>'
+                   % (i, i, 'true' if i == 0 else 'false', '' if i == 0 else ' tabindex="-1"', i + 1, d) for i, (d, h, p, w) in enumerate(AUDIT_STEPS))
+    panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div><span class="au-pd">Étape %d · %s</span><h4>%s</h4><p>%s</p></div>'
+                     '<p class="au-pw"><span>Pour vous</span>%s</p></div>'
+                     % (i, i, '' if i == 0 else ' hidden', i + 1, d, h, p, w) for i, (d, h, p, w) in enumerate(AUDIT_STEPS))
+    steps_html = ('<div class="au-tb" role="tablist" aria-label="Les étapes de l’audit">' + tabs + '</div>' + panels +
+                  '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>')
     st = lambda v: ('ko', 'Chantier prioritaire') if v <= 8 else (('mid', 'Fragile') if v <= 13 else ('ok', 'Solide'))
     bars = ''.join('<li class="%s"><span class="au-bl">%s</span><span class="au-bt"><i style="width:%.1f%%"></i></span></li>'
                    % (st(v)[0], n, 100 * v / 18) for n, v in DOMAINS)
@@ -159,12 +164,22 @@ def audit_block():
            '<p class="au-t">Votre plan d’action sur 6 à 12 mois</p><ul class="au-a">' +
            ''.join('<li>%s</li>' % t for t in ('Qui fait quoi', 'Dans quel ordre', 'Avec quel effort')) + '</ul></div>')
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
-            '<div class="au-g"><div><ol class="au-l">' + steps_html + '</ol>'
-            '<p class="au-fm">La journée existe en deux formats, sur site et à distance, avec la même grille et le même nombre d’entretiens.</p></div>'
-            '<figure class="au-f">' + doc + '<figcaption>Exemple de rapport, à titre d’illustration</figcaption></figure></div>'
-            '<div class="au-r"><div><p class="au-rk">Ce que vous recevez</p>' + ul(RECEIVE) +
-            '</div><div class="au-rc"><b>Sur devis</b><span>sur site ou à distance</span><a class="btn rdvbtn" href="' + RDV +
-            '" target="_blank" rel="noopener">Parler de l’audit ' + ARR + '</a></div></div></div>')
+            + steps_html +
+            '<p class="au-fm">La journée existe en deux formats, sur site et à distance, avec la même grille et le même nombre d’entretiens.</p>'
+            '<div class="au-g"><figure class="au-f">' + doc + '<figcaption>Exemple de rapport, à titre d’illustration</figcaption></figure>'
+            '<div class="au-r"><p class="au-rk">Ce que vous recevez</p>' + ul(RECEIVE) +
+            '<div class="au-rc"><b>Sur devis</b><span>sur site ou à distance</span><a class="btn rdvbtn" href="' + RDV +
+            '" target="_blank" rel="noopener">Parler de l’audit ' + ARR + '</a></div></div></div></div>')
+
+# the tabs of « Comment se déroule l’audit »: click a date, the arrow keys, or « Étape précédente / suivante »
+AU_JS = '''<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.au-tb [role=tab]')),cur=0;if(!tabs.length)return;
+function show(n){cur=(n+tabs.length)%tabs.length;tabs.forEach(function(t,i){var on=i===cur;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+document.getElementById('au-p'+i).hidden=!on;});}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(cur+1);tabs[cur].focus();}if(e.key==='ArrowLeft'){show(cur-1);tabs[cur].focus();}});});
+[].forEach.call(document.querySelectorAll('.au-nv button'),function(b){b.addEventListener('click',function(){show(cur+(+b.dataset.step));});});})();
+</script>'''
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -365,19 +380,26 @@ CSS = '''
 .au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--mint);}
 .au-hd{text-align:center;}
 .au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-.au-g{margin-top:40px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:start;}
-.au-l{list-style:none;margin:0;padding:0;display:grid;}
-.au-l li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed rgba(8,80,85,.2);}
-.au-l li:first-child{padding-top:0;} .au-l li:last-child{border-bottom:0;}
-.au-n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ember);color:#fff;font-family:var(--display);font-size:21px;}
-.au-l li:last-child .au-n{background:var(--pine);}
-.au-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.au-l h4{margin:4px 0;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;color:var(--ink);}
-.au-l p{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
-.au-l .au-w{margin-top:10px;padding:10px 14px;border-radius:14px;background:#fff;font-weight:700;color:var(--pine);}
-.au-w span{display:block;margin-bottom:2px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);}
-.au-fm{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--muted);}
-.au-f{margin:0;position:sticky;top:96px;}
+.au-tb{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.au-tb button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:2px solid transparent;border-radius:18px;background:rgba(255,255,255,.55);font:inherit;font-weight:800;font-size:15px;color:var(--pine);cursor:pointer;}
+.au-tb button span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--ember);font-family:var(--display);font-weight:400;font-size:16px;color:var(--ember-ink);}
+.au-tb button:hover{background:#fff;}
+.au-tb button[aria-selected=true]{background:#fff;border-color:var(--ember);box-shadow:0 14px 24px -18px rgba(8,80,85,.7);}
+.au-tb button[aria-selected=true] span{background:var(--ember);color:#2B1304;}
+.au-tb button:focus-visible,.au-nv button:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+.au-pn{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 36px;align-items:center;padding:clamp(24px,3.6vw,40px);border-radius:28px;background:#fff;box-shadow:0 26px 44px -32px rgba(8,80,85,.7);}
+.au-pn[hidden]{display:none;}
+.au-pd{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.au-pn h4{margin:6px 0 10px;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,32px);line-height:1.15;color:var(--ink);text-wrap:balance;}
+.au-pn p{margin:0;font-size:16px;line-height:1.6;color:var(--ink);}
+.au-pn .au-pw{padding:20px 22px;border-radius:18px;background:var(--pine);font-weight:700;font-size:16px;line-height:1.5;color:#fff;}
+.au-pw span{display:block;margin-bottom:3px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);}
+.au-nv{margin-top:14px;display:flex;justify-content:space-between;gap:10px;}
+.au-nv button{padding:10px 16px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:14.5px;color:var(--pine);cursor:pointer;}
+.au-nv button:hover{background:rgba(255,255,255,.6);}
+.au-g{margin-top:52px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;}
+.au-fm{margin:14px auto 0;max-width:640px;text-align:center;font-size:14px;line-height:1.5;color:var(--muted);}
+.au-f{margin:0;}
 .au-f figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);}
 .au-d{padding:30px 32px 32px;border-radius:12px;background:#fff;box-shadow:0 34px 60px -32px rgba(8,80,85,.75);transform:rotate(1.2deg);}
 .au-dh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:4px double var(--pine);}
@@ -411,19 +433,22 @@ CSS = '''
 .au-a{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
 .au-a li{padding:7px 12px;border-radius:999px;background:var(--mint);font-weight:700;font-size:14px;color:var(--pine);}
 .au-a li::before{content:"✓ ";color:var(--teal);}
-.au-r{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:28px 32px;border-radius:26px;background:#fff;}
+.au-r{display:flex;flex-direction:column;gap:0;padding:32px;border-radius:26px;background:#fff;}
 .au-rk{margin:0 0 12px;font-family:var(--display);font-size:24px;color:var(--pine);}
-.au-rc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.au-rc{margin-top:22px;padding-top:20px;border-top:1.5px dashed var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
 .au-rc b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--ink);}
 .au-rc > span{color:var(--muted);font-size:15px;margin-bottom:10px;}
 .au-rc .btn{width:auto;}
-@media (max-width:960px){.au-g{grid-template-columns:minmax(0,1fr);gap:40px;} .au-f{position:static;max-width:560px;margin:0 auto;}}
-@media (max-width:860px){.au-r{grid-template-columns:minmax(0,1fr);padding:24px 22px;}}
+@media (max-width:960px){.au-g{grid-template-columns:minmax(0,1fr);gap:40px;} .au-f{max-width:560px;margin:0 auto;} .au-r{max-width:560px;width:100%;margin:0 auto;}}
+@media (max-width:860px){.au-pn{grid-template-columns:minmax(0,1fr);} .au-r{padding:24px 22px;}}
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;} .au-d{transform:none;padding:24px 20px;}
   .au-bars li{grid-template-columns:minmax(0,1fr);gap:4px;}
-  .au-dh{flex-direction:column;align-items:flex-start;gap:4px;} .au-dh b{font-size:28px;}}
+  .au-dh{flex-direction:column;align-items:flex-start;gap:4px;} .au-dh b{font-size:28px;}
+  .au-tb{gap:4px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
+  .au-nv button{padding:10px 8px;font-size:13.5px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+main += AU_JS
 i = head.rindex('</style>')
 head = head[:i] + CSS + head[i:]
 open(OUT, 'w', encoding='utf-8').write(head + header + '\n' + main + tail)
