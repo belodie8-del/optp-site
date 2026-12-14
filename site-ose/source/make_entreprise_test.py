@@ -169,10 +169,8 @@ def problem_block():
 
 def domains_block():
     col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
-        '<li><span class="xd-n">%d</span><div><h4>%s</h4><p>%s</p></div></li>' % (start + i, h, t) for i, (h, t) in enumerate(items))))
-    return ('<div class="xd"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3>'
-            '<p class="sub">Les trois premiers, c’est ce que vous avez installé pour vos managers. Les trois suivants, c’est ce qu’ils en font au quotidien. '
-            '<b>Dans la grande majorité des entreprises, les seconds s’expliquent par les premiers.</b></p></div>'
+        '<li><span class="xd-n">%d</span><h4>%s</h4></li>' % (start + i, h) for i, (h, t) in enumerate(items))))
+    return ('<div class="xd"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3></div>'
             '<div class="xd-g">' + col('xd-a', 'Ce que vous avez installé pour vos managers', DOMAINS6[:3], 1) +
             '<span class="xd-x" aria-hidden="true"><i>→</i></span>' + col('xd-b', 'Ce qu’ils en font au quotidien', DOMAINS6[3:], 4) + '</div></div>')
 
@@ -190,10 +188,7 @@ def me_block():
     return ('<div class="xm"><div class="xm-v"><img src="' + TEAL_ARCH + '" alt="Élodie Boyer" width="420" height="540"></div>'
             '<div class="xm-t"><span class="hand">Pourquoi moi</span><h3 class="au-h3">J’ai dirigé avant de former.</h3>'
             '<p>Responsable d’agence, puis directrice de site chez Adecco, puis directrice adjointe d’un réseau de 500 collaborateurs et 66 managers, au comité de direction.</p>'
-            '<p>Dans ce poste, j’allais en agence, en rendez-vous client, je montais les plans d’action commerciaux et je formais les responsables d’agence. '
-            'J’ai recruté des managers, j’en ai fait monter, et j’en ai vu échouer parce qu’on ne leur avait jamais rien donné.</p>'
             '<ul class="xm-s">' + ''.join('<li><b>%s</b><span>%s</span></li>' % st for st in ME_STATS) + '</ul>'
-            '<p class="xm-c">Un Master en droit du travail au CNAM, une certification management de l’ESSEC.</p>'
             '<blockquote class="xm-q">Je ne viens pas vous expliquer le management avec un modèle. Je viens regarder ce qui se passe chez vous, et vous le dire franchement.</blockquote>'
             '</div></div>')
 
@@ -227,12 +222,12 @@ STEP_ICONS = [
 ]
 # STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
 def audit_block():
-    """Her 6 steps in the site's own « Les étapes » component (.stp, the same as « Comment se passe l'inscription ? »
-    on formations.html): numbered circles on a dashed line, kicker, title, text. 3 per row instead of 4."""
-    items = ''.join('<li><span class="stp-n">%d</span><span class="stp-k">%s</span><h4>%s</h4><p>%s</p></li>' % (i + 1, k, h, t)
+    """Her 6 steps, big numbers and her headline only (her style guide: « De gros chiffres, jamais un texte discret »).
+    The long text of each step stays in AUDIT_STEPS6 but is no longer shown (« trop de texte »)."""
+    items = ''.join('<li><span class="au-n">%02d</span><span class="au-k">%s</span><h4>%s</h4></li>' % (i + 1, k, h)
                     for i, (k, h, t) in enumerate(AUDIT_STEPS6))
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
-            '<ol class="stp stp6">' + items + '</ol></div>')
+            '<ol class="au-l">' + items + '</ol></div>')
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -295,7 +290,6 @@ main = '''<main id="top">
   ''' + problem_block() + '''
   ''' + audit_block() + '''
   ''' + domains_block() + '''
-  ''' + notthis_block() + '''
   ''' + me_block() + '''
   ''' + call_block() + '''
 </div></section>
@@ -438,13 +432,17 @@ CSS = '''
 .au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--peach);}
 .au-hd{text-align:center;}
 .au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-/* the audit steps: the site's .stp, 3 per row; the dashed line joins the circles of each row */
-.stp6{margin-top:44px;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px;}
-.stp6::before{display:none;}
-.stp6 li:not(:nth-child(3n))::after{content:"";position:absolute;top:28px;left:calc(50% + 44px);width:calc(100% + 28px - 88px);border-top:2.5px dashed rgba(180,86,31,.35);}
-.stp h4{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.2;margin:0;color:var(--ink);text-wrap:balance;}
-@media (max-width:1020px){.stp6{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;} .stp6 li::after{display:none;}}
-@media (max-width:560px){.stp6{grid-template-columns:minmax(0,1fr);} .au{padding:36px 20px;border-radius:28px;}}
+/* the audit steps: big numbers, one line each */
+.au-l{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px;}
+.au-l li{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:2px solid rgba(180,86,31,.22);}
+.au-n{margin-bottom:8px;font-family:var(--display);font-size:clamp(56px,6vw,78px);line-height:.9;letter-spacing:-.02em;color:var(--ember);}
+.au-l li:last-child .au-n{color:var(--pine);}
+.au-k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.au-l h4{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(21px,2vw,25px);line-height:1.2;color:var(--ink);text-wrap:balance;}
+@media (max-width:860px){.au-l{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.au{padding:36px 20px 20px;border-radius:28px;} .au-l{grid-template-columns:minmax(0,1fr);gap:0;margin-top:28px;}
+  .au-l li{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:18px 0;}
+  .au-n{grid-row:1 / 3;margin:0;font-size:50px;} .au-l h4{font-size:20px;}}
 /* the section that explains the audit: le problème, six domaines, ce que ce n'est pas, pourquoi moi */
 .xp{margin-top:80px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:start;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--pine);}
 .xp-t h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:#fff;text-wrap:balance;}
@@ -459,10 +457,10 @@ CSS = '''
 .xd-k{margin:0;padding-bottom:10px;border-bottom:3px solid var(--ember);font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.1;color:var(--ember-ink);}
 .xd-b .xd-k{border-color:var(--teal);color:var(--teal);}
 .xd-l{list-style:none;margin:0;padding:0;}
-.xd-l li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line);}
+.xd-l li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);}
 .xd-n{font-family:var(--display);font-size:46px;line-height:.9;color:var(--ember);}
 .xd-b .xd-n{color:var(--teal);}
-.xd-l h4{margin:0 0 5px;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;color:var(--ink);}
+.xd-l h4{margin:0;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;color:var(--ink);}
 .xd-l p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted);}
 .xd-x{display:grid;place-items:center;background:linear-gradient(var(--line) 55%,transparent 0) center/2px 12px repeat-y;}
 .xd-x i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pine);color:#fff;font-style:normal;font-size:22px;font-weight:800;}
