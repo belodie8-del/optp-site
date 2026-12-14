@@ -128,6 +128,39 @@ AUDIT_STEPS = [
      'Trois jours plus tard, on reprend le rapport ensemble pendant 1h30, avec vous seul ou avec votre encadrement.',
      'Vous arbitrez le plan d’action ligne à ligne : qui fait quoi, dans quel ordre, sur 6 à 12 mois.'),
 ]
+# « Ce que je viens regarder » and « Ce que vous recevez », placed before the steps (why, then what, then how). Text from
+# her document « Audit Managérial Entreprise »: bloc 3 (the 6 domains), the 4 maturity levels, bloc 5 (what you receive).
+DOMAINS6 = [('Le rôle du manager', 'Comment vous nommez vos managers, ce que vous leur dites du poste, ce que vous leur donnez pour démarrer.'),
+            ('La lecture d’équipe', 'Si vos managers adaptent leur façon de faire à chaque collaborateur, ou appliquent la même à tout le monde.'),
+            ('La posture et l’autorité', 'Ce qui se passe quand une décision de manager est contestée, et qui tranche à la fin.'),
+            ('Le courage et la communication', 'Si les sujets qui fâchent se traitent, ou se contournent jusqu’à vous.'),
+            ('Le pilotage individuel', 'Objectifs, entretiens, délégation, et ce qui reste vraiment dans les agendas quand l’activité monte.'),
+            ('Le collectif', 'Réunions, tensions, et la façon dont vos changements d’organisation sont portés devant les équipes.')]
+LEVELS = [('Chacun fait comme il peut', 'Rien n’est défini. Chaque manager invente sa façon de faire et l’entreprise découvre les problèmes quand ils éclatent.'),
+          ('Les bonnes volontés sans le cadre', 'Il y a de bons managers, mais rien ne tient sans eux. Ce qui marche dans une équipe ne marche pas dans celle d’à côté.'),
+          ('Un cadre qui existe, pas encore un réflexe', 'Le cadre est posé et connu. Il saute dès que l’activité se tend ou qu’un manager change.'),
+          ('Le management est un vrai levier', 'Le cadre tient sans la direction et se transmet aux nouveaux managers.')]
+RECEIVE = [('Un niveau de maturité managériale', ', sur quatre niveaux, avec le score de chacun des six domaines.'),
+           ('Ce qui tient déjà chez vous', ', nommé et prouvé. Il y a toujours quelque chose qui tient.'),
+           ('L’écart entre ce que vous pensez avoir mis en place et ce que j’ai constaté sur le terrain.', ' C’est la partie que mes clients relisent deux fois.'),
+           ('Vos deux ou trois chantiers prioritaires', ', dans l’ordre, et ce qui se passe si vous ne les traitez pas.'),
+           ('Un plan d’action sur 6 à 12 mois', ' : qui fait quoi, dans quel ordre.')]
+
+def what_block():
+    col = lambda k, items, start: ('<div class="wl-c"><p class="wl-k">%s</p><ol class="wl-l">%s</ol></div>' % (k, ''.join(
+        '<li><span class="wl-n">%d</span><div><h4>%s</h4><p>%s</p></div></li>' % (start + i, h, t) for i, (h, t) in enumerate(items))))
+    look = ('<div class="wl"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3>'
+            '<p class="sub">Les trois premiers, c’est ce que vous avez installé pour vos managers. Les trois suivants, c’est ce qu’ils en font au quotidien. '
+            'Dans la grande majorité des entreprises, les seconds s’expliquent par les premiers.</p></div>'
+            '<div class="wl-g">' + col('Ce que vous avez installé', DOMAINS6[:3], 1) +
+            '<span class="wl-x" aria-hidden="true">→</span>' + col('Ce que vos managers en font', DOMAINS6[3:], 4) + '</div></div>')
+    levels = ''.join('<li class="lv%d"><span class="wr-b" style="--w:%d%%"><b>Niveau %d</b></span><div><h4>%s</h4><p>%s</p></div></li>'
+                     % (i + 1, 40 + 20 * i, i + 1, n, t) for i, (n, t) in enumerate(LEVELS))
+    get = ('<div class="wr"><div class="ctr"><span class="hand">Le rapport</span><h3 class="au-h3">Ce que vous recevez</h3></div>'
+           '<div class="wr-g"><div class="wr-lv"><p class="wr-k">Votre niveau de maturité, sur quatre niveaux</p><ol class="wr-s">' + levels + '</ol></div>'
+           '<ul class="wr-d">' + ''.join('<li>%s<span><b>%s</b>%s</span></li>' % (CHK, a, b) for a, b in RECEIVE) + '</ul></div></div>')
+    return look + get
+
 def audit_block():
     tabs = ''.join('<button type="button" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s"%s><span>%d</span>%s</button>'
                    % (i, i, 'true' if i == 0 else 'false', '' if i == 0 else ' tabindex="-1"', i + 1, d) for i, (d, h, p, w) in enumerate(AUDIT_STEPS))
@@ -208,6 +241,7 @@ main = '''<main id="top">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2><p class="sub">Aucun médecin ne vous prescrit un traitement sans vous avoir examiné : il pose d’abord un diagnostic. <b>Pour vos managers, c’est pareil.</b> Avant de les former, il faut savoir ce qui ne fonctionne pas.</p></div>
   ''' + DIAG + '''
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
+  ''' + what_block() + '''
   ''' + audit_block() + '''
 </div></section>
 
@@ -370,6 +404,37 @@ CSS = '''
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;}
   .au-tb{gap:4px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
   .au-nv button{padding:10px 8px;font-size:13.5px;}}
+.wl{margin-top:88px;}
+.wl .ctr .sub{max-width:720px;margin-inline:auto;}
+.wl-g{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:16px;align-items:stretch;}
+.wl-k{margin:0 0 12px;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.1;color:var(--ember-ink);}
+.wl-c:last-child .wl-k{color:var(--teal);}
+.wl-l{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+.wl-l li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:20px;background:#fff;border:2px solid var(--line);}
+.wl-n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ember);color:#2B1304;font-family:var(--display);font-size:19px;}
+.wl-c:last-child .wl-n{background:var(--teal);color:#fff;}
+.wl-l h4{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2;color:var(--ink);}
+.wl-l p{margin:0;font-size:15px;line-height:1.5;color:var(--muted);}
+.wl-x{align-self:center;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pine);color:#fff;font-size:22px;font-weight:800;}
+.wr{margin-top:88px;}
+.wr-g{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;}
+.wr-lv{padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--pine);color:#fff;}
+.wr-k{margin:0 0 18px;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.1;color:var(--ember);}
+.wr-s{list-style:none;margin:0;padding:0;display:grid;gap:16px;}
+.wr-s li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;}
+.wr-b{display:flex;align-items:center;width:var(--w);min-width:96px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;white-space:nowrap;}
+.wr-b b{font-weight:800;}
+.lv1 .wr-b{background:#FFCFA3;color:#2B1304;} .lv2 .wr-b{background:var(--ember);color:#2B1304;}
+.lv3 .wr-b{background:#7FCBCD;color:#063c40;} .lv4 .wr-b{background:#fff;color:var(--pine);}
+.wr-s h4{margin:2px 0 4px;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.2;color:#fff;}
+.wr-s p{margin:0;font-size:14.5px;line-height:1.5;color:var(--on-pine);}
+.wr-d{list-style:none;margin:0;padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--mint);display:grid;gap:16px;}
+.wr-d li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.5;color:var(--ink);}
+.wr-d svg{width:24px;height:24px;margin-top:1px;} .wr-d circle{fill:var(--teal);} .wr-d path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.wr-d b{font-weight:800;color:var(--pine);}
+@media (max-width:900px){.wl-g{grid-template-columns:minmax(0,1fr);} .wl-x{justify-self:center;transform:rotate(90deg);} .wr-g{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:560px){.wl,.wr{margin-top:64px;} .wl-l li{padding:16px;grid-template-columns:36px minmax(0,1fr);gap:12px;} .wl-n{width:36px;height:36px;font-size:16px;}
+  .wr-s li{grid-template-columns:minmax(0,1fr);gap:8px;} .wr-b{width:auto;min-width:0;align-self:start;justify-self:start;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 main += AU_JS
