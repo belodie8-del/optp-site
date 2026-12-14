@@ -102,13 +102,18 @@ FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un fina
        ('Quelle différence entre l’audit managérial et l’audit offert du site ?', 'L’audit offert est un questionnaire en ligne, pour un manager seul. L’audit managérial s’adresse à l’entreprise : il réunit les réponses de vos managers, des entretiens et vos objectifs, pour aboutir à un plan d’action.')]
 
 main = '''<main id="top">
-<section class="ent-hero"><div class="wrap eh">
-  <div class="eh-t"><span class="hand">Pour les entreprises</span>
+<section class="fh ent-h"><div class="wrap">
+  <div class="fh-t"><span class="hand">Entreprises · formation et accompagnement des managers</span>
     <h1>Vos managers ont été promus pour leur expertise. <em>Je les forme à manager.</em></h1>
-    <p class="eh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
-    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div></div>
-  <div class="eh-l"><p class="eh-lk">Ils m’ont confié leurs managers</p><ul class="eh-g">''' + tiles + '''</ul></div>
-</div></section>
+    <p class="fh-sub">Audit managérial, formations sur mesure et outils, construits à partir de vos situations réelles.</p>
+    <p class="lede">Je travaille avec vos managers sur ce qu’ils vivent vraiment : leur posture, leurs rituels, leurs entretiens, leurs tensions d’équipe. Pour qu’ils repartent avec une méthode qu’ils appliquent dès le lendemain.</p>
+    <div class="ctas"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a><a class="btn ghost2" href="#programmes">Voir les programmes</a></div></div>
+  <div class="fh-v"><div class="arch"><img src="''' + arch + '''" alt="Élodie Boyer" width="420" height="540"></div>
+    <div class="fh-st"><b>12</b>participants max</div><div class="fh-st s2"><b>7</b>programmes</div></div>
+</div>
+<div class="wrap"><ul class="fh-s"><li><b>Sur site</b><span>la formation se déroule dans vos locaux</span></li><li><b>OPCO</b><span>financement possible</span></li><li><b>1 mois</b><span>pour démarrer après la signature de la convention</span></li></ul></div></section>
+
+<div class="lg-band"><div class="wrap"><p class="lg-k">Ils m’ont confié leurs managers</p><ul class="lg-g">''' + tiles + '''</ul></div></div>
 
 <section class="room mint" id="offres"><div class="wrap">
   <div class="ctr"><span class="hand">Travailler ensemble</span><h2 class="h2">3 façons d’accompagner vos managers</h2>
@@ -127,8 +132,17 @@ main = '''<main id="top">
 </div></section>
 
 <section class="room" id="audit"><div class="wrap aud-e">
-  <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">Avant de former, comprendre.</h2>
-    <p class="sub">Un état des lieux du management de vos équipes, pour savoir où agir en priorité et ne former que sur ce qui compte.</p></div>
+  <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2></div>
+  <div class="aud-story"><p>Vous êtes fatigué, vous allez chez le médecin. Sans vous examiner, il vous prescrit des vitamines. Peut-être que ça ira mieux. Peut-être pas, si le problème était ailleurs.</p>
+    <p>Dans une équipe, c’est pareil. Quand « ça ne va pas », on lance souvent une formation au management. Mais qu’est-ce qui ne fonctionne pas, exactement ? La posture des managers, leurs rituels, la communication, un conflit qui s’installe ? <b>Sans réponse claire, on forme au hasard.</b></p></div>
+  <div class="par" role="table" aria-label="Le médecin et l’audit managérial">
+    <div class="par-h" role="row"><span role="columnheader">Chez le médecin</span><span aria-hidden="true"></span><span role="columnheader">Dans votre entreprise</span></div>
+    <div class="par-r" role="row"><div class="par-a" role="cell"><span class="par-m">Chez le médecin</span>Fatigue, mauvais sommeil, baisse de forme.</div><div class="par-k" role="rowheader">Les symptômes</div><div class="par-b" role="cell"><span class="par-m">Dans votre entreprise</span>Tensions, départs, entretiens bâclés, managers débordés.</div></div>
+    <div class="par-r" role="row"><div class="par-a" role="cell"><span class="par-m">Chez le médecin</span>Il vous examine, vous pose des questions, demande des analyses.</div><div class="par-k" role="rowheader">Le diagnostic</div><div class="par-b" role="cell"><span class="par-m">Dans votre entreprise</span><b>L’audit managérial :</b> un questionnaire pour chaque manager, des entretiens, l’analyse de vos pratiques.</div></div>
+    <div class="par-r" role="row"><div class="par-a" role="cell"><span class="par-m">Chez le médecin</span>Il prescrit ce dont vous avez besoin, ni plus ni moins.</div><div class="par-k" role="rowheader">Le traitement</div><div class="par-b" role="cell"><span class="par-m">Dans votre entreprise</span><b>Le plan d’action :</b> la bonne formation, pour les bons managers, sur les bons sujets.</div></div>
+  </div>
+  <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
+  <h3 class="aud-h3">Comment se déroule l’audit</h3>
   ''' + steps(AUDIT_STEPS) + '''
   <div class="aud-r"><div><p class="aud-rk">Ce que vous recevez</p>''' + ul(['Un rapport sur le management de vos équipes', 'Vos priorités, classées', 'Un plan d’action concret, présenté lors d’une restitution']) + '''</div>
     <div class="aud-rc"><b>Sur devis</b><span>selon le nombre de managers</span><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Parler de l’audit ''' + ARR + '''</a></div></div>
@@ -162,32 +176,33 @@ ection class="room peach" id="etapes"><div class="wrap">
 
 CSS = '''
 /* entreprises (test) */
-.ent-hero{background:var(--pine);color:#fff;padding-block:clamp(56px,7vw,96px);position:relative;overflow:hidden;}
-.ent-hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:rgba(255,255,255,.05);}
-.eh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;position:relative;}
-.eh .hand{color:var(--ember);}
-.eh h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,4.2vw,56px);line-height:1.06;margin:10px 0 18px;color:#fff;max-width:18ch;}
-.eh h1 em{font-style:normal;font-family:var(--hand);font-weight:700;color:var(--ember);font-size:1.1em;display:inline-block;transform:rotate(-2deg);}
-.eh-sub{margin:0 0 28px;font-size:19px;line-height:1.55;color:var(--on-pine-soft);max-width:44ch;}
-.eh .ctas .btn{width:auto;}
-.btn.eh-gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);box-shadow:none;}
-.btn.eh-gh:hover{background:rgba(255,255,255,.1);color:#fff;}
-.eh-me{display:flex;align-items:center;gap:14px;margin-top:30px;}
-.eh-me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--ember);}
-.eh-me span{font-size:14.5px;line-height:1.45;color:var(--on-pine-soft);}
-.eh-me b{display:block;font-size:16px;color:#fff;}
-.eh-l{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:clamp(22px,3vw,32px);}
-.eh-lk{margin:0 0 18px;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--ember);text-align:center;}
-.eh-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-.eh-g li{display:grid;place-items:center;height:96px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 18px 30px -24px rgba(0,0,0,.6);}
-.eh-g li img{display:block;max-height:46px;max-width:100%;width:auto;object-fit:contain;}
-.eh-g li img[alt="Actua"]{max-height:64px;}
-.eh-g li.txt{font-family:var(--display);font-size:22px;line-height:1.1;color:var(--pine);text-align:center;}
-.eh-s{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:26px 0 30px;border-top:1.5px dashed rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
-.eh-s li{display:flex;flex-direction:column;gap:2px;font-size:14.5px;color:var(--on-pine-soft);}
-.eh-s b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;color:#FFCFA3;}
-@media (max-width:900px){.eh{grid-template-columns:minmax(0,1fr);} .eh-s{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media (max-width:420px){.eh-g li{height:84px;}}
+.aud-story{max-width:760px;margin:22px auto 0;text-align:center;font-size:18.5px;line-height:1.65;color:var(--ink);}
+.aud-story p{margin:0;} .aud-story p + p{margin-top:14px;}
+.aud-story b{color:var(--pine);}
+.par{max-width:1000px;margin:48px auto 0;display:grid;gap:12px;}
+.par-h,.par-r{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:14px;align-items:stretch;}
+.par-h span{font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;text-align:center;color:var(--ember-ink);}
+.par-h span:last-child{color:var(--teal);}
+.par-a,.par-b{padding:18px 22px;border-radius:20px;font-size:16px;line-height:1.5;}
+.par-a{background:var(--peach);color:var(--ink);}
+.par-b{background:var(--mint);color:var(--ink);}
+.par-b b{color:var(--pine);}
+.par-k{display:grid;place-items:center;padding:10px;border-radius:999px;align-self:center;background:var(--pine);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center;}
+.par-m{display:none;}
+.par-p{max-width:760px;margin:40px auto 0;text-align:center;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--pine);}
+.par-p em{font-style:normal;color:var(--ember-ink);}
+.aud-h3{margin:72px 0 0;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.8vw,34px);color:var(--ink);}
+@media (max-width:760px){.par-h{display:none;} .par-r{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px;} .par-k{order:-1;justify-self:start;padding:8px 16px;}
+  .par-m{display:block;margin-bottom:4px;font-family:var(--hand);font-weight:700;font-size:20px;line-height:1;color:var(--ember-ink);} .par-b .par-m{color:var(--teal);}}
+.lg-band{background:var(--paper);border-bottom:1.5px dashed rgba(8,80,85,.16);padding-block:34px 38px;}
+.lg-k{margin:0 0 18px;text-align:center;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--ember-ink);}
+.lg-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;}
+.lg-g li{display:grid;place-items:center;height:92px;padding:14px 16px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 18px 30px -26px rgba(8,80,85,.6);}
+.lg-g li img{display:block;max-height:42px;max-width:100%;width:auto;object-fit:contain;}
+.lg-g li img[alt="Actua"]{max-height:58px;}
+.lg-g li.txt{font-family:var(--display);font-size:20px;line-height:1.1;color:var(--pine);text-align:center;}
+@media (max-width:1020px){.lg-g{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:560px){.lg-g{grid-template-columns:repeat(2,minmax(0,1fr));} .lg-g li{height:80px;}}
 .ent-h h1{max-width:20ch;font-size:clamp(38px,4.4vw,60px);}
 .nv{display:inline-block;margin-bottom:6px;padding:5px 12px;border-radius:999px;background:var(--ember);color:#2B1304;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
 .aud-e .stp,.room#etapes .stp{margin-top:44px;}
