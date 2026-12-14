@@ -203,6 +203,12 @@ CSS = '''
 .lg-g li.txt{font-family:var(--display);font-size:20px;line-height:1.1;color:var(--pine);text-align:center;}
 @media (max-width:1020px){.lg-g{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media (max-width:560px){.lg-g{grid-template-columns:repeat(2,minmax(0,1fr));} .lg-g li{height:80px;}}
+@media (min-width:641px) and (max-width:1020px){
+  .ent-h > .wrap:first-child{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)!important;gap:36px!important;align-items:center;}
+  .ent-h .fh-v{width:min(100%,280px);}
+  .ent-h .fh-st{padding:10px 14px;font-size:12.5px;} .ent-h .fh-st b{font-size:24px;}
+  .ent-h .ctas{flex-wrap:wrap;}
+}
 .ent-h .fh-s{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px 24px!important;}
 .ent-h .fh-s b{font-size:clamp(20px,2.6vw,34px);line-height:1.08;}
 @media (max-width:560px){.ent-h .fh-s{gap:12px!important;} .ent-h .fh-s b{font-size:17px;} .ent-h .fh-s span{font-size:12.5px;line-height:1.35;}}
