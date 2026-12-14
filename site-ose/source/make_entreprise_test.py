@@ -225,58 +225,14 @@ STEP_ICONS = [
     '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 18v-2M12 18v-6M16 18v-4"/>',
     '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
 ]
-# from peach (getting ready) to teal (what you get): the camembert reads as a progression
-STEP_TINTS = ['#FFEBDD', '#FFDCC4', '#FFCDAB', '#D3EEEF', '#B5E2E4', '#93D3D6']
-
-def wheel_svg():
-    import math
-    cx = cy = 200; R, r, n, gap = 178, 70, len(AUDIT_STEPS6), 1.4
-    RB = R + 24   # the ring that carries the numbers
-    pt = lambda rad, deg: (cx + rad * math.cos(math.radians(deg)), cy + rad * math.sin(math.radians(deg)))
-    parts = []
-    for i, (k, h, t) in enumerate(AUDIT_STEPS6):
-        a0, a1 = -90 + i * 360 / n + gap / 2, -90 + (i + 1) * 360 / n - gap / 2
-        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pt(R, a0), pt(R, a1), pt(r, a1), pt(r, a0)
-        mid = -90 + (i + .5) * 360 / n
-        lx, ly = pt((R + r) / 2 + 2, mid)
-        bx, by = pt(RB, mid)
-        tx, ty = 10 * math.cos(math.radians(mid)), 10 * math.sin(math.radians(mid))
-        parts.append('<g class="cw-s" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s" tabindex="%d" aria-label="Étape %d : %s" data-k="%s" style="--tx:%.1fpx;--ty:%.1fpx;--tint:%s">'
-                     '<path class="cw-p" d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1fL%.1f %.1fA%d %d 0 0 0 %.1f %.1fZ"/>'
-                     '<g class="cw-i" transform="translate(%.1f %.1f)" aria-hidden="true">%s</g>'
-                     '<text class="cw-l" x="%.1f" y="%.1f" aria-hidden="true">%s</text>'
-                     '<circle class="cw-b" cx="%.1f" cy="%.1f" r="16"/><text class="cw-n" x="%.1f" y="%.1f" aria-hidden="true">%d</text></g>'
-                     % (i, i, 'true' if i == 0 else 'false', 0 if i == 0 else -1, i + 1, k, k, tx, ty, STEP_TINTS[i],
-                        x0, y0, R, R, x1, y1, x2, y2, r, r, x3, y3,
-                        lx - 12, ly - 30, STEP_ICONS[i], lx, ly + 16, k, bx, by, bx, by + 6, i + 1))
-    ring = '<circle class="cw-o" cx="200" cy="200" r="%d" aria-hidden="true"/>' % RB
-    centre = ('<g aria-hidden="true"><circle class="cw-c" cx="200" cy="200" r="%d"/>'
-              '<text class="cw-ck" x="200" y="180">ÉTAPE</text><text id="cw-n" x="200" y="222">1</text>'
-              '<text id="cw-l" x="200" y="244">%s</text></g>') % (r - 8, AUDIT_STEPS6[0][0])
-    return ('<svg class="cw" viewBox="-36 -36 472 472" role="tablist" aria-label="Les étapes de l’audit">' + ring + ''.join(parts) + centre + '</svg>')
-
+# STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
 def audit_block():
-    panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div class="cw-ph"><span class="cw-pi" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
-                     '<div><span class="au-pd">Étape %d sur 6 · %s</span><h4>%s</h4></div></div>'
-                     '<p>%s</p><ol class="cw-dots" aria-hidden="true">%s</ol></div>'
-                     % (i, i, '' if i == 0 else ' hidden', STEP_ICONS[i], i + 1, k, h, p,
-                        ''.join('<li%s></li>' % (' class="on"' if j <= i else '') for j in range(len(AUDIT_STEPS6))))
-                     for i, (k, h, p) in enumerate(AUDIT_STEPS6))
-    nav = '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>'
-    return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3>'
-            '<p class="cw-hint">Cliquez sur une part pour voir l’étape.</p></div>'
-            '<div class="cw-w">' + wheel_svg() + '<div class="cw-r">' + panels + nav + '</div></div></div>')
-
-AU_JS = """<script>
-(function(){var tabs=[].slice.call(document.querySelectorAll('.cw [role=tab]')),cur=0;if(!tabs.length)return;
-var cn=document.getElementById('cw-n'),cl=document.getElementById('cw-l');
-function show(n){cur=(n+tabs.length)%tabs.length;tabs.forEach(function(t,i){var on=i===cur;t.setAttribute('aria-selected',on);t.setAttribute('tabindex',on?0:-1);
-document.getElementById('au-p'+i).hidden=!on;});cn.textContent=cur+1;cl.textContent=tabs[cur].getAttribute('data-k');}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});
-t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();show(cur+1);tabs[cur].focus();}
-else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();show(cur-1);tabs[cur].focus();}else if(k==='Enter'||k===' '){e.preventDefault();show(i);}});});
-[].forEach.call(document.querySelectorAll('.au-nv button'),function(b){b.addEventListener('click',function(){show(cur+(+b.dataset.step));});});})();
-</script>"""
+    """Her 6 steps in the site's own « Les étapes » component (.stp, the same as « Comment se passe l'inscription ? »
+    on formations.html): numbered circles on a dashed line, kicker, title, text. 3 per row instead of 4."""
+    items = ''.join('<li><span class="stp-n">%d</span><span class="stp-k">%s</span><h4>%s</h4><p>%s</p></li>' % (i + 1, k, h, t)
+                    for i, (k, h, t) in enumerate(AUDIT_STEPS6))
+    return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
+            '<ol class="stp stp6">' + items + '</ol></div>')
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -479,57 +435,16 @@ CSS = '''
 .ent-cta .btn{width:auto;}
 @media (max-width:900px){.ref{grid-template-columns:minmax(0,1fr);} .prg{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:560px){.ref-p{grid-template-columns:minmax(0,1fr);}}
-.au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--mint);}
+.au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--peach);}
 .au-hd{text-align:center;}
 .au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-.au-nv button:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
-.au-pn{margin-top:14px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px 44px;align-items:center;padding:clamp(24px,3.6vw,40px);border-radius:28px;background:#fff;box-shadow:0 26px 44px -32px rgba(8,80,85,.7);}
-.au-pn[hidden]{display:none;}
-.au-pd{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.au-pn h4{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,32px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-.au-pn p{margin:0;font-size:17px;line-height:1.65;color:var(--ink);}
-.au-pn .au-pw{padding:20px 22px;border-radius:18px;background:var(--pine);font-weight:700;font-size:16px;line-height:1.5;color:#fff;}
-.au-pw span{display:block;margin-bottom:3px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);}
-.au-nv{margin-top:14px;display:flex;justify-content:space-between;gap:10px;}
-.au-nv button{padding:10px 16px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:14.5px;color:var(--pine);cursor:pointer;}
-.au-nv button:hover{background:rgba(255,255,255,.6);}
-@media (max-width:860px){.au-pn{grid-template-columns:minmax(0,1fr);}}
-@media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;}
-  
-  .au-nv button{padding:10px 8px;font-size:13.5px;}}
-.cw-hint{margin:10px 0 0;font-size:15px;color:var(--muted);}
-.cw-w{margin-top:28px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px 44px;align-items:center;}
-.cw{display:block;width:100%;height:auto;overflow:visible;}
-.cw-o{fill:none;stroke:var(--teal);stroke-opacity:.45;stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round;}
-.cw-s{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.3,1.2);}
-.cw-p{fill:var(--tint);stroke:#fff;stroke-width:3;transition:fill .25s;}
-.cw-s:hover{transform:translate(calc(var(--tx) * .4),calc(var(--ty) * .4));}
-.cw-s[aria-selected=true]{transform:translate(var(--tx),var(--ty));}
-.cw-s[aria-selected=true] .cw-p{fill:var(--ember);filter:drop-shadow(0 10px 12px rgba(180,86,31,.28));}
-.cw-s:focus{outline:none;} .cw-s:focus-visible .cw-p{stroke:var(--teal);stroke-width:4;}
-.cw-s text{pointer-events:none;text-anchor:middle;}
-.cw-i{fill:none;stroke:var(--pine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
-.cw-l{font-family:var(--body);font-weight:800;font-size:14.5px;fill:var(--pine);}
-.cw-b{fill:#fff;stroke:var(--ember);stroke-width:2.5;transition:fill .25s;}
-.cw-n{font-family:var(--display);font-size:17px;fill:var(--ember-ink);}
-.cw-s[aria-selected=true] .cw-l{fill:#2B1304;} .cw-s[aria-selected=true] .cw-i{stroke:#2B1304;}
-.cw-s[aria-selected=true] .cw-b{fill:var(--pine);stroke:var(--pine);} .cw-s[aria-selected=true] .cw-n{fill:#fff;}
-.cw-c{fill:var(--pine);stroke:#fff;stroke-width:5;}
-.cw-ck{text-anchor:middle;font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:.14em;fill:var(--ember);}
-#cw-n{text-anchor:middle;font-family:var(--display);font-size:46px;fill:#fff;}
-#cw-l{text-anchor:middle;font-family:var(--body);font-weight:800;font-size:12.5px;fill:#fff;}
-.cw-r .au-pn{margin-top:0;grid-template-columns:minmax(0,1fr);gap:18px;animation:cwIn .35s ease;}
-@keyframes cwIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-@media (prefers-reduced-motion:reduce){.cw-s,.cw-p,.cw-b{transition:none;} .cw-r .au-pn{animation:none;}}
-.cw-ph{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;}
-.cw-pi{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--ember);}
-.cw-pi svg{width:28px;height:28px;fill:none;stroke:#2B1304;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.cw-r .au-pn h4{margin-top:4px;}
-.cw-dots{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:6px;}
-.cw-dots li{flex:1;height:5px;border-radius:5px;background:var(--mint);}
-.cw-dots li.on{background:var(--ember);}
-@media (max-width:860px){.cw-w{grid-template-columns:minmax(0,1fr);} .cw{max-width:400px;margin-inline:auto;}}
-@media (max-width:560px){.cw-l{font-size:15.5px;} .cw-ph{grid-template-columns:46px minmax(0,1fr);gap:12px;} .cw-pi{width:46px;height:46px;border-radius:14px;} .cw-pi svg{width:24px;height:24px;}}
+/* the audit steps: the site's .stp, 3 per row; the dashed line joins the circles of each row */
+.stp6{margin-top:44px;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px;}
+.stp6::before{display:none;}
+.stp6 li:not(:nth-child(3n))::after{content:"";position:absolute;top:28px;left:calc(50% + 44px);width:calc(100% + 28px - 88px);border-top:2.5px dashed rgba(180,86,31,.35);}
+.stp h4{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.2;margin:0;color:var(--ink);text-wrap:balance;}
+@media (max-width:1020px){.stp6{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;} .stp6 li::after{display:none;}}
+@media (max-width:560px){.stp6{grid-template-columns:minmax(0,1fr);} .au{padding:36px 20px;border-radius:28px;}}
 /* the section that explains the audit: le problème, six domaines, ce que ce n'est pas, pourquoi moi */
 .xp{margin-top:80px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:start;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--pine);}
 .xp-t h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:#fff;text-wrap:balance;}
@@ -587,7 +502,6 @@ CSS = '''
   .xm-s{grid-template-columns:minmax(0,1fr);} .xm-s li{display:flex;align-items:baseline;gap:10px;} .xm-s b{flex:none;font-size:22px;white-space:nowrap;} .xm-s span{margin:0;} .xm-q{font-size:18px;padding:18px 20px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
-main += AU_JS
 i = head.rindex('</style>')
 head = head[:i] + CSS + head[i:]
 open(OUT, 'w', encoding='utf-8').write(head + header + '\n' + main + tail)
