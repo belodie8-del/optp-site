@@ -110,9 +110,10 @@ r2.CSS += '''
 @media (max-width:860px){ .v7-k .tg{display:inline-block;margin:0 0 0 8px;vertical-align:middle;} .e6-k .tg{margin-top:4px;} }
 '''
 
-body = ('<main>' + lab('6 · A', 'L’équation, sans rien de négatif') + V6A + lab('6 · B', 'L’équation, avec le cas sans diagnostic') + V6B +
-        lab('7 · A', 'En images, sans rien de négatif') + V7A + lab('7 · B', 'En images, avec le cas sans diagnostic') + V7B +
-        lab('8 · A', 'L’électrocardiogramme, sans rien de négatif') + V8A + lab('8 · B', 'L’électrocardiogramme, avec le cas sans diagnostic') + V8B +
-        lab('9 · A', 'La notice, sans rien de négatif') + V9A + lab('9 · B', 'La notice, avec le cas sans diagnostic') + V9B + '</main>')
-open(OUT, 'w', encoding='utf-8').write(page('Diagnostic · versions A et B', body))
-print('ok', OUT)
+if __name__ == '__main__':
+    body = ('<main>' + lab('6 · A', 'L’équation, sans rien de négatif') + V6A + lab('6 · B', 'L’équation, avec le cas sans diagnostic') + V6B +
+            lab('7 · A', 'En images, sans rien de négatif') + V7A + lab('7 · B', 'En images, avec le cas sans diagnostic') + V7B +
+            lab('8 · A', 'L’électrocardiogramme, sans rien de négatif') + V8A + lab('8 · B', 'L’électrocardiogramme, avec le cas sans diagnostic') + V8B +
+            lab('9 · A', 'La notice, sans rien de négatif') + V9A + lab('9 · B', 'La notice, avec le cas sans diagnostic') + V9B + '</main>')
+    open(OUT, 'w', encoding='utf-8').write(page('Diagnostic · versions A et B', body))
+    print('ok', OUT)
