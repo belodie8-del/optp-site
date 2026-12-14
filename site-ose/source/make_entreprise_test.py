@@ -289,7 +289,6 @@ main = '''<main id="top">
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
   ''' + problem_block() + '''
   ''' + audit_block() + '''
-  ''' + domains_block() + '''
   ''' + me_block() + '''
   ''' + call_block() + '''
 </div></section>
