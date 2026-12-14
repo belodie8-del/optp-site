@@ -157,18 +157,15 @@ RESULTS = ['Une photo manager par manager, pas une moyenne d’entreprise.',
            'Un plan d’action : chaque action a un responsable, une date et un indicateur.']
 
 def problem_block():
-    notes = ''.join('<div><span class="w-pq">%s</span>%s</div>' % (a, b) for a, b in PROBLEM)
-    return ('<h2 class="h2">Je ne vais pas vous expliquer que le management est important.</h2>'
-            '<p class="w-cons">Vous le savez déjà :</p><div class="w-notes">' + notes + '</div>')
-
-# « À la fin de l'audit »: the Winter Pack « Pour qui » layout, a mint card of ticks and a yellow post-it
-def results_block():
-    return ('<span class="hand">À la fin de l’audit</span><h2 class="h2">Vous savez où agir en priorité.</h2>'
-            '<p class="sub">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
-            '<div class="w-for"><div class="w-yes"><ul class="w-marks">' +
-            ''.join('<li><span class="w-dot" aria-hidden="true"></span><span>%s</span></li>' % m for m in RESULTS) + '</ul></div>'
-            '<div class="w-postit"><h3>Aucune obligation de formation.</h3><p>' + NOT_THIS[2][2] + '</p></div></div>'
-            '<div class="ctarow"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div>')
+    answer = ('<div class="xp-a"><div><span class="xp-al">À la fin de l’audit</span>'
+              '<p class="xp-q">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
+              '<p class="xp-r">Vous savez où agir en priorité.</p></div>'
+              '<ul class="xp-m">' + ''.join('<li>%s<span>%s</span></li>' % (CHK, m) for m in RESULTS) + '</ul>'
+              '<div class="xp-ab"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a>'
+              '<p class="xp-nb">Aucune obligation de formation.</p></div></div>')
+    return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
+            '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
+            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>' + answer)
 
 def domains_block():
     col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
@@ -225,11 +222,18 @@ STEP_ICONS = [
 ]
 # STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
 def audit_block():
-    """Her 6 steps: label and headline (the long text stays in AUDIT_STEPS6), in the step cards of the Winter Pack site."""
-    li = lambda i, k, h: '<li><span class="w-sn">%d</span><div><b>%s</b><p>%s</p></div></li>' % (i + 1, k, h)
-    track = lambda a, b: ('<div class="w-track"><ol>' + ''.join(li(i, k, h) for i, (k, h, t) in enumerate(AUDIT_STEPS6) if a <= i < b) + '</ol></div>')
+    """Her 6 steps as a path: 1 → « Terrain » (2, 3, 4) → 5 → 6. « Terrain » is her word (her note: step 4 could merge
+    into 3 « sous le titre Terrain »); « croise les quatre sources » comes from her step 5 text."""
+    def card(i, cls='', note=''):
+        k, h, t = AUDIT_STEPS6[i]
+        return ('<div class="fl-c%s"><span class="fl-i" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
+                '<div class="fl-x"><span class="fl-k">%02d · %s</span><p class="fl-h">%s</p></div>%s</div>' % (cls, STEP_ICONS[i], i + 1, k, h, note))
+    ar = '<span class="fl-ar" aria-hidden="true">→</span>'
     return ('<span class="hand">L’audit, étape par étape</span><h2 class="h2">Comment se déroule l’audit</h2>'
-            '<div class="w-tracks">' + track(0, 3) + track(3, 6) + '</div>')
+            '<div class="fl">' + card(0) + ar +
+            '<div class="fl-ter"><span class="fl-tk">Terrain</span>' + card(1) + card(2) + card(3) + '</div>' + ar +
+            card(4, note='<p class="fl-n">croise les quatre sources</p>') + ar +
+            card(5, ' fl-end', '<p class="fl-n">Aucune obligation de formation</p>') + '</div>')
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -290,10 +294,9 @@ main = '''<main id="top">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2><p class="sub">Aucun médecin ne vous prescrit un traitement sans vous avoir examiné : il pose d’abord un diagnostic. <b>Pour vos managers, c’est pareil.</b> Avant de les former, il faut savoir ce qui ne fonctionne pas.</p></div>
   ''' + DIAG + '''
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
+  ''' + problem_block() + '''
 </div></section>
-<section class="room peach w-band" id="audit-constat"><div class="wrap">''' + problem_block() + '''</div></section>
 <section class="room mint w-band" id="audit-etapes"><div class="wrap">''' + audit_block() + '''</div></section>
-<section class="room w-band" id="audit-resultat"><div class="wrap">''' + results_block() + '''</div></section>
 <section class="room peach w-band" id="audit-moi"><div class="wrap">''' + me_block() + call_block() + '''</div></section>
 
 <section class="room peach" id="programmes"><div class="wrap">
@@ -332,38 +335,29 @@ CSS = '''
 #top .ent-cta{text-align:left;align-items:flex-start;} #top .ent-cta .ctas{justify-content:flex-start;}
 #top .stp + .ctarow,#etapes .ctarow{justify-content:flex-start;}
 main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
-.w-cons{margin:0;font-family:var(--hand);font-weight:700;font-size:32px;line-height:1;color:var(--ember-ink);transform:rotate(-1deg);display:inline-block;}
-.w-notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px;margin-top:34px;}
-.w-notes div{grid-column:span 2;position:relative;padding:28px 24px 28px;border-radius:6px 6px 22px 6px;background:var(--paper);font-family:var(--display);font-size:19px;line-height:1.35;color:var(--ink);box-shadow:0 18px 30px -24px rgba(29,42,40,.5);--r:0deg;transform:rotate(var(--r));animation:wFloat 5.5s ease-in-out infinite;}
-.w-notes div:nth-child(1){--r:-1.6deg;} .w-notes div:nth-child(2){--r:1.2deg;background:#FFFBF7;animation-duration:6.5s;animation-delay:-2s;}
-.w-notes div:nth-child(3){--r:-.8deg;animation-duration:6s;animation-delay:-4s;}
-.w-notes div:nth-child(4){grid-column:2 / span 2;--r:1deg;animation-duration:6.2s;animation-delay:-1s;}
-.w-notes div:nth-child(5){grid-column:4 / span 2;--r:-1.2deg;background:#FFFBF7;animation-duration:5.8s;animation-delay:-3s;}
-.w-notes div::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(15,134,138,.22);border-radius:3px;transform:rotate(-3deg);}
-.w-notes div:hover{animation-play-state:paused;}
-.w-pq{display:block;margin-bottom:8px;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1;color:var(--ember-ink);}
-@keyframes wFloat{0%,100%{transform:translateY(0) rotate(var(--r));}50%{transform:translateY(-7px) rotate(calc(var(--r) * -.6));}}
-.w-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px;}
-.w-track{background:var(--paper);border-radius:28px;padding:32px 30px 12px;box-shadow:0 18px 40px -30px rgba(29,42,40,.35);}
-.w-track ol{list-style:none;margin:0;padding:0;}
-.w-track li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:24px;}
-.w-track li:not(:last-child)::before{content:"";position:absolute;left:21px;top:46px;bottom:2px;width:2px;background:repeating-linear-gradient(180deg,var(--teal) 0 5px,transparent 5px 10px);opacity:.5;}
-.w-sn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal);font-family:var(--display);font-size:19px;}
-.w-track + .w-track .w-sn{background:var(--peach2);color:var(--ember-ink);}
-.w-track + .w-track li:last-child .w-sn{background:var(--ember);color:#3A1A08;}
-.w-track b{display:block;margin-top:2px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.w-track li p{margin:4px 0 0;font-family:var(--display);font-size:clamp(20px,1.9vw,23px);line-height:1.25;color:var(--ink);text-wrap:balance;}
-.w-for{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;margin-top:30px;align-items:center;}
-.w-yes{padding:30px;border-radius:28px;background:var(--mint);}
-.w-marks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
-.w-marks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-weight:700;font-size:16.5px;line-height:1.5;color:var(--ink);}
-.w-dot{position:relative;width:26px;height:26px;border-radius:50%;background:var(--teal);}
-.w-dot::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
-.w-postit{position:relative;padding:32px 30px 28px;border-radius:4px 4px 18px 4px;background:#FFF1C9;transform:rotate(2deg);box-shadow:0 24px 30px -22px rgba(29,42,40,.55);}
-.w-postit::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(15,134,138,.25);border-radius:3px;transform:rotate(-4deg);}
-.w-postit h3{margin:0 0 12px;font-family:var(--hand);font-weight:700;font-size:34px;line-height:1;color:var(--ink);}
-.w-postit p{margin:0;font-family:var(--hand);font-weight:600;font-size:23px;line-height:1.25;color:var(--ink);}
-#audit-resultat .ctarow{margin-top:40px;justify-content:flex-start;}
+/* « Comment se déroule l'audit »: the path 1 → Terrain (2, 3, 4) → 5 → 6 */
+.fl{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.45fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:0 10px;}
+.fl-c{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 20px 26px;border-radius:26px;background:var(--paper);text-align:center;box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
+.fl-i{display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:50%;background:var(--mint);color:var(--teal);}
+.fl-i svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.fl-x{min-width:0;display:flex;flex-direction:column;gap:6px;}
+.fl-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.fl-h{margin:0;font-family:var(--display);font-size:19px;line-height:1.25;color:var(--ink);text-wrap:balance;}
+.fl-n{margin:0;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.05;color:var(--teal);transform:rotate(-2deg);text-wrap:balance;}
+.fl-ar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;line-height:1;}
+.fl-ter{position:relative;display:flex;flex-direction:column;gap:12px;padding:34px 14px 14px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
+.fl-tk{position:absolute;top:-21px;left:22px;padding:0 12px;background:var(--mint);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;color:var(--teal);transform:rotate(-2deg);}
+.fl-ter .fl-c{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;text-align:left;border-radius:20px;}
+.fl-ter .fl-i{width:48px;height:48px;} .fl-ter .fl-i svg{width:22px;height:22px;}
+.fl-ter .fl-h{font-size:17px;}
+.fl-end{background:var(--pine);} .fl-end .fl-i{background:var(--ember);color:#2B1304;} .fl-end .fl-k{color:#FFCFA3;}
+.fl-end .fl-h{color:#fff;} .fl-end .fl-n{color:#FFCFA3;}
+@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:580px;}
+  .fl-ar{justify-self:center;transform:rotate(90deg);} .fl-ter{margin-top:14px;padding-top:36px;}
+  .fl > .fl-c{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 16px;padding:18px;text-align:left;}
+  .fl > .fl-c .fl-n{grid-column:2;}}
+@media (max-width:560px){.fl-i,.fl-ter .fl-i{width:46px;height:46px;} .fl-i svg,.fl-ter .fl-i svg{width:22px;height:22px;}
+  .fl > .fl-c,.fl-ter .fl-c{padding:16px 14px;gap:8px 12px;} .fl-ter{padding:32px 10px 10px;} .fl-h,.fl-ter .fl-h{font-size:17px;} .fl-n{font-size:22px;}}
 .w-me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;}
 .w-round{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -28px rgba(8,80,85,.45);}
 .w-creds{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px;}
@@ -379,12 +373,10 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 #audit-moi .xc{background:var(--paper);}
 .w-sig{margin-top:28px;}
 .w-sig i{display:inline-block;font-family:var(--hand);font-style:normal;font-weight:700;font-size:46px;line-height:1;color:var(--ember-ink);transform:rotate(-3deg);}
-@media (prefers-reduced-motion:reduce){.w-notes div{animation:none;}}
-@media (max-width:860px){.w-notes,.w-tracks,.w-for,.w-me{grid-template-columns:minmax(0,1fr);}
-  .w-notes div,.w-notes div:nth-child(4),.w-notes div:nth-child(5){grid-column:auto;--r:0deg;}
-  .w-postit{transform:rotate(1deg);} .w-round{max-width:280px;}}
+@media (max-width:860px){.w-me{grid-template-columns:minmax(0,1fr);}
+  .w-round{max-width:280px;}}
 @media (max-width:560px){.w-stats{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0;} .w-stats li{padding:16px 0;} .w-stats li + li{border-left:0;border-top:1.5px dashed rgba(8,80,85,.16);}
-  .w-track{padding:26px 20px 8px;} .w-yes{padding:24px 20px;} .w-postit{padding:28px 22px 24px;}}
+}
 .w3{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:none;}
 .w3-c{position:relative;display:flex;flex-direction:column;gap:12px;padding:30px 28px 24px;border-radius:26px;background:var(--paper);border:2px solid var(--line);box-shadow:0 24px 40px -34px rgba(8,80,85,.6);}
 .w3-c.dark{background:var(--pine);border-color:var(--pine);color:#fff;}
