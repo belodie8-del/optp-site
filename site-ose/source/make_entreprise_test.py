@@ -194,12 +194,29 @@ def me_block():
             '<blockquote class="xm-q">Je ne viens pas vous expliquer le management avec un modèle. Je viens regarder ce qui se passe chez vous, et vous le dire franchement.</blockquote>'
             '</div></div>')
 
+# The six steps Élodie sent on 14 December, word for word (apostrophes made typographic). They replace the dated steps above,
+# which stay only because make_audit_steps_visuals.py reads them. (label, headline, text)
+AUDIT_STEPS6 = [
+    ('Cadrage', 'L’audit part de vos enjeux.',
+     'Avec la direction ou les RH, nous définissons les objectifs, le périmètre et les managers concernés, à partir de ce que vous vivez : tensions, départs, managers débordés. Vous me transmettez vos fiches de poste, vos trames d’entretien, vos comptes rendus de réunion et vos indicateurs des 12 derniers mois.'),
+    ('Questionnaire', 'Le profil de chacun de vos managers.',
+     'Chaque manager remplit le questionnaire en ligne : style dominant, maturité, points de vigilance. Vous ne recevez pas une moyenne d’entreprise, mais une photo manager par manager.'),
+    ('Observation', 'Un regard extérieur sur le travail de vos managers.',
+     'J’observe vos managers en situation réelle, en réunion d’équipe et en entretien individuel, avec ma grille d’observation construite à partir des critères de management. C’est là qu’apparaît l’écart entre ce qu’un manager pense faire et ce qu’il fait.'),
+    ('Entretiens', 'Ce que vivent vos équipes, pas seulement ce qu’on en dit.',
+     'J’interroge quelques collaborateurs, 30 minutes chacun, sans restitution nominative. C’est ce qui rend le rapport incontestable : vos managers ne sont plus les seuls à décrire leur propre management.'),
+    ('Rapport', 'Vous savez où agir en priorité.',
+     'Le rapport croise les quatre sources : vos documents, les questionnaires, mon observation et les entretiens. Il montre ce qui répond aux critères de management, ce qui n’y répond pas encore, et dans quel ordre traiter.'),
+    ('Plan d’action', 'Vous formez sur les vrais besoins de vos managers.',
+     'Lors de la restitution, nous construisons ensemble le plan d’action : formation sur mesure, ateliers, outils. Chaque action a un responsable, une date et un indicateur, pour que vous puissiez mesurer ce qui a changé. Financement OPCO possible pour la formation.'),
+]
+
 def audit_block():
     tabs = ''.join('<button type="button" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s"%s><span>%d</span>%s</button>'
-                   % (i, i, 'true' if i == 0 else 'false', '' if i == 0 else ' tabindex="-1"', i + 1, d) for i, (d, h, p, w) in enumerate(AUDIT_STEPS))
-    panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div><span class="au-pd">Étape %d · %s</span><h4>%s</h4><p>%s</p></div>'
-                     '<p class="au-pw"><span>Pour vous</span>%s</p></div>'
-                     % (i, i, '' if i == 0 else ' hidden', i + 1, d, h, p, w) for i, (d, h, p, w) in enumerate(AUDIT_STEPS))
+                   % (i, i, 'true' if i == 0 else 'false', '' if i == 0 else ' tabindex="-1"', i + 1, k) for i, (k, h, p) in enumerate(AUDIT_STEPS6))
+    panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div><span class="au-pd">Étape %d · %s</span><h4>%s</h4></div>'
+                     '<p>%s</p></div>'
+                     % (i, i, '' if i == 0 else ' hidden', i + 1, k, h, p) for i, (k, h, p) in enumerate(AUDIT_STEPS6))
     steps_html = ('<div class="au-tb" role="tablist" aria-label="Les étapes de l’audit">' + tabs + '</div>' + panels +
                   '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>')
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
@@ -420,18 +437,18 @@ CSS = '''
 .au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--mint);}
 .au-hd{text-align:center;}
 .au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-.au-tb{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.au-tb{margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;}
 .au-tb button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:2px solid transparent;border-radius:18px;background:rgba(255,255,255,.55);font:inherit;font-weight:800;font-size:15px;color:var(--pine);cursor:pointer;}
 .au-tb button span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--ember);font-family:var(--display);font-weight:400;font-size:16px;color:var(--ember-ink);}
 .au-tb button:hover{background:#fff;}
 .au-tb button[aria-selected=true]{background:#fff;border-color:var(--ember);box-shadow:0 14px 24px -18px rgba(8,80,85,.7);}
 .au-tb button[aria-selected=true] span{background:var(--ember);color:#2B1304;}
 .au-tb button:focus-visible,.au-nv button:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
-.au-pn{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 36px;align-items:center;padding:clamp(24px,3.6vw,40px);border-radius:28px;background:#fff;box-shadow:0 26px 44px -32px rgba(8,80,85,.7);}
+.au-pn{margin-top:14px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px 44px;align-items:center;padding:clamp(24px,3.6vw,40px);border-radius:28px;background:#fff;box-shadow:0 26px 44px -32px rgba(8,80,85,.7);}
 .au-pn[hidden]{display:none;}
 .au-pd{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.au-pn h4{margin:6px 0 10px;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,32px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-.au-pn p{margin:0;font-size:16px;line-height:1.6;color:var(--ink);}
+.au-pn h4{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,32px);line-height:1.15;color:var(--ink);text-wrap:balance;}
+.au-pn p{margin:0;font-size:17px;line-height:1.65;color:var(--ink);}
 .au-pn .au-pw{padding:20px 22px;border-radius:18px;background:var(--pine);font-weight:700;font-size:16px;line-height:1.5;color:#fff;}
 .au-pw span{display:block;margin-bottom:3px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);}
 .au-nv{margin-top:14px;display:flex;justify-content:space-between;gap:10px;}
@@ -439,7 +456,7 @@ CSS = '''
 .au-nv button:hover{background:rgba(255,255,255,.6);}
 @media (max-width:860px){.au-pn{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;}
-  .au-tb{gap:4px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
+  .au-tb{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
   .au-nv button{padding:10px 8px;font-size:13.5px;}}
 /* the section that explains the audit: le problème, six domaines, ce que ce n'est pas, pourquoi moi */
 .xp{margin-top:80px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:start;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--pine);}
