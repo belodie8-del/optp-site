@@ -146,19 +146,23 @@ DOMAINS6 = [('Le rôle du manager', 'Comment vous nommez vos managers, ce que vo
             ('Le collectif', 'Réunions, tensions, et la façon dont vos changements d’organisation sont portés devant les équipes.')]
 NOT_THIS = [('Ce n’est pas', 'un audit social', 'Je ne regarde ni vos contrats, ni votre paie, ni vos obligations légales.'),
             ('Ce n’est pas', 'une enquête de satisfaction', 'Je ne vous rends pas un pourcentage de gens contents.'),
-            ('Ce n’est pas', 'une évaluation de vos managers', 'Aucun propos n’est restitué avec un nom dessus, et je l’annonce à chaque personne avant de l’interroger. C’est la condition pour qu’on me dise autre chose que la version officielle.'),
             ('Et ce n’est pas', 'un devis déguisé', 'Mon rapport vous dit ce qu’il faut travailler, pas ce qu’il faut m’acheter. Si vous voulez une proposition de formation derrière, vous me la demanderez. Si vous préférez traiter vos chantiers en interne, le plan d’action est à vous et vous en faites ce que vous voulez.')]
 ME_STATS = [('+ de 10 ans', 'à manager des équipes'), ('66 managers', 'dans un réseau de 500 collaborateurs'), ('300', 'managers formés')]
 
-# bloc 1 of her document (l'accroche), as the answer to bloc 2: it names the audit and what the company gets from it
-HOOK_MENTIONS = ['Une journée sur site', 'Un rapport de 20 pages', 'Un plan d’action sur 12 mois']
+# What the company has in hand at the end (Élodie: « Oui, en court »). Every line is taken from her six steps; the intro
+# sentence is bloc 1 of her document, the title is the headline of her step 5.
+RESULTS = ['Une photo manager par manager, pas une moyenne d’entreprise.',
+           'L’écart entre ce qu’un manager pense faire et ce qu’il fait.',
+           'Ce que vivent vos équipes, pas seulement ce qu’on en dit.',
+           'Ce qui répond aux critères de management, ce qui n’y répond pas encore, et dans quel ordre traiter.',
+           'Un plan d’action : chaque action a un responsable, une date et un indicateur.']
 
 def problem_block():
-    answer = ('<div class="xp-a"><div><span class="xp-al">L’audit managérial</span>'
+    answer = ('<div class="xp-a"><div><span class="xp-al">À la fin de l’audit</span>'
               '<p class="xp-q">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
-              '<p class="xp-r">Une journée dans votre entreprise, et vous le saurez. <em>Avec un plan d’action, pas un diagnostic de plus.</em></p></div>'
-              '<div><ul class="xp-m">' + ''.join('<li>%s%s</li>' % (CHK, m) for m in HOOK_MENTIONS) + '</ul>'
-              '<a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div></div>')
+              '<p class="xp-r">Vous savez où agir en priorité.</p></div>'
+              '<ul class="xp-m">' + ''.join('<li>%s<span>%s</span></li>' % (CHK, m) for m in RESULTS) + '</ul>'
+              '<div class="xp-ab"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div></div>')
     return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
             '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
             ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>' + answer)
@@ -167,7 +171,6 @@ def domains_block():
     col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
         '<li><span class="xd-n">%d</span><div><h4>%s</h4><p>%s</p></div></li>' % (start + i, h, t) for i, (h, t) in enumerate(items))))
     return ('<div class="xd"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3>'
-            '<p class="xd-p">L’audit mesure les pratiques managériales installées dans votre entreprise, pas le style d’un manager.</p>'
             '<p class="sub">Les trois premiers, c’est ce que vous avez installé pour vos managers. Les trois suivants, c’est ce qu’ils en font au quotidien. '
             '<b>Dans la grande majorité des entreprises, les seconds s’expliquent par les premiers.</b></p></div>'
             '<div class="xd-g">' + col('xd-a', 'Ce que vous avez installé pour vos managers', DOMAINS6[:3], 1) +
@@ -314,7 +317,7 @@ main = '''<main id="top">
     <li class="w3-c dark"><span class="w3-n">1</span><span class="w3-v">Comprendre</span><span class="nv">Nouveau</span>
       <h3>L’audit managérial</h3>
       <p class="w3-w">Pour savoir ce qui ne fonctionne pas dans le management de vos équipes, avant d’agir.</p>
-      <ul><li>Questionnaire, entretiens et rapport</li><li>Un plan d’action concret</li></ul>
+      <ul><li>Questionnaire, observation, entretiens et rapport</li><li>Un plan d’action concret</li></ul>
       <div class="w3-f"><b>Sur devis</b><a href="#audit">Découvrir l’audit ''' + ARR + '''</a></div></li>
     <li class="w3-c"><span class="w3-n">2</span><span class="w3-v">Former</span>
       <h3>Les formations sur mesure</h3>
@@ -334,8 +337,8 @@ main = '''<main id="top">
   ''' + DIAG + '''
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
   ''' + problem_block() + '''
-  ''' + domains_block() + '''
   ''' + audit_block() + '''
+  ''' + domains_block() + '''
   ''' + notthis_block() + '''
   ''' + me_block() + '''
   ''' + call_block() + '''
@@ -550,7 +553,7 @@ CSS = '''
 .xd-x i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pine);color:#fff;font-style:normal;font-size:22px;font-weight:800;}
 .xn{margin-top:88px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--peach);}
 .xn .au-h3{text-align:center;}
-.xn-g{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;}
+.xn-g{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;}
 .xn-g li{padding-top:20px;border-top:2px solid var(--peach2);}
 .xn-k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
 .xn-s{margin:6px 0 10px;font-family:var(--display);font-size:clamp(22px,2.2vw,27px);line-height:1.25;color:var(--ink);text-decoration:line-through;text-decoration-color:var(--ember);text-decoration-thickness:3px;}
@@ -565,19 +568,20 @@ CSS = '''
 .xm-s span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--muted);}
 .xm-t > .xm-c{font-size:14.5px;color:var(--muted);}
 .xm-q{margin:22px 0 0;padding:20px 24px;border-left:4px solid var(--ember);border-radius:0 18px 18px 0;background:var(--peach);font-family:var(--display);font-size:20px;line-height:1.4;color:var(--pine);}
-.xp-a{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 44px;align-items:center;padding:clamp(26px,3.8vw,44px);border-radius:34px;background:#fff;border:2px solid var(--line);box-shadow:0 26px 44px -32px rgba(8,80,85,.45);}
+.xp-a{margin-top:36px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:'t l' 'b l';gap:0 48px;align-items:center;padding:clamp(26px,3.8vw,44px);border-radius:34px;background:#fff;border:2px solid var(--line);box-shadow:0 26px 44px -32px rgba(8,80,85,.45);}
+.xp-a > div:first-child{grid-area:t;align-self:end;} .xp-m{grid-area:l;} .xp-ab{grid-area:b;align-self:start;padding-top:22px;}
 .xp-al{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
 .xp-q{margin:8px 0 10px;font-size:17px;line-height:1.5;color:var(--muted);}
-.xp-r{margin:0;font-family:var(--display);font-size:clamp(24px,2.5vw,31px);line-height:1.2;color:var(--pine);text-wrap:balance;}
-.xp-r em{display:block;font-style:normal;color:var(--ember-ink);}
-.xp-m{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;}
-.xp-m li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;font-weight:800;font-size:16px;color:var(--ink);}
-.xp-m svg{width:24px;height:24px;} .xp-m circle{fill:var(--teal);} .xp-m path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.xp-r{margin:0;font-family:var(--display);font-size:clamp(28px,3vw,38px);line-height:1.12;color:var(--pine);text-wrap:balance;}
+.xp-m{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+.xp-m li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-weight:700;font-size:16.5px;line-height:1.45;color:var(--ink);}
+.xp-m li + li{padding-top:14px;border-top:1px solid var(--line);}
+.xp-m svg{width:24px;height:24px;margin-top:1px;} .xp-m circle{fill:var(--teal);} .xp-m path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 .xd-p{max-width:760px;margin:12px auto 0;font-family:var(--display);font-size:clamp(21px,2vw,25px);line-height:1.3;color:var(--pine);text-wrap:balance;}
 .xc{margin-top:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(26px,3.6vw,44px);border-radius:34px;background:var(--mint);}
 .xc > div{flex:1 1 380px;min-width:0;}
 .xc p{margin:10px 0 0;max-width:54ch;font-size:17px;line-height:1.55;color:var(--ink);}
-@media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);} .xp-a{grid-template-columns:minmax(0,1fr);} .xd-g{grid-template-columns:minmax(0,1fr);} .xd-x{padding:20px 0;background:none;} .xd-x i{transform:rotate(90deg);}
+@media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);} .xp-a{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'l' 'b';gap:20px 0;} .xp-ab{padding-top:0;} .xd-g{grid-template-columns:minmax(0,1fr);} .xd-x{padding:20px 0;background:none;} .xd-x i{transform:rotate(90deg);}
   .xn-g{grid-template-columns:minmax(0,1fr);} .xm{grid-template-columns:minmax(0,1fr);gap:28px;} .xm-v{max-width:260px;margin-inline:auto;}}
 @media (max-width:560px){.xp,.xd,.xn,.xm,.xc{margin-top:64px;} .xp-a{margin-top:24px;padding:26px 20px;border-radius:28px;} .xc{padding:30px 20px;border-radius:28px;} .xp,.xn{padding:30px 20px;border-radius:28px;} .xp-l li{font-size:16.5px;} .xd-n{font-size:38px;} .xd-l li{grid-template-columns:36px minmax(0,1fr);}
   .xm-s{grid-template-columns:minmax(0,1fr);} .xm-s li{display:flex;align-items:baseline;gap:10px;} .xm-s b{flex:none;font-size:22px;white-space:nowrap;} .xm-s span{margin:0;} .xm-q{font-size:18px;padding:18px 20px;}}
