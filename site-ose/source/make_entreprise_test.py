@@ -86,16 +86,16 @@ AUDIT_STEPS = [('Cadrage', 'Nous fixons le cap.', 'Avec la direction ou les RH :
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
          ('Proposition', 'Je construis sur mesure.', 'Un programme adapté et un devis. Financement OPCO possible.'),
-         ('Démarrage', 'La formation commence.', 'Dans le mois qui suit la signature de la convention, selon le planning défini ensemble.')]
+         ('Démarrage', 'La formation commence.', 'Rapidement après la signature de la convention, selon le planning défini ensemble.')]
 
 def steps(items):
     return '<ol class="stp">' + ''.join('<li><span class="stp-n">%d</span><span class="stp-k">%s</span><h3>%s</h3><p>%s</p></li>' % (i + 1, k, h, p)
                                         for i, (k, h, p) in enumerate(items)) + '</ol>'
 
 FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un financement OPCO est possible.'),
-       ('Où se déroule la formation ?', 'En présentiel, dans vos locaux.'),
+       ('Où se déroule la formation ?', 'Au choix : sur site dans vos locaux, à distance, ou en format hybride, selon vos équipes.'),
        ('Combien de managers par session ?', '12 participants maximum.'),
-       ('Dans quel délai pouvons-nous démarrer ?', 'La formation commence dans le mois qui suit la signature de la convention de formation, selon le planning défini ensemble.'),
+       ('Dans quel délai pouvons-nous démarrer ?', 'Rapidement : la formation démarre après la signature de la convention de formation, selon le planning défini ensemble.'),
        ('Les programmes peuvent-ils être adaptés à notre secteur ?', 'Oui. Chaque programme est construit à partir de vos situations réelles et des réalités de votre secteur.'),
        ('Comment les acquis sont-ils évalués ?', 'Par un QCM et, selon les programmes, par des mises en pratique.'),
        ('Accueillez-vous des personnes en situation de handicap ?', 'Oui. Les besoins de chaque personne sont analysés avant la formation.'),
@@ -111,7 +111,7 @@ main = '''<main id="top">
   <div class="fh-v"><div class="arch"><img src="''' + arch + '''" alt="Élodie Boyer" width="420" height="540"></div>
     <div class="fh-st"><b>12</b>participants max</div><div class="fh-st s2"><b>7</b>programmes</div></div>
 </div>
-<div class="wrap"><ul class="fh-s"><li><b>Sur site</b><span>la formation se déroule dans vos locaux</span></li><li><b>OPCO</b><span>financement possible</span></li><li><b>1 mois</b><span>pour démarrer après la signature de la convention</span></li></ul></div></section>
+<div class="wrap"><ul class="fh-s"><li><b>Sur site ou à distance</b><span>ou en format hybride, selon vos équipes</span></li><li><b>OPCO</b><span>financement possible</span></li><li><b>Démarrage rapide</b><span>selon le planning défini ensemble</span></li></ul></div></section>
 
 <div class="lg-band"><div class="wrap"><p class="lg-k">Ils m’ont confié leurs managers</p><ul class="lg-g">''' + tiles + '''</ul></div></div>
 
@@ -123,7 +123,7 @@ main = '''<main id="top">
       <p class="poc-q">Un état des lieux du management de vos équipes, et un plan d’action.</p>
       <span class="poc-f"><b>Comprendre avant d’agir</b><span>Sur devis</span><span class="poc-a" aria-hidden="true">→</span></span></a>
     <a class="poc-c" href="#programmes"><span class="trk-k">Formations sur mesure</span>
-      <p class="poc-q">Des programmes d’une demi-journée à 3 jours, dans vos locaux, construits à partir de vos situations.</p>
+      <p class="poc-q">Des programmes d’une demi-journée à 3 jours, sur site, à distance ou en hybride, construits à partir de vos situations.</p>
       <span class="poc-f"><b>7 programmes</b><span>Sur devis · financement OPCO possible</span><span class="poc-a" aria-hidden="true">→</span></span></a>
     <a class="poc-c" href="https://winterpack.oseprendretaplace.fr/"><span class="trk-k">Outils · Winter Pack PME</span>
       <p class="poc-q">8 outils pour que tous vos managers mènent leurs entretiens avec la même méthode.</p>
@@ -152,7 +152,7 @@ main = '''<main id="top">
   <div class="ctr"><span class="hand">Formations sur mesure</span><h2 class="h2">Des programmes construits pour vos managers</h2>
     <p class="sub">Chaque programme part de vos situations réelles. Voici ceux que j’anime déjà, à adapter à votre contexte.</p></div>
   ''' + programmes + '''
-  <ul class="prg-i"><li>Sur site, dans vos locaux</li><li>12 participants maximum</li><li>Apports, mises en situation, jeux de rôles</li><li>Évaluation par QCM</li><li>Financement OPCO possible</li><li>Analyse des besoins pour les personnes en situation de handicap</li></ul>
+  <ul class="prg-i"><li>Sur site, à distance ou hybride</li><li>12 participants maximum</li><li>Apports, mises en situation, jeux de rôles</li><li>Évaluation par QCM</li><li>Financement OPCO possible</li><li>Analyse des besoins pour les personnes en situation de handicap</li></ul>
 </div></section>
 
 ection class="room peach" id="etapes"><div class="wrap">
@@ -203,6 +203,9 @@ CSS = '''
 .lg-g li.txt{font-family:var(--display);font-size:20px;line-height:1.1;color:var(--pine);text-align:center;}
 @media (max-width:1020px){.lg-g{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media (max-width:560px){.lg-g{grid-template-columns:repeat(2,minmax(0,1fr));} .lg-g li{height:80px;}}
+.ent-h .fh-s{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px 24px!important;}
+.ent-h .fh-s b{font-size:clamp(20px,2.6vw,34px);line-height:1.08;}
+@media (max-width:560px){.ent-h .fh-s{gap:12px!important;} .ent-h .fh-s b{font-size:17px;} .ent-h .fh-s span{font-size:12.5px;line-height:1.35;}}
 .ent-h h1{max-width:20ch;font-size:clamp(38px,4.4vw,60px);}
 .nv{display:inline-block;margin-bottom:6px;padding:5px 12px;border-radius:999px;background:var(--ember);color:#2B1304;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
 .aud-e .stp,.room#etapes .stp{margin-top:44px;}
