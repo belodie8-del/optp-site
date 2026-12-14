@@ -109,7 +109,7 @@ def prog_card(title, dur, public, objs):
 programmes = ''.join('<div class="prg-g"><p class="prg-gt">%s</p><div class="prg">%s</div></div>' % (g, ''.join(prog_card(*p) for p in ps))
                      for g, ps in PROGRAMMES)
 
-# « Comment se déroule l’audit »: the steps as tabs (visuel 5, chosen by Élodie), then « Ce que vous recevez » with the price.
+# « Comment se déroule l’audit »: the steps as tabs (visuel 5, chosen by Élodie).
 # Text from her document « Audit Managérial Entreprise » (déroulé J-15 to J+10, bloc 4, bloc 5), in her own words.
 AUDIT_STEPS = [
     ('J-15', 'Le cadrage et le questionnaire',
@@ -128,12 +128,6 @@ AUDIT_STEPS = [
      'Trois jours plus tard, on reprend le rapport ensemble pendant 1h30, avec vous seul ou avec votre encadrement.',
      'Vous arbitrez le plan d’action ligne à ligne : qui fait quoi, dans quel ordre, sur 6 à 12 mois.'),
 ]
-RECEIVE = ['Un niveau de maturité managériale, sur quatre niveaux, avec le score de chacun des six domaines.',
-           'Ce qui tient déjà chez vous, nommé et prouvé.',
-           'L’écart entre ce que vous pensez avoir mis en place et ce que j’ai constaté sur le terrain.',
-           'Vos deux ou trois chantiers prioritaires, dans l’ordre, et ce qui se passe si vous ne les traitez pas.',
-           'Un plan d’action sur 6 à 12 mois : qui fait quoi, dans quel ordre.']
-
 def audit_block():
     tabs = ''.join('<button type="button" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s"%s><span>%d</span>%s</button>'
                    % (i, i, 'true' if i == 0 else 'false', '' if i == 0 else ' tabindex="-1"', i + 1, d) for i, (d, h, p, w) in enumerate(AUDIT_STEPS))
@@ -144,9 +138,7 @@ def audit_block():
                   '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>')
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
             + steps_html +
-            '<div class="au-r"><div><p class="au-rk">Ce que vous recevez</p>' + ul(RECEIVE) + '</div>'
-            '<div class="au-rc"><b>Sur devis</b><span>sur site ou à distance</span><a class="btn rdvbtn" href="' + RDV +
-            '" target="_blank" rel="noopener">Parler de l’audit ' + ARR + '</a></div></div></div>')
+            '</div>')
 
 # the tabs of « Comment se déroule l’audit »: click a date, the arrow keys, or « Étape précédente / suivante »
 AU_JS = '''<script>
@@ -374,14 +366,7 @@ CSS = '''
 .au-nv{margin-top:14px;display:flex;justify-content:space-between;gap:10px;}
 .au-nv button{padding:10px 16px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:14.5px;color:var(--pine);cursor:pointer;}
 .au-nv button:hover{background:rgba(255,255,255,.6);}
-.au-r{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center;padding:32px 36px;border-radius:26px;background:#fff;}
-.au-rk{margin:0 0 12px;font-family:var(--display);font-size:24px;color:var(--pine);}
-.au-rc{padding-left:40px;border-left:1.5px dashed var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
-.au-rc b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--ink);}
-.au-rc > span{color:var(--muted);font-size:15px;margin-bottom:10px;}
-.au-rc .btn{width:auto;}
-@media (max-width:860px){.au-pn{grid-template-columns:minmax(0,1fr);} .au-r{grid-template-columns:minmax(0,1fr);padding:24px 22px;}
-  .au-rc{padding:20px 0 0;border-left:0;border-top:1.5px dashed var(--line);}}
+@media (max-width:860px){.au-pn{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;}
   .au-tb{gap:4px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
   .au-nv button{padding:10px 8px;font-size:13.5px;}}
