@@ -116,19 +116,25 @@ main = '''<main id="top">
 <div class="lg-band"><div class="wrap"><p class="lg-k">Ils m’ont confié leurs managers</p><ul class="lg-g">''' + tiles + '''</ul></div></div>
 
 <section class="room mint" id="offres"><div class="wrap">
-  <div class="ctr"><span class="hand">Travailler ensemble</span><h2 class="h2">3 façons d’accompagner vos managers</h2>
-    <p class="sub">Comprendre d’abord, former ensuite, outiller pour que ça tienne dans le temps.</p></div>
-  <div class="poc">
-    <a class="poc-c dark" href="#audit"><span class="trk-k">Nouveau · Audit managérial</span>
-      <p class="poc-q">Un état des lieux du management de vos équipes, et un plan d’action.</p>
-      <span class="poc-f"><b>Comprendre avant d’agir</b><span>Sur devis</span><span class="poc-a" aria-hidden="true">→</span></span></a>
-    <a class="poc-c" href="#programmes"><span class="trk-k">Formations sur mesure</span>
-      <p class="poc-q">Des programmes d’une demi-journée à 3 jours, sur site, à distance ou en hybride, construits à partir de vos situations.</p>
-      <span class="poc-f"><b>7 programmes</b><span>Sur devis · financement OPCO possible</span><span class="poc-a" aria-hidden="true">→</span></span></a>
-    <a class="poc-c" href="https://winterpack.oseprendretaplace.fr/"><span class="trk-k">Outils · Winter Pack PME</span>
-      <p class="poc-q">8 outils pour que tous vos managers mènent leurs entretiens avec la même méthode.</p>
-      <span class="poc-f"><b>Dès 490 €</b><span>De 5 à 20 managers</span><span class="poc-a" aria-hidden="true">→</span></span></a>
-  </div>
+  <div class="ctr"><span class="hand">Comment je vous accompagne</span><h2 class="h2">3 façons de travailler ensemble</h2>
+    <p class="sub">Chaque offre répond à un besoin. Vous pouvez en choisir une, ou les enchaîner : comprendre, former, puis outiller vos managers.</p></div>
+  <ol class="w3">
+    <li class="w3-c dark"><span class="w3-n">1</span><span class="w3-v">Comprendre</span><span class="nv">Nouveau</span>
+      <h3>L’audit managérial</h3>
+      <p class="w3-w">Pour savoir ce qui ne fonctionne pas dans le management de vos équipes, avant d’agir.</p>
+      <ul><li>Questionnaire, entretiens et rapport</li><li>Un plan d’action concret</li></ul>
+      <div class="w3-f"><b>Sur devis</b><a href="#audit">Découvrir l’audit ''' + ARR + '''</a></div></li>
+    <li class="w3-c"><span class="w3-n">2</span><span class="w3-v">Former</span>
+      <h3>Les formations sur mesure</h3>
+      <p class="w3-w">Pour donner à vos managers une méthode qu’ils appliquent dès le lendemain.</p>
+      <ul><li>7 programmes, d’une demi-journée à 3 jours</li><li>Sur site, à distance ou hybride</li></ul>
+      <div class="w3-f"><b>Sur devis · OPCO possible</b><a href="#programmes">Voir les programmes ''' + ARR + '''</a></div></li>
+    <li class="w3-c"><span class="w3-n">3</span><span class="w3-v">Outiller</span>
+      <h3>Le Winter Pack PME</h3>
+      <p class="w3-w">Pour que tous vos managers mènent leurs entretiens avec la même méthode.</p>
+      <ul><li>8 outils prêts à l’emploi : trames d’entretien, OTO, réunion d’équipe…</li><li>De 5 à 20 managers</li></ul>
+      <div class="w3-f"><b>Dès 490 €</b><a href="https://winterpack.oseprendretaplace.fr/">Découvrir le Winter Pack ''' + ARR + '''</a></div></li>
+  </ol>
 </div></section>
 
 <section class="room" id="audit"><div class="wrap aud-e">
@@ -176,6 +182,30 @@ ection class="room peach" id="etapes"><div class="wrap">
 
 CSS = '''
 /* entreprises (test) */
+.w3{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:none;}
+.w3-c{position:relative;display:flex;flex-direction:column;gap:12px;padding:30px 28px 24px;border-radius:26px;background:var(--paper);border:2px solid var(--line);box-shadow:0 24px 40px -34px rgba(8,80,85,.6);}
+.w3-c.dark{background:var(--pine);border-color:var(--pine);color:#fff;}
+.w3-c + .w3-c::before{content:"→";position:absolute;left:-19px;top:44px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;z-index:2;}
+.w3-n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ember);color:#fff;font-family:var(--display);font-size:22px;}
+.w3-c.dark .w3-n{background:var(--ember);color:#2B1304;}
+.w3-v{font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--ember-ink);}
+.w3-c.dark .w3-v{color:var(--ember);}
+.w3-c .nv{position:absolute;top:30px;right:26px;margin:0;}
+.w3-c h3{margin:0;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15;color:var(--ink);}
+.w3-c.dark h3{color:#fff;}
+.w3-w{margin:0;font-weight:700;color:var(--pine);line-height:1.5;}
+.w3-c.dark .w3-w{color:#fff;}
+.w3-c ul{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:15px;line-height:1.45;color:var(--muted);}
+.w3-c.dark ul{color:var(--on-pine-soft);}
+.w3-f{margin-top:auto;padding-top:16px;border-top:1.5px dashed var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+.w3-c.dark .w3-f{border-top-color:rgba(255,255,255,.25);}
+.w3-f b{font-weight:800;color:var(--ink);font-size:15px;}
+.w3-c.dark .w3-f b{color:#fff;}
+.w3-f a{font-weight:800;color:var(--ember-ink);text-decoration:none;font-size:15px;}
+.w3-c.dark .w3-f a{color:var(--ember);}
+.w3-f a:hover{text-decoration:underline;}
+@media (max-width:900px){.w3{grid-template-columns:minmax(0,1fr);gap:26px;max-width:560px;margin-inline:auto;} .w3-c + .w3-c::before{content:"↓";left:50%;top:-22px;transform:translateX(-50%);}}
+
 .aud-story{max-width:760px;margin:22px auto 0;text-align:center;font-size:18.5px;line-height:1.65;color:var(--ink);}
 .aud-story p{margin:0;} .aud-story p + p{margin-top:14px;}
 .aud-story b{color:var(--pine);}
