@@ -161,7 +161,7 @@ def problem_block():
               '<a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div></div>')
     return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
             '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
-            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul>' + answer + '</div>')
+            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>' + answer)
 
 def domains_block():
     col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
@@ -479,7 +479,7 @@ CSS = '''
 .xm-s span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--muted);}
 .xm-t > .xm-c{font-size:14.5px;color:var(--muted);}
 .xm-q{margin:22px 0 0;padding:20px 24px;border-left:4px solid var(--ember);border-radius:0 18px 18px 0;background:var(--peach);font-family:var(--display);font-size:20px;line-height:1.4;color:var(--pine);}
-.xp-a{grid-column:1/-1;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 44px;align-items:center;padding:clamp(24px,3.4vw,38px);border-radius:26px;background:#fff;}
+.xp-a{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 44px;align-items:center;padding:clamp(26px,3.8vw,44px);border-radius:34px;background:#fff;border:2px solid var(--line);box-shadow:0 26px 44px -32px rgba(8,80,85,.45);}
 .xp-al{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
 .xp-q{margin:8px 0 10px;font-size:17px;line-height:1.5;color:var(--muted);}
 .xp-r{margin:0;font-family:var(--display);font-size:clamp(24px,2.5vw,31px);line-height:1.2;color:var(--pine);text-wrap:balance;}
@@ -493,7 +493,7 @@ CSS = '''
 .xc p{margin:10px 0 0;max-width:54ch;font-size:17px;line-height:1.55;color:var(--ink);}
 @media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);} .xp-a{grid-template-columns:minmax(0,1fr);} .xd-g{grid-template-columns:minmax(0,1fr);} .xd-x{padding:20px 0;background:none;} .xd-x i{transform:rotate(90deg);}
   .xn-g{grid-template-columns:minmax(0,1fr);} .xm{grid-template-columns:minmax(0,1fr);gap:28px;} .xm-v{max-width:260px;margin-inline:auto;}}
-@media (max-width:560px){.xp,.xd,.xn,.xm,.xc{margin-top:64px;} .xp-a{padding:22px 18px;border-radius:20px;} .xc{padding:30px 20px;border-radius:28px;} .xp,.xn{padding:30px 20px;border-radius:28px;} .xp-l li{font-size:16.5px;} .xd-n{font-size:38px;} .xd-l li{grid-template-columns:36px minmax(0,1fr);}
+@media (max-width:560px){.xp,.xd,.xn,.xm,.xc{margin-top:64px;} .xp-a{margin-top:24px;padding:26px 20px;border-radius:28px;} .xc{padding:30px 20px;border-radius:28px;} .xp,.xn{padding:30px 20px;border-radius:28px;} .xp-l li{font-size:16.5px;} .xd-n{font-size:38px;} .xd-l li{grid-template-columns:36px minmax(0,1fr);}
   .xm-s{grid-template-columns:minmax(0,1fr);} .xm-s li{display:flex;align-items:baseline;gap:10px;} .xm-s b{flex:none;font-size:22px;white-space:nowrap;} .xm-s span{margin:0;} .xm-q{font-size:18px;padding:18px 20px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
