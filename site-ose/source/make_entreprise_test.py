@@ -109,51 +109,61 @@ def prog_card(title, dur, public, objs):
 programmes = ''.join('<div class="prg-g"><p class="prg-gt">%s</p><div class="prg">%s</div></div>' % (g, ''.join(prog_card(*p) for p in ps))
                      for g, ps in PROGRAMMES)
 
-# « Comment se déroule l’audit » (proposition C, chosen by Élodie): the steps, each with what it brings the company, and
-# a simple preview of the report, in the words of her audit tool (her 6 maturity themes, her 4 styles). No figures: the
-# radar is decorative and the content is an example, labelled as such.
+# « Comment se déroule l’audit » (proposition C, chosen by Élodie), rewritten from her document « Audit Managérial
+# Entreprise » (déroulé J-15 to J+10, bloc 4 « comment ça se passe », bloc 5 « ce que vous recevez »), in her own words.
+# The report preview follows the structure of her report (verdict on 4 levels, the 6 domains as bars, what already holds,
+# declared vs observed, 2 or 3 priority workstreams, plan over 6 to 12 months); its values are an example, labelled as such.
 AUDIT_STEPS = [
-    ('Cadrage', 'Nous fixons le cap.', 'Avec la direction ou les RH : vos objectifs, le périmètre, les managers concernés.',
-     'L’audit répond à vos questions, pas à une grille toute faite.'),
-    ('Questionnaire', 'Chaque manager répond.', 'Un questionnaire en ligne, fait de situations concrètes. Il révèle le style de chaque manager et sa maturité sur 6 thèmes.',
-     'Des mesures, pas des impressions.'),
-    ('Entretiens', 'J’écoute le terrain.', 'Des entretiens avec une partie des managers et de leurs collaborateurs.',
-     'Le questionnaire dit quoi. Le terrain dit pourquoi.'),
-    ('Rapport', 'Je vous montre ce que je vois.', 'La maturité de votre management, thème par thème, les styles de vos managers et vos zones de vigilance.',
-     'Vous savez enfin où agir en premier.'),
-    ('Plan d’action', 'Nous décidons de la suite.', 'Une restitution, puis un plan d’action : formation sur mesure, ateliers, outils.',
-     'Vous investissez là où c’est utile.'),
+    ('J-15', 'Le cadrage et le questionnaire',
+     'Un appel de 30 minutes pour fixer le périmètre et choisir qui sera interrogé. Vous remplissez un questionnaire de 36 questions, en 30 minutes.',
+     'Vos réponses donnent une photo de ce que vous pensez avoir mis en place. La journée vient la confirmer ou la démentir.'),
+    ('J-7', 'Les documents',
+     'Vous me transmettez une liste de documents : fiches de poste, trames d’entretien, comptes rendus de réunion, objectifs.',
+     'Je les dépouille avant de venir, pas pendant. La journée sert à faire parler les gens, pas à lire des documents.'),
+    ('Le jour J', 'Une journée chez vous',
+     'J’interroge votre direction, trois de vos managers, trois de vos collaborateurs. J’observe une réunion d’équipe réelle, si votre planning en prévoit une. Je regarde ce qui est écrit, ce qui est dit, et ce qui se passe réellement.',
+     'Votre activité ne s’arrête pas : une heure pour vous, 45 minutes par manager, 30 minutes par collaborateur. En fin de journée, je vous donne trois constats à chaud.'),
+    ('J+7', 'Le rapport',
+     'Sous sept jours, vous recevez votre rapport : 20 à 25 pages, pas plus.',
+     'Votre niveau de maturité, ce qui tient déjà chez vous, l’écart entre le déclaré et le constaté, et vos 2 ou 3 chantiers prioritaires, dans l’ordre.'),
+    ('J+10', 'La restitution',
+     'Trois jours plus tard, on reprend le rapport ensemble pendant 1h30, avec vous seul ou avec votre encadrement.',
+     'Vous arbitrez le plan d’action ligne à ligne : qui fait quoi, dans quel ordre, sur 6 à 12 mois.'),
 ]
-FORCES = ['Relation & feedback', 'Cohésion d’équipe']
-VIGIL = ['Conduire le changement', 'Posture & crédibilité']
-STYLES = ['Le Coach', 'L’Architecte', 'Le Partenaire', 'Le Mentor']
-PRIOS = ['Apprendre à conduire le changement', 'Renforcer la posture des managers', 'Clarifier la communication']
-
-def radar():
-    import math
-    pts = lambda vals, r=46: ' '.join('%.1f,%.1f' % (60 + r * v * math.cos(math.radians(-90 + 60 * k)), 60 + r * v * math.sin(math.radians(-90 + 60 * k)))
-                                      for k, v in enumerate(vals))
-    g = ''.join('<polygon points="%s"/>' % pts([f] * 6) for f in (1 / 3, 2 / 3, 1))
-    g += ''.join('<line x1="60" y1="60" x2="%.1f" y2="%.1f"/>' % (60 + 46 * math.cos(math.radians(-90 + 60 * k)), 60 + 46 * math.sin(math.radians(-90 + 60 * k))) for k in range(6))
-    return '<svg class="au-rd" viewBox="0 0 120 120" aria-hidden="true"><g class="au-rg">%s</g><polygon class="au-rv" points="%s"/></svg>' % (g, pts([.6, .52, .49, .78, .7, .38]))
+# example scores out of 18 (0-8 chantier prioritaire, 9-13 fragile, 14-18 solide); total 61/108 = niveau 2
+DOMAINS = [('Le rôle du manager', 7), ('La lecture d’équipe', 11), ('La posture et l’autorité', 8),
+           ('Le courage et la communication', 10), ('Le pilotage individuel', 15), ('Le collectif', 10)]
+RECEIVE = ['Un niveau de maturité managériale, sur quatre niveaux, avec le score de chacun des six domaines.',
+           'Ce qui tient déjà chez vous, nommé et prouvé.',
+           'L’écart entre ce que vous pensez avoir mis en place et ce que j’ai constaté sur le terrain.',
+           'Vos deux ou trois chantiers prioritaires, dans l’ordre, et ce qui se passe si vous ne les traitez pas.',
+           'Un plan d’action sur 6 à 12 mois : qui fait quoi, dans quel ordre.']
 
 def audit_block():
-    steps_html = ''.join('<li><span class="au-n">%d</span><div><span class="au-k">%s</span><h4>%s</h4><p>%s</p><p class="au-w">%s</p></div></li>'
+    steps_html = ''.join('<li><span class="au-n">%d</span><div><span class="au-k">%s</span><h4>%s</h4><p>%s</p><p class="au-w"><span>Pour vous</span>%s</p></div></li>'
                          % (i + 1, k, h, d, w) for i, (k, h, d, w) in enumerate(AUDIT_STEPS))
-    li = lambda items, cls: '<ul class="%s">%s</ul>' % (cls, ''.join('<li>%s</li>' % t for t in items))
+    st = lambda v: ('ko', 'Chantier prioritaire') if v <= 8 else (('mid', 'Fragile') if v <= 13 else ('ok', 'Solide'))
+    bars = ''.join('<li class="%s"><span class="au-bl">%s</span><span class="au-bt"><i style="width:%.1f%%"></i></span></li>'
+                   % (st(v)[0], n, 100 * v / 18) for n, v in DOMAINS)
+    prio = [n for n, v in sorted(DOMAINS, key=lambda t: t[1]) if v <= 8]
+    holds = [n for n, v in DOMAINS if v >= 14]
     doc = ('<div class="au-d"><div class="au-dh"><div><span class="au-o">Audit managérial</span><b>Rapport</b></div>'
            '<span class="au-b">Ose prendre ta place</span></div>'
-           '<div class="au-m"><div class="au-rw">' + radar() + '<span>Maturité, thème par thème</span></div>'
-           '<div><p class="au-t">Vos forces</p>' + li(FORCES, 'au-x ok') + '<p class="au-t">Vos points de vigilance</p>' + li(VIGIL, 'au-x lv') + '</div></div>'
-           '<p class="au-t">Le style de vos managers</p>' + li(STYLES, 'au-s') +
-           '<p class="au-t">Vos priorités, classées</p><ol class="au-p">' + ''.join('<li><span>%d</span>%s</li>' % (i + 1, t) for i, t in enumerate(PRIOS)) + '</ol>'
-           '<p class="au-t">Votre plan d’action</p>' + li(['Formation sur mesure', 'Ateliers', 'Outils'], 'au-a') + '</div>')
+           '<p class="au-t">Le verdict</p><div class="au-v"><b>Niveau 2</b><span>sur 4</span><em>Les bonnes volontés sans le cadre</em></div>'
+           '<p class="au-t">Les six domaines</p><ul class="au-bars">' + bars + '</ul>'
+           '<ul class="au-lg"><li class="ok">Solide</li><li class="mid">Fragile</li><li class="ko">Chantier prioritaire</li></ul>'
+           '<p class="au-t">Ce qui tient déjà</p><ul class="au-x ok">' + ''.join('<li>%s</li>' % n for n in holds) + '</ul>'
+           '<p class="au-t">Le déclaré et le constaté</p><div class="au-e"><b>Le rôle du manager</b>'
+           '<span><i>Déclaré</i>C’est en place</span><span><i>Constaté</i>Ça dépend des managers</span></div>'
+           '<p class="au-t">Vos chantiers prioritaires</p><ol class="au-p">' + ''.join('<li><span>%d</span>%s</li>' % (i + 1, n) for i, n in enumerate(prio)) + '</ol>'
+           '<p class="au-t">Votre plan d’action sur 6 à 12 mois</p><ul class="au-a">' +
+           ''.join('<li>%s</li>' % t for t in ('Qui fait quoi', 'Dans quel ordre', 'Avec quel effort')) + '</ul></div>')
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
-            '<div class="au-g"><ol class="au-l">' + steps_html + '</ol><figure class="au-f">' + doc +
-            '<figcaption>Exemple de rapport, à titre d’illustration</figcaption></figure></div>'
-            '<div class="au-r"><div><p class="au-rk">Ce que vous recevez</p>' +
-            ul(['Un rapport sur le management de vos équipes', 'Vos priorités, classées', 'Un plan d’action concret, présenté lors d’une restitution']) +
-            '</div><div class="au-rc"><b>Sur devis</b><span>selon le nombre de managers</span><a class="btn rdvbtn" href="' + RDV +
+            '<div class="au-g"><div><ol class="au-l">' + steps_html + '</ol>'
+            '<p class="au-fm">La journée existe en deux formats, sur site et à distance, avec la même grille et le même nombre d’entretiens.</p></div>'
+            '<figure class="au-f">' + doc + '<figcaption>Exemple de rapport, à titre d’illustration</figcaption></figure></div>'
+            '<div class="au-r"><div><p class="au-rk">Ce que vous recevez</p>' + ul(RECEIVE) +
+            '</div><div class="au-rc"><b>Sur devis</b><span>sur site ou à distance</span><a class="btn rdvbtn" href="' + RDV +
             '" target="_blank" rel="noopener">Parler de l’audit ' + ARR + '</a></div></div></div>')
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
@@ -172,7 +182,7 @@ FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un fina
        ('Les programmes peuvent-ils être adaptés à notre secteur ?', 'Oui. Chaque programme est construit à partir de vos situations réelles et des réalités de votre secteur.'),
        ('Comment les acquis sont-ils évalués ?', 'Par un QCM et, selon les programmes, par des mises en pratique.'),
        ('Accueillez-vous des personnes en situation de handicap ?', 'Oui. Les besoins de chaque personne sont analysés avant la formation.'),
-       ('Quelle différence entre l’audit managérial et l’audit offert du site ?', 'L’audit offert est un questionnaire en ligne, pour un manager seul. L’audit managérial s’adresse à l’entreprise : il réunit les réponses de vos managers, des entretiens et vos objectifs, pour aboutir à un plan d’action.')]
+       ('Quelle différence entre l’audit managérial et l’audit offert du site ?', 'L’audit gratuit en ligne s’adresse à un manager et lui renvoie son style dominant. L’audit entreprise s’adresse à une direction et lui renvoie l’état de ses pratiques. Les deux ne se remplacent pas.')]
 
 main = '''<main id="top">
 <section class="fh ent-h"><div class="wrap">
@@ -364,29 +374,37 @@ CSS = '''
 .au-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
 .au-l h4{margin:4px 0;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;color:var(--ink);}
 .au-l p{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
-.au-l .au-w{margin-top:8px;padding-left:22px;position:relative;font-weight:800;color:var(--pine);}
-.au-w::before{content:"→";position:absolute;left:0;color:var(--ember);}
+.au-l .au-w{margin-top:10px;padding:10px 14px;border-radius:14px;background:#fff;font-weight:700;color:var(--pine);}
+.au-w span{display:block;margin-bottom:2px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);}
+.au-fm{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--muted);}
 .au-f{margin:0;position:sticky;top:96px;}
 .au-f figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);}
 .au-d{padding:30px 32px 32px;border-radius:12px;background:#fff;box-shadow:0 34px 60px -32px rgba(8,80,85,.75);transform:rotate(1.2deg);}
-.au-dh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:4px double var(--pine);}
+.au-dh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:4px double var(--pine);}
 .au-o{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);}
 .au-dh b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.1;color:var(--ink);}
 .au-b{font-family:var(--hand);font-weight:700;font-size:20px;color:var(--ember-ink);}
-.au-m{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center;}
-.au-rw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);text-align:center;}
-.au-rd{width:120px;height:120px;}
-.au-rg polygon,.au-rg line{fill:none;stroke:rgba(8,80,85,.18);stroke-width:1;}
-.au-rv{fill:rgba(255,140,66,.3);stroke:var(--ember);stroke-width:2;}
+.au-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 16px;border-radius:14px;background:var(--pine);color:#fff;}
+.au-v b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;}
+.au-v span{font-size:14px;color:var(--on-pine-soft);}
+.au-v em{flex-basis:100%;font-style:normal;font-weight:800;font-size:15px;color:#FFCFA3;}
+.au-bars{list-style:none;margin:0;padding:0;display:grid;gap:7px;}
+.au-bars li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px;align-items:center;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--ink);}
+.au-bt{height:10px;border-radius:10px;background:rgba(8,80,85,.08);overflow:hidden;}
+.au-bt i{display:block;height:100%;border-radius:10px;}
+.au-bars .ok i,.au-lg .ok::before{background:var(--teal);}
+.au-bars .mid i,.au-lg .mid::before{background:#FFCFA3;}
+.au-bars .ko i,.au-lg .ko::before{background:var(--ember);}
+.au-lg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);}
+.au-lg li::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px;}
+.au-e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--peach);font-size:13.5px;line-height:1.35;color:var(--ink);}
+.au-e b{grid-column:1 / -1;font-weight:800;}
+.au-e i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-ink);}
 .au-t{margin:16px 0 8px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;color:var(--ember-ink);}
-.au-m .au-t:first-child{margin-top:0;}
 .au-x{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
-.au-x li{position:relative;padding-left:22px;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink);}
+.au-x li{position:relative;padding-left:24px;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink);}
 .au-x li::before{position:absolute;left:0;top:1px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:800;line-height:1;}
 .au-x.ok li::before{content:"✓";background:var(--mint);color:var(--teal);}
-.au-x.lv li::before{content:"!";background:var(--peach2);color:var(--ember-ink);}
-.au-s{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
-.au-s li{padding:5px 11px;border-radius:999px;border:1.5px solid rgba(8,80,85,.2);font-size:13.5px;font-weight:700;color:var(--pine);}
 .au-p{list-style:none;margin:0;padding:0;display:grid;gap:7px;}
 .au-p li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--ink);}
 .au-p li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pine);color:#fff;font-size:12px;font-weight:800;}
@@ -402,7 +420,7 @@ CSS = '''
 @media (max-width:960px){.au-g{grid-template-columns:minmax(0,1fr);gap:40px;} .au-f{position:static;max-width:560px;margin:0 auto;}}
 @media (max-width:860px){.au-r{grid-template-columns:minmax(0,1fr);padding:24px 22px;}}
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;} .au-d{transform:none;padding:24px 20px;}
-  .au-m{grid-template-columns:minmax(0,1fr);justify-items:center;} .au-m > div:last-child{width:100%;}
+  .au-bars li{grid-template-columns:minmax(0,1fr);gap:4px;}
   .au-dh{flex-direction:column;align-items:flex-start;gap:4px;} .au-dh b{font-size:28px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
