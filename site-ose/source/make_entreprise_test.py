@@ -213,31 +213,52 @@ AUDIT_STEPS6 = [
 
 # « Comment se déroule l’audit » as a camembert (asked by Élodie: « quelque chose de visuel comme un camembert »): six parts,
 # one per step, clockwise from the top. Clicking a part (or the arrow keys, or « Étape précédente / suivante ») shows that step.
+# a pictogram per step (24×24 line icons), drawn inside the camembert and on the step card
+STEP_ICONS = [
+    '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+    '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 18v-2M12 18v-6M16 18v-4"/>',
+    '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+]
+# from peach (getting ready) to teal (what you get): the camembert reads as a progression
+STEP_TINTS = ['#FFEBDD', '#FFDCC4', '#FFCDAB', '#D3EEEF', '#B5E2E4', '#93D3D6']
+
 def wheel_svg():
     import math
-    cx = cy = 200; R, r, n, gap = 186, 74, len(AUDIT_STEPS6), 1.6
+    cx = cy = 200; R, r, n, gap = 178, 70, len(AUDIT_STEPS6), 1.4
+    RB = R + 24   # the ring that carries the numbers
     pt = lambda rad, deg: (cx + rad * math.cos(math.radians(deg)), cy + rad * math.sin(math.radians(deg)))
     parts = []
     for i, (k, h, t) in enumerate(AUDIT_STEPS6):
         a0, a1 = -90 + i * 360 / n + gap / 2, -90 + (i + 1) * 360 / n - gap / 2
         (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pt(R, a0), pt(R, a1), pt(r, a1), pt(r, a0)
         mid = -90 + (i + .5) * 360 / n
-        lx, ly = pt((R + r) / 2 + 4, mid)
-        tx, ty = 9 * math.cos(math.radians(mid)), 9 * math.sin(math.radians(mid))
-        parts.append('<g class="cw-s" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s" tabindex="%d" aria-label="Étape %d : %s" data-k="%s" style="--tx:%.1fpx;--ty:%.1fpx">'
-                     '<path d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1fL%.1f %.1fA%d %d 0 0 0 %.1f %.1fZ"/>'
-                     '<text class="cw-n" x="%.1f" y="%.1f" aria-hidden="true">%d</text><text class="cw-l" x="%.1f" y="%.1f" aria-hidden="true">%s</text></g>'
-                     % (i, i, 'true' if i == 0 else 'false', 0 if i == 0 else -1, i + 1, k, k, tx, ty,
-                        x0, y0, R, R, x1, y1, x2, y2, r, r, x3, y3, lx, ly - 4, i + 1, lx, ly + 17, k))
+        lx, ly = pt((R + r) / 2 + 2, mid)
+        bx, by = pt(RB, mid)
+        tx, ty = 10 * math.cos(math.radians(mid)), 10 * math.sin(math.radians(mid))
+        parts.append('<g class="cw-s" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s" tabindex="%d" aria-label="Étape %d : %s" data-k="%s" style="--tx:%.1fpx;--ty:%.1fpx;--tint:%s">'
+                     '<path class="cw-p" d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1fL%.1f %.1fA%d %d 0 0 0 %.1f %.1fZ"/>'
+                     '<g class="cw-i" transform="translate(%.1f %.1f)" aria-hidden="true">%s</g>'
+                     '<text class="cw-l" x="%.1f" y="%.1f" aria-hidden="true">%s</text>'
+                     '<circle class="cw-b" cx="%.1f" cy="%.1f" r="16"/><text class="cw-n" x="%.1f" y="%.1f" aria-hidden="true">%d</text></g>'
+                     % (i, i, 'true' if i == 0 else 'false', 0 if i == 0 else -1, i + 1, k, k, tx, ty, STEP_TINTS[i],
+                        x0, y0, R, R, x1, y1, x2, y2, r, r, x3, y3,
+                        lx - 12, ly - 30, STEP_ICONS[i], lx, ly + 16, k, bx, by, bx, by + 6, i + 1))
+    ring = '<circle class="cw-o" cx="200" cy="200" r="%d" aria-hidden="true"/>' % RB
     centre = ('<g aria-hidden="true"><circle class="cw-c" cx="200" cy="200" r="%d"/>'
-              '<text class="cw-ck" x="200" y="178">ÉTAPE</text><text id="cw-n" x="200" y="222">1</text>'
-              '<text id="cw-l" x="200" y="246">%s</text></g>') % (r - 8, AUDIT_STEPS6[0][0])
-    return ('<svg class="cw" viewBox="-12 -12 424 424" role="tablist" aria-label="Les étapes de l’audit">' + ''.join(parts) + centre + '</svg>')
+              '<text class="cw-ck" x="200" y="180">ÉTAPE</text><text id="cw-n" x="200" y="222">1</text>'
+              '<text id="cw-l" x="200" y="244">%s</text></g>') % (r - 8, AUDIT_STEPS6[0][0])
+    return ('<svg class="cw" viewBox="-36 -36 472 472" role="tablist" aria-label="Les étapes de l’audit">' + ring + ''.join(parts) + centre + '</svg>')
 
 def audit_block():
-    panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div><span class="au-pd">Étape %d · %s</span><h4>%s</h4></div>'
-                     '<p>%s</p></div>'
-                     % (i, i, '' if i == 0 else ' hidden', i + 1, k, h, p) for i, (k, h, p) in enumerate(AUDIT_STEPS6))
+    panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div class="cw-ph"><span class="cw-pi" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
+                     '<div><span class="au-pd">Étape %d sur 6 · %s</span><h4>%s</h4></div></div>'
+                     '<p>%s</p><ol class="cw-dots" aria-hidden="true">%s</ol></div>'
+                     % (i, i, '' if i == 0 else ' hidden', STEP_ICONS[i], i + 1, k, h, p,
+                        ''.join('<li%s></li>' % (' class="on"' if j <= i else '') for j in range(len(AUDIT_STEPS6))))
+                     for i, (k, h, p) in enumerate(AUDIT_STEPS6))
     nav = '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>'
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3>'
             '<p class="cw-hint">Cliquez sur une part pour voir l’étape.</p></div>'
@@ -474,24 +495,38 @@ CSS = '''
   
   .au-nv button{padding:10px 8px;font-size:13.5px;}}
 .cw-hint{margin:10px 0 0;font-size:15px;color:var(--muted);}
-.cw-w{margin-top:32px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px 48px;align-items:start;}
+.cw-w{margin-top:28px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px 44px;align-items:center;}
 .cw{display:block;width:100%;height:auto;overflow:visible;}
-.cw-s{cursor:pointer;transition:transform .25s ease;}
-.cw-s path{fill:#fff;transition:fill .2s;filter:drop-shadow(0 8px 12px rgba(8,80,85,.10));}
-.cw-s:hover path{fill:var(--peach);}
+.cw-o{fill:none;stroke:var(--teal);stroke-opacity:.45;stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round;}
+.cw-s{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.3,1.2);}
+.cw-p{fill:var(--tint);stroke:#fff;stroke-width:3;transition:fill .25s;}
+.cw-s:hover{transform:translate(calc(var(--tx) * .4),calc(var(--ty) * .4));}
 .cw-s[aria-selected=true]{transform:translate(var(--tx),var(--ty));}
-.cw-s[aria-selected=true] path{fill:var(--ember);}
-.cw-s:focus{outline:none;} .cw-s:focus-visible path{stroke:var(--teal);stroke-width:4;}
+.cw-s[aria-selected=true] .cw-p{fill:var(--ember);filter:drop-shadow(0 10px 12px rgba(180,86,31,.28));}
+.cw-s:focus{outline:none;} .cw-s:focus-visible .cw-p{stroke:var(--teal);stroke-width:4;}
 .cw-s text{pointer-events:none;text-anchor:middle;}
-.cw-n{font-family:var(--display);font-size:26px;fill:var(--ember-ink);}
+.cw-i{fill:none;stroke:var(--pine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
 .cw-l{font-family:var(--body);font-weight:800;font-size:14.5px;fill:var(--pine);}
-.cw-s[aria-selected=true] .cw-n,.cw-s[aria-selected=true] .cw-l{fill:#2B1304;}
-.cw-c{fill:var(--pine);}
+.cw-b{fill:#fff;stroke:var(--ember);stroke-width:2.5;transition:fill .25s;}
+.cw-n{font-family:var(--display);font-size:17px;fill:var(--ember-ink);}
+.cw-s[aria-selected=true] .cw-l{fill:#2B1304;} .cw-s[aria-selected=true] .cw-i{stroke:#2B1304;}
+.cw-s[aria-selected=true] .cw-b{fill:var(--pine);stroke:var(--pine);} .cw-s[aria-selected=true] .cw-n{fill:#fff;}
+.cw-c{fill:var(--pine);stroke:#fff;stroke-width:5;}
 .cw-ck{text-anchor:middle;font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:.14em;fill:var(--ember);}
 #cw-n{text-anchor:middle;font-family:var(--display);font-size:46px;fill:#fff;}
 #cw-l{text-anchor:middle;font-family:var(--body);font-weight:800;font-size:12.5px;fill:#fff;}
-.cw-r .au-pn{margin-top:0;grid-template-columns:minmax(0,1fr);}
-@media (max-width:860px){.cw-w{grid-template-columns:minmax(0,1fr);} .cw{max-width:380px;margin-inline:auto;}}
+.cw-r .au-pn{margin-top:0;grid-template-columns:minmax(0,1fr);gap:18px;animation:cwIn .35s ease;}
+@keyframes cwIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.cw-s,.cw-p,.cw-b{transition:none;} .cw-r .au-pn{animation:none;}}
+.cw-ph{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;}
+.cw-pi{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--ember);}
+.cw-pi svg{width:28px;height:28px;fill:none;stroke:#2B1304;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.cw-r .au-pn h4{margin-top:4px;}
+.cw-dots{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:6px;}
+.cw-dots li{flex:1;height:5px;border-radius:5px;background:var(--mint);}
+.cw-dots li.on{background:var(--ember);}
+@media (max-width:860px){.cw-w{grid-template-columns:minmax(0,1fr);} .cw{max-width:400px;margin-inline:auto;}}
+@media (max-width:560px){.cw-l{font-size:15.5px;} .cw-ph{grid-template-columns:46px minmax(0,1fr);gap:12px;} .cw-pi{width:46px;height:46px;border-radius:14px;} .cw-pi svg{width:24px;height:24px;}}
 /* the section that explains the audit: le problème, six domaines, ce que ce n'est pas, pourquoi moi */
 .xp{margin-top:80px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:start;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--pine);}
 .xp-t h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:#fff;text-wrap:balance;}
