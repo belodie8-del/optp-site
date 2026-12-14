@@ -265,7 +265,7 @@ main = '''<main id="top">
     <li class="w3-c"><span class="w3-n">2</span><span class="w3-v">Former</span>
       <h3>Les formations sur mesure</h3>
       <p class="w3-w">Pour donner à vos managers une méthode qu’ils appliquent dès le lendemain.</p>
-      <ul><li>7 programmes, d’une demi-journée à 3 jours</li><li>Sur site, à distance ou hybride</li></ul>
+      <ul><li>5 programmes, d’une demi-journée à 3 jours</li><li>Sur site, à distance ou hybride</li></ul>
       <div class="w3-f"><b>Sur devis · OPCO possible</b><a href="#programmes">Voir les programmes ''' + ARR + '''</a></div></li>
     <li class="w3-c"><span class="w3-n">3</span><span class="w3-v">Outiller</span>
       <h3>Le Winter Pack PME</h3>
