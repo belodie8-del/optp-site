@@ -194,16 +194,22 @@ CSS = '''
   .n9-paper{padding:24px 20px;}
 }
 '''
-s = open(SRC, encoding='utf-8').read()
-head = s[:s.index('<header')]
-head = head.replace('<title>Les formations · Ose prendre ta place</title>', '<title>Diagnostic · 4 autres visuels</title>', 1)
-i = head.rindex('</style>')
-head = head[:i] + CSS + head[i:]
+def page(title, body):
+    s = open(SRC, encoding='utf-8').read()
+    head = s[:s.index('<header')]
+    head = head.replace('<title>Les formations · Ose prendre ta place</title>', '<title>%s</title>' % title, 1)
+    i = head.rindex('</style>')
+    return head[:i] + CSS + head[i:] + fix(body)
+
+def fix(body):
+    return body.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+
 lab = lambda k, t: '<div class="vlab"><b>Version %s</b><span>%s</span></div>' % (k, t)
-body = ('<main>' + lab('6', 'L’équation : 3 images, presque pas de texte') + V6 +
-        lab('7', 'En images : l’histoire dessinée, chez le médecin et chez vous') + V7 +
-        lab('8', 'L’électrocardiogramme : un rythme agité, l’audit, un rythme régulier') + V8 +
-        lab('9', 'La notice : « Ne pas prendre sans diagnostic »') + V9 + '</main>')
-body = body.replace(' :', ' :').replace(' ?', ' ?').replace('« ', '« ').replace(' »', ' »')
-open(OUT, 'w', encoding='utf-8').write(head + body)
-print('ok', OUT)
+
+if __name__ == '__main__':
+    body = ('<main>' + lab('6', 'L’équation : 3 images, presque pas de texte') + V6 +
+            lab('7', 'En images : l’histoire dessinée, chez le médecin et chez vous') + V7 +
+            lab('8', 'L’électrocardiogramme : un rythme agité, l’audit, un rythme régulier') + V8 +
+            lab('9', 'La notice : « Ne pas prendre sans diagnostic »') + V9 + '</main>')
+    open(OUT, 'w', encoding='utf-8').write(page('Diagnostic · 4 autres visuels', body))
+    print('ok', OUT)
