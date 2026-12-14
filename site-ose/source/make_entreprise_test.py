@@ -154,7 +154,8 @@ def problem_block():
               '<p class="xp-q">Vous savez que quelque chose coince dans votre management. Vous ne savez pas exactement quoi.</p>'
               '<p class="xp-r">Vous savez où agir en priorité.</p></div>'
               '<ul class="xp-m">' + ''.join('<li>%s<span>%s</span></li>' % (CHK, m) for m in RESULTS) + '</ul>'
-              '<div class="xp-ab"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a></div></div>')
+              '<div class="xp-ab"><a class="btn rdvbtn" href="' + RDV + '" target="_blank" rel="noopener">Je veux faire le point ' + ARR + '</a>'
+              '<p class="xp-nb">Aucune obligation de formation.</p></div></div>')
     return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
             '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
             ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>' + answer)
@@ -219,7 +220,8 @@ def audit_block():
     items = ''.join('<li><span class="au-n">%02d</span><span class="au-k">%s</span><h4>%s</h4></li>' % (i + 1, k, h)
                     for i, (k, h, t) in enumerate(AUDIT_STEPS6))
     return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
-            '<ol class="au-l">' + items + '</ol></div>')
+            '<ol class="au-l">' + items + '</ol>'
+            '<div class="au-no"><p class="au-nt">Aucune obligation de formation.</p><p>' + NOT_THIS[2][2] + '</p></div></div>')
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -237,6 +239,7 @@ FAQ = [('La formation peut-elle être financée par notre OPCO ?', 'Oui, un fina
        ('Les programmes peuvent-ils être adaptés à notre secteur ?', 'Oui. Chaque programme est construit à partir de vos situations réelles et des réalités de votre secteur.'),
        ('Comment les acquis sont-ils évalués ?', 'Par un QCM et, selon les programmes, par des mises en pratique.'),
        ('Accueillez-vous des personnes en situation de handicap ?', 'Oui. Les besoins de chaque personne sont analysés avant la formation.'),
+       ('L’audit nous engage-t-il à suivre une formation ?', 'Non. ' + NOT_THIS[2][2]),
        ('Quelle différence entre l’audit managérial et l’audit offert du site ?', 'L’audit gratuit en ligne s’adresse à un manager et lui renvoie son style dominant. L’audit entreprise s’adresse à une direction et lui renvoie l’état de ses pratiques. Les deux ne se remplacent pas.')]
 
 main = '''<main id="top">
@@ -260,7 +263,7 @@ main = '''<main id="top">
     <li class="w3-c dark"><span class="w3-n">1</span><span class="w3-v">Comprendre</span><span class="nv">Nouveau</span>
       <h3>L’audit managérial</h3>
       <p class="w3-w">Pour savoir ce qui ne fonctionne pas dans le management de vos équipes, avant d’agir.</p>
-      <ul><li>Questionnaire, observation, entretiens et rapport</li><li>Un plan d’action concret</li></ul>
+      <ul><li>Questionnaire, observation, entretiens et rapport</li><li>Un plan d’action concret</li><li>Aucune obligation de formation</li></ul>
       <div class="w3-f"><b>Sur devis</b><a href="#audit">Découvrir l’audit ''' + ARR + '''</a></div></li>
     <li class="w3-c"><span class="w3-n">2</span><span class="w3-v">Former</span>
       <h3>Les formations sur mesure</h3>
@@ -429,6 +432,11 @@ CSS = '''
 .au-hd{text-align:center;}
 .au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
 /* the audit steps: big numbers, one line each */
+.au-no{margin-top:40px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:10px 40px;align-items:center;padding:clamp(24px,3.2vw,36px);border-radius:26px;background:var(--pine);}
+.au-nt{margin:0;font-family:var(--display);font-size:clamp(26px,2.8vw,34px);line-height:1.15;color:#FFCFA3;text-wrap:balance;}
+.au-no p:last-child{margin:0;font-size:17px;line-height:1.6;color:#fff;}
+@media (max-width:760px){.au-no{grid-template-columns:minmax(0,1fr);}}
+.xp-nb{margin:12px 0 0;font-weight:800;font-size:15px;color:var(--pine);}
 .au-l{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px;}
 .au-l li{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:2px solid rgba(180,86,31,.22);}
 .au-n{margin-bottom:8px;font-family:var(--display);font-size:clamp(56px,6vw,78px);line-height:.9;letter-spacing:-.02em;color:var(--ember);}
