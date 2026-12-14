@@ -128,38 +128,56 @@ AUDIT_STEPS = [
      'Trois jours plus tard, on reprend le rapport ensemble pendant 1h30, avec vous seul ou avec votre encadrement.',
      'Vous arbitrez le plan d’action ligne à ligne : qui fait quoi, dans quel ordre, sur 6 à 12 mois.'),
 ]
-# « Ce que je viens regarder » and « Ce que vous recevez », placed before the steps (why, then what, then how). Text from
-# her document « Audit Managérial Entreprise »: bloc 3 (the 6 domains), the 4 maturity levels, bloc 5 (what you receive).
+# The section that explains the audit, rebuilt after Élodie rejected the cards version (« non j'aime pas du tout »: visual and
+# content). She asked for « tout »: bloc 2 (le problème), bloc 3 (les six domaines, plus simple), bloc 6 (ce que ce n'est pas)
+# and bloc 7 (pourquoi moi) of her document « Audit Managérial Entreprise », in her words. Blocs 2 and 3 sit before the steps,
+# 6 and 7 after them, in the order of her document. « Ce que vous recevez » stays out: she asked to remove it.
+TEAL_ARCH = 'data:image/jpeg;base64,' + __import__('base64').b64encode(open('/home/user/optp-site/site-ose/images/elodie-arch-teal.jpg', 'rb').read()).decode()
+PROBLEM = [('Parce que', ' vos meilleurs techniciens sont devenus managers, et que vous voyez bien que ce n’est pas le même métier.'),
+           ('Parce que', ' les mêmes problèmes remontent jusqu’à vous, alors qu’ils devraient se régler un étage plus bas.'),
+           ('Parce que', ' vous avez une équipe qui tourne et une autre qui s’effrite, avec les mêmes moyens et le même métier.'),
+           ('Parce que', ' vous avez déjà payé une formation management dont il ne restait rien six mois après.'),
+           ('Parce qu’on', ' vous parle d’engagement, de climat social et de marque employeur, et que personne ne vous dit par quoi commencer.')]
 DOMAINS6 = [('Le rôle du manager', 'Comment vous nommez vos managers, ce que vous leur dites du poste, ce que vous leur donnez pour démarrer.'),
             ('La lecture d’équipe', 'Si vos managers adaptent leur façon de faire à chaque collaborateur, ou appliquent la même à tout le monde.'),
             ('La posture et l’autorité', 'Ce qui se passe quand une décision de manager est contestée, et qui tranche à la fin.'),
             ('Le courage et la communication', 'Si les sujets qui fâchent se traitent, ou se contournent jusqu’à vous.'),
             ('Le pilotage individuel', 'Objectifs, entretiens, délégation, et ce qui reste vraiment dans les agendas quand l’activité monte.'),
             ('Le collectif', 'Réunions, tensions, et la façon dont vos changements d’organisation sont portés devant les équipes.')]
-LEVELS = [('Chacun fait comme il peut', 'Rien n’est défini. Chaque manager invente sa façon de faire et l’entreprise découvre les problèmes quand ils éclatent.'),
-          ('Les bonnes volontés sans le cadre', 'Il y a de bons managers, mais rien ne tient sans eux. Ce qui marche dans une équipe ne marche pas dans celle d’à côté.'),
-          ('Un cadre qui existe, pas encore un réflexe', 'Le cadre est posé et connu. Il saute dès que l’activité se tend ou qu’un manager change.'),
-          ('Le management est un vrai levier', 'Le cadre tient sans la direction et se transmet aux nouveaux managers.')]
-RECEIVE = [('Un niveau de maturité managériale', ', sur quatre niveaux, avec le score de chacun des six domaines.'),
-           ('Ce qui tient déjà chez vous', ', nommé et prouvé. Il y a toujours quelque chose qui tient.'),
-           ('L’écart entre ce que vous pensez avoir mis en place et ce que j’ai constaté sur le terrain.', ' C’est la partie que mes clients relisent deux fois.'),
-           ('Vos deux ou trois chantiers prioritaires', ', dans l’ordre, et ce qui se passe si vous ne les traitez pas.'),
-           ('Un plan d’action sur 6 à 12 mois', ' : qui fait quoi, dans quel ordre.')]
+NOT_THIS = [('Ce n’est pas', 'un audit social', 'Je ne regarde ni vos contrats, ni votre paie, ni vos obligations légales.'),
+            ('Ce n’est pas', 'une enquête de satisfaction', 'Je ne vous rends pas un pourcentage de gens contents.'),
+            ('Ce n’est pas', 'une évaluation de vos managers', 'Aucun propos n’est restitué avec un nom dessus, et je l’annonce à chaque personne avant de l’interroger. C’est la condition pour qu’on me dise autre chose que la version officielle.'),
+            ('Et ce n’est pas', 'un devis déguisé', 'Mon rapport vous dit ce qu’il faut travailler, pas ce qu’il faut m’acheter. Si vous voulez une proposition de formation derrière, vous me la demanderez. Si vous préférez traiter vos chantiers en interne, le plan d’action est à vous et vous en faites ce que vous voulez.')]
+ME_STATS = [('+ de 10 ans', 'à manager des équipes'), ('66 managers', 'dans un réseau de 500 collaborateurs'), ('300', 'managers formés')]
 
-def what_block():
-    col = lambda k, items, start: ('<div class="wl-c"><p class="wl-k">%s</p><ol class="wl-l">%s</ol></div>' % (k, ''.join(
-        '<li><span class="wl-n">%d</span><div><h4>%s</h4><p>%s</p></div></li>' % (start + i, h, t) for i, (h, t) in enumerate(items))))
-    look = ('<div class="wl"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3>'
+def problem_block():
+    return ('<div class="xp"><div class="xp-t"><h3>Je ne vais pas vous expliquer que le management est important.</h3>'
+            '<p class="xp-k">Vous le savez déjà :</p></div><ul class="xp-l">' +
+            ''.join('<li><b>%s</b>%s</li>' % (a, b) for a, b in PROBLEM) + '</ul></div>')
+
+def domains_block():
+    col = lambda cls, k, items, start: ('<div class="xd-c %s"><p class="xd-k">%s</p><ol class="xd-l">%s</ol></div>' % (cls, k, ''.join(
+        '<li><span class="xd-n">%d</span><div><h4>%s</h4><p>%s</p></div></li>' % (start + i, h, t) for i, (h, t) in enumerate(items))))
+    return ('<div class="xd"><div class="ctr"><span class="hand">Six domaines</span><h3 class="au-h3">Ce que je viens regarder</h3>'
             '<p class="sub">Les trois premiers, c’est ce que vous avez installé pour vos managers. Les trois suivants, c’est ce qu’ils en font au quotidien. '
-            'Dans la grande majorité des entreprises, les seconds s’expliquent par les premiers.</p></div>'
-            '<div class="wl-g">' + col('Ce que vous avez installé', DOMAINS6[:3], 1) +
-            '<span class="wl-x" aria-hidden="true">→</span>' + col('Ce que vos managers en font', DOMAINS6[3:], 4) + '</div></div>')
-    levels = ''.join('<li class="lv%d"><span class="wr-b" style="--w:%d%%"><b>Niveau %d</b></span><div><h4>%s</h4><p>%s</p></div></li>'
-                     % (i + 1, 40 + 20 * i, i + 1, n, t) for i, (n, t) in enumerate(LEVELS))
-    get = ('<div class="wr"><div class="ctr"><span class="hand">Le rapport</span><h3 class="au-h3">Ce que vous recevez</h3></div>'
-           '<div class="wr-g"><div class="wr-lv"><p class="wr-k">Votre niveau de maturité, sur quatre niveaux</p><ol class="wr-s">' + levels + '</ol></div>'
-           '<ul class="wr-d">' + ''.join('<li>%s<span><b>%s</b>%s</span></li>' % (CHK, a, b) for a, b in RECEIVE) + '</ul></div></div>')
-    return look + get
+            '<b>Dans la grande majorité des entreprises, les seconds s’expliquent par les premiers.</b></p></div>'
+            '<div class="xd-g">' + col('xd-a', 'Ce que vous avez installé pour vos managers', DOMAINS6[:3], 1) +
+            '<span class="xd-x" aria-hidden="true"><i>→</i></span>' + col('xd-b', 'Ce qu’ils en font au quotidien', DOMAINS6[3:], 4) + '</div></div>')
+
+def notthis_block():
+    return ('<div class="xn"><h3 class="au-h3">Ce que ce n’est pas</h3><ul class="xn-g">' +
+            ''.join('<li><span class="xn-k">%s</span><p class="xn-s">%s</p><p>%s</p></li>' % (k, s_, t) for k, s_, t in NOT_THIS) + '</ul></div>')
+
+def me_block():
+    return ('<div class="xm"><div class="xm-v"><img src="' + TEAL_ARCH + '" alt="Élodie Boyer" width="420" height="540"></div>'
+            '<div class="xm-t"><span class="hand">Pourquoi moi</span><h3 class="au-h3">J’ai dirigé avant de former.</h3>'
+            '<p>Responsable d’agence, puis directrice de site chez Adecco, puis directrice adjointe d’un réseau de 500 collaborateurs et 66 managers, au comité de direction.</p>'
+            '<p>Dans ce poste, j’allais en agence, en rendez-vous client, je montais les plans d’action commerciaux et je formais les responsables d’agence. '
+            'J’ai recruté des managers, j’en ai fait monter, et j’en ai vu échouer parce qu’on ne leur avait jamais rien donné.</p>'
+            '<ul class="xm-s">' + ''.join('<li><b>%s</b><span>%s</span></li>' % st for st in ME_STATS) + '</ul>'
+            '<p class="xm-c">Un Master en droit du travail au CNAM, une certification management de l’ESSEC.</p>'
+            '<blockquote class="xm-q">Je ne viens pas vous expliquer le management avec un modèle. Je viens regarder ce qui se passe chez vous, et vous le dire franchement.</blockquote>'
+            '</div></div>')
 
 def audit_block():
     tabs = ''.join('<button type="button" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s"%s><span>%d</span>%s</button>'
@@ -241,8 +259,11 @@ main = '''<main id="top">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2><p class="sub">Aucun médecin ne vous prescrit un traitement sans vous avoir examiné : il pose d’abord un diagnostic. <b>Pour vos managers, c’est pareil.</b> Avant de les former, il faut savoir ce qui ne fonctionne pas.</p></div>
   ''' + DIAG + '''
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
-  ''' + what_block() + '''
+  ''' + problem_block() + '''
+  ''' + domains_block() + '''
   ''' + audit_block() + '''
+  ''' + notthis_block() + '''
+  ''' + me_block() + '''
 </div></section>
 
 <section class="room peach" id="programmes"><div class="wrap">
@@ -252,7 +273,7 @@ main = '''<main id="top">
   <ul class="prg-i"><li>Sur site, à distance ou hybride</li><li>12 participants maximum</li><li>Apports, mises en situation, jeux de rôles</li><li>Évaluation par QCM</li><li>Financement OPCO possible</li><li>Analyse des besoins pour les personnes en situation de handicap</li></ul>
 </div></section>
 
-ection class="room peach" id="etapes"><div class="wrap">
+<section class="room peach" id="etapes"><div class="wrap">
   <div class="ctr"><span class="hand">Les étapes</span><h2 class="h2">Comment se passe une formation ?</h2></div>
   ''' + steps(STEPS) + '''
   <div class="ctarow center"><a class="btn rdvbtn" href="''' + RDV + '''" target="_blank" rel="noopener">Réserver un échange ''' + ARR + '''</a></div>
@@ -404,37 +425,48 @@ CSS = '''
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;}
   .au-tb{gap:4px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
   .au-nv button{padding:10px 8px;font-size:13.5px;}}
-.wl{margin-top:88px;}
-.wl .ctr .sub{max-width:720px;margin-inline:auto;}
-.wl-g{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:16px;align-items:stretch;}
-.wl-k{margin:0 0 12px;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.1;color:var(--ember-ink);}
-.wl-c:last-child .wl-k{color:var(--teal);}
-.wl-l{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
-.wl-l li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:20px;background:#fff;border:2px solid var(--line);}
-.wl-n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ember);color:#2B1304;font-family:var(--display);font-size:19px;}
-.wl-c:last-child .wl-n{background:var(--teal);color:#fff;}
-.wl-l h4{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2;color:var(--ink);}
-.wl-l p{margin:0;font-size:15px;line-height:1.5;color:var(--muted);}
-.wl-x{align-self:center;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pine);color:#fff;font-size:22px;font-weight:800;}
-.wr{margin-top:88px;}
-.wr-g{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;}
-.wr-lv{padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--pine);color:#fff;}
-.wr-k{margin:0 0 18px;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.1;color:var(--ember);}
-.wr-s{list-style:none;margin:0;padding:0;display:grid;gap:16px;}
-.wr-s li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;}
-.wr-b{display:flex;align-items:center;width:var(--w);min-width:96px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;white-space:nowrap;}
-.wr-b b{font-weight:800;}
-.lv1 .wr-b{background:#FFCFA3;color:#2B1304;} .lv2 .wr-b{background:var(--ember);color:#2B1304;}
-.lv3 .wr-b{background:#7FCBCD;color:#063c40;} .lv4 .wr-b{background:#fff;color:var(--pine);}
-.wr-s h4{margin:2px 0 4px;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.2;color:#fff;}
-.wr-s p{margin:0;font-size:14.5px;line-height:1.5;color:var(--on-pine);}
-.wr-d{list-style:none;margin:0;padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--mint);display:grid;gap:16px;}
-.wr-d li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.5;color:var(--ink);}
-.wr-d svg{width:24px;height:24px;margin-top:1px;} .wr-d circle{fill:var(--teal);} .wr-d path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
-.wr-d b{font-weight:800;color:var(--pine);}
-@media (max-width:900px){.wl-g{grid-template-columns:minmax(0,1fr);} .wl-x{justify-self:center;transform:rotate(90deg);} .wr-g{grid-template-columns:minmax(0,1fr);}}
-@media (max-width:560px){.wl,.wr{margin-top:64px;} .wl-l li{padding:16px;grid-template-columns:36px minmax(0,1fr);gap:12px;} .wl-n{width:36px;height:36px;font-size:16px;}
-  .wr-s li{grid-template-columns:minmax(0,1fr);gap:8px;} .wr-b{width:auto;min-width:0;align-self:start;justify-self:start;}}
+/* the section that explains the audit: le problème, six domaines, ce que ce n'est pas, pourquoi moi */
+.xp{margin-top:80px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:start;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--pine);}
+.xp-t h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:#fff;text-wrap:balance;}
+.xp-k{margin:16px 0 0;font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;color:var(--ember);}
+.xp-l{list-style:none;margin:0;padding:0;}
+.xp-l li{padding:16px 0;border-top:1px solid rgba(255,255,255,.18);font-size:17.5px;line-height:1.5;color:var(--on-pine);}
+.xp-l li:first-child{padding-top:4px;border-top:0;} .xp-l li:last-child{padding-bottom:0;}
+.xp-l b{font-weight:800;color:var(--ember);}
+.xd{margin-top:88px;}
+.xd .ctr .sub{max-width:720px;margin-inline:auto;} .xd .sub b{color:var(--pine);}
+.xd-g{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:0 20px;}
+.xd-k{margin:0;padding-bottom:10px;border-bottom:3px solid var(--ember);font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.1;color:var(--ember-ink);}
+.xd-b .xd-k{border-color:var(--teal);color:var(--teal);}
+.xd-l{list-style:none;margin:0;padding:0;}
+.xd-l li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line);}
+.xd-n{font-family:var(--display);font-size:46px;line-height:.9;color:var(--ember);}
+.xd-b .xd-n{color:var(--teal);}
+.xd-l h4{margin:0 0 5px;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;color:var(--ink);}
+.xd-l p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted);}
+.xd-x{display:grid;place-items:center;background:linear-gradient(var(--line) 55%,transparent 0) center/2px 12px repeat-y;}
+.xd-x i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pine);color:#fff;font-style:normal;font-size:22px;font-weight:800;}
+.xn{margin-top:88px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--peach);}
+.xn .au-h3{text-align:center;}
+.xn-g{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;}
+.xn-g li{padding-top:20px;border-top:2px solid var(--peach2);}
+.xn-k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.xn-s{margin:6px 0 10px;font-family:var(--display);font-size:clamp(22px,2.2vw,27px);line-height:1.25;color:var(--ink);text-decoration:line-through;text-decoration-color:var(--ember);text-decoration-thickness:3px;}
+.xn-g p:not(.xn-s){margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);}
+.xm{margin-top:88px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center;}
+.xm-v img{display:block;width:100%;height:auto;border-radius:999px 999px 28px 28px;}
+.xm-t .au-h3{margin:0 0 18px;}
+.xm-t > p{margin:0 0 12px;font-size:16.5px;line-height:1.6;color:var(--ink);}
+.xm-s{list-style:none;margin:22px 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.xm-s li{padding:16px 18px;border-radius:18px;background:var(--mint);}
+.xm-s b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;color:var(--pine);}
+.xm-s span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--muted);}
+.xm-t > .xm-c{font-size:14.5px;color:var(--muted);}
+.xm-q{margin:22px 0 0;padding:20px 24px;border-left:4px solid var(--ember);border-radius:0 18px 18px 0;background:var(--peach);font-family:var(--display);font-size:20px;line-height:1.4;color:var(--pine);}
+@media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);} .xd-g{grid-template-columns:minmax(0,1fr);} .xd-x{padding:20px 0;background:none;} .xd-x i{transform:rotate(90deg);}
+  .xn-g{grid-template-columns:minmax(0,1fr);} .xm{grid-template-columns:minmax(0,1fr);gap:28px;} .xm-v{max-width:260px;margin-inline:auto;}}
+@media (max-width:560px){.xp,.xd,.xn,.xm{margin-top:64px;} .xp,.xn{padding:30px 20px;border-radius:28px;} .xp-l li{font-size:16.5px;} .xd-n{font-size:38px;} .xd-l li{grid-template-columns:36px minmax(0,1fr);}
+  .xm-s{grid-template-columns:minmax(0,1fr);} .xm-s li{display:flex;align-items:baseline;gap:10px;} .xm-s b{flex:none;font-size:22px;white-space:nowrap;} .xm-s span{margin:0;} .xm-q{font-size:18px;padding:18px 20px;}}
 '''
 main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 main += AU_JS
