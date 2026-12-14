@@ -211,27 +211,48 @@ AUDIT_STEPS6 = [
      'Lors de la restitution, nous construisons ensemble le plan d’action : formation sur mesure, ateliers, outils. Chaque action a un responsable, une date et un indicateur, pour que vous puissiez mesurer ce qui a changé. Financement OPCO possible pour la formation.'),
 ]
 
+# « Comment se déroule l’audit » as a camembert (asked by Élodie: « quelque chose de visuel comme un camembert »): six parts,
+# one per step, clockwise from the top. Clicking a part (or the arrow keys, or « Étape précédente / suivante ») shows that step.
+def wheel_svg():
+    import math
+    cx = cy = 200; R, r, n, gap = 186, 74, len(AUDIT_STEPS6), 1.6
+    pt = lambda rad, deg: (cx + rad * math.cos(math.radians(deg)), cy + rad * math.sin(math.radians(deg)))
+    parts = []
+    for i, (k, h, t) in enumerate(AUDIT_STEPS6):
+        a0, a1 = -90 + i * 360 / n + gap / 2, -90 + (i + 1) * 360 / n - gap / 2
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pt(R, a0), pt(R, a1), pt(r, a1), pt(r, a0)
+        mid = -90 + (i + .5) * 360 / n
+        lx, ly = pt((R + r) / 2 + 4, mid)
+        tx, ty = 9 * math.cos(math.radians(mid)), 9 * math.sin(math.radians(mid))
+        parts.append('<g class="cw-s" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s" tabindex="%d" aria-label="Étape %d : %s" data-k="%s" style="--tx:%.1fpx;--ty:%.1fpx">'
+                     '<path d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1fL%.1f %.1fA%d %d 0 0 0 %.1f %.1fZ"/>'
+                     '<text class="cw-n" x="%.1f" y="%.1f" aria-hidden="true">%d</text><text class="cw-l" x="%.1f" y="%.1f" aria-hidden="true">%s</text></g>'
+                     % (i, i, 'true' if i == 0 else 'false', 0 if i == 0 else -1, i + 1, k, k, tx, ty,
+                        x0, y0, R, R, x1, y1, x2, y2, r, r, x3, y3, lx, ly - 4, i + 1, lx, ly + 17, k))
+    centre = ('<g aria-hidden="true"><circle class="cw-c" cx="200" cy="200" r="%d"/>'
+              '<text class="cw-ck" x="200" y="178">ÉTAPE</text><text id="cw-n" x="200" y="222">1</text>'
+              '<text id="cw-l" x="200" y="246">%s</text></g>') % (r - 8, AUDIT_STEPS6[0][0])
+    return ('<svg class="cw" viewBox="-12 -12 424 424" role="tablist" aria-label="Les étapes de l’audit">' + ''.join(parts) + centre + '</svg>')
+
 def audit_block():
-    tabs = ''.join('<button type="button" role="tab" id="au-t%d" aria-controls="au-p%d" aria-selected="%s"%s><span>%d</span>%s</button>'
-                   % (i, i, 'true' if i == 0 else 'false', '' if i == 0 else ' tabindex="-1"', i + 1, k) for i, (k, h, p) in enumerate(AUDIT_STEPS6))
     panels = ''.join('<div class="au-pn" role="tabpanel" id="au-p%d" aria-labelledby="au-t%d"%s><div><span class="au-pd">Étape %d · %s</span><h4>%s</h4></div>'
                      '<p>%s</p></div>'
                      % (i, i, '' if i == 0 else ' hidden', i + 1, k, h, p) for i, (k, h, p) in enumerate(AUDIT_STEPS6))
-    steps_html = ('<div class="au-tb" role="tablist" aria-label="Les étapes de l’audit">' + tabs + '</div>' + panels +
-                  '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>')
-    return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3></div>'
-            + steps_html +
-            '</div>')
+    nav = '<div class="au-nv"><button type="button" data-step="-1">← Étape précédente</button><button type="button" data-step="1">Étape suivante →</button></div>'
+    return ('<div class="au"><div class="au-hd"><span class="hand">L’audit, étape par étape</span><h3 class="au-h3">Comment se déroule l’audit</h3>'
+            '<p class="cw-hint">Cliquez sur une part pour voir l’étape.</p></div>'
+            '<div class="cw-w">' + wheel_svg() + '<div class="cw-r">' + panels + nav + '</div></div></div>')
 
-# the tabs of « Comment se déroule l’audit »: click a date, the arrow keys, or « Étape précédente / suivante »
-AU_JS = '''<script>
-(function(){var tabs=[].slice.call(document.querySelectorAll('.au-tb [role=tab]')),cur=0;if(!tabs.length)return;
-function show(n){cur=(n+tabs.length)%tabs.length;tabs.forEach(function(t,i){var on=i===cur;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
-document.getElementById('au-p'+i).hidden=!on;});}
+AU_JS = """<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.cw [role=tab]')),cur=0;if(!tabs.length)return;
+var cn=document.getElementById('cw-n'),cl=document.getElementById('cw-l');
+function show(n){cur=(n+tabs.length)%tabs.length;tabs.forEach(function(t,i){var on=i===cur;t.setAttribute('aria-selected',on);t.setAttribute('tabindex',on?0:-1);
+document.getElementById('au-p'+i).hidden=!on;});cn.textContent=cur+1;cl.textContent=tabs[cur].getAttribute('data-k');}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});
-t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(cur+1);tabs[cur].focus();}if(e.key==='ArrowLeft'){show(cur-1);tabs[cur].focus();}});});
+t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();show(cur+1);tabs[cur].focus();}
+else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();show(cur-1);tabs[cur].focus();}else if(k==='Enter'||k===' '){e.preventDefault();show(i);}});});
 [].forEach.call(document.querySelectorAll('.au-nv button'),function(b){b.addEventListener('click',function(){show(cur+(+b.dataset.step));});});})();
-</script>'''
+</script>"""
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -437,13 +458,7 @@ CSS = '''
 .au{margin-top:72px;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--mint);}
 .au-hd{text-align:center;}
 .au-h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--ink);text-wrap:balance;}
-.au-tb{margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;}
-.au-tb button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:2px solid transparent;border-radius:18px;background:rgba(255,255,255,.55);font:inherit;font-weight:800;font-size:15px;color:var(--pine);cursor:pointer;}
-.au-tb button span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--ember);font-family:var(--display);font-weight:400;font-size:16px;color:var(--ember-ink);}
-.au-tb button:hover{background:#fff;}
-.au-tb button[aria-selected=true]{background:#fff;border-color:var(--ember);box-shadow:0 14px 24px -18px rgba(8,80,85,.7);}
-.au-tb button[aria-selected=true] span{background:var(--ember);color:#2B1304;}
-.au-tb button:focus-visible,.au-nv button:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+.au-nv button:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
 .au-pn{margin-top:14px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px 44px;align-items:center;padding:clamp(24px,3.6vw,40px);border-radius:28px;background:#fff;box-shadow:0 26px 44px -32px rgba(8,80,85,.7);}
 .au-pn[hidden]{display:none;}
 .au-pd{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
@@ -456,8 +471,27 @@ CSS = '''
 .au-nv button:hover{background:rgba(255,255,255,.6);}
 @media (max-width:860px){.au-pn{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:560px){.au{padding:32px 16px 16px;border-radius:28px;}
-  .au-tb{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;} .au-tb button{padding:8px 2px;font-size:12.5px;border-radius:14px;} .au-tb button span{width:28px;height:28px;font-size:14px;}
+  
   .au-nv button{padding:10px 8px;font-size:13.5px;}}
+.cw-hint{margin:10px 0 0;font-size:15px;color:var(--muted);}
+.cw-w{margin-top:32px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px 48px;align-items:start;}
+.cw{display:block;width:100%;height:auto;overflow:visible;}
+.cw-s{cursor:pointer;transition:transform .25s ease;}
+.cw-s path{fill:#fff;transition:fill .2s;filter:drop-shadow(0 8px 12px rgba(8,80,85,.10));}
+.cw-s:hover path{fill:var(--peach);}
+.cw-s[aria-selected=true]{transform:translate(var(--tx),var(--ty));}
+.cw-s[aria-selected=true] path{fill:var(--ember);}
+.cw-s:focus{outline:none;} .cw-s:focus-visible path{stroke:var(--teal);stroke-width:4;}
+.cw-s text{pointer-events:none;text-anchor:middle;}
+.cw-n{font-family:var(--display);font-size:26px;fill:var(--ember-ink);}
+.cw-l{font-family:var(--body);font-weight:800;font-size:14.5px;fill:var(--pine);}
+.cw-s[aria-selected=true] .cw-n,.cw-s[aria-selected=true] .cw-l{fill:#2B1304;}
+.cw-c{fill:var(--pine);}
+.cw-ck{text-anchor:middle;font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:.14em;fill:var(--ember);}
+#cw-n{text-anchor:middle;font-family:var(--display);font-size:46px;fill:#fff;}
+#cw-l{text-anchor:middle;font-family:var(--body);font-weight:800;font-size:12.5px;fill:#fff;}
+.cw-r .au-pn{margin-top:0;grid-template-columns:minmax(0,1fr);}
+@media (max-width:860px){.cw-w{grid-template-columns:minmax(0,1fr);} .cw{max-width:380px;margin-inline:auto;}}
 /* the section that explains the audit: le problème, six domaines, ce que ce n'est pas, pourquoi moi */
 .xp{margin-top:80px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 56px;align-items:start;padding:clamp(28px,4.4vw,56px);border-radius:34px;background:var(--pine);}
 .xp-t h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:#fff;text-wrap:balance;}
