@@ -147,17 +147,12 @@ main = '''<main id="top">
 
 <section class="room" id="audit"><div class="wrap aud-e">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2></div>
-  <div class="dg-sc">
-    <article class="dg-s"><span class="dg-si">''' + IC['pulse'] + '''</span><p class="dg-k">Chez le médecin</p><p>Vous êtes fatigué, vous allez chez le médecin. Sans vous examiner, il vous prescrit des vitamines. Peut-être que ça ira mieux. Peut-être pas, si le problème était ailleurs.</p></article>
-    <span class="dg-eq">c’est pareil</span>
-    <article class="dg-s dg-s2"><span class="dg-si">''' + IC['team'] + '''</span><p class="dg-k">Dans votre équipe</p><p>Quand « ça ne va pas », on lance souvent une formation au management. Mais qu’est-ce qui ne fonctionne pas, exactement ? La posture des managers, leurs rituels, la communication, un conflit qui s’installe ? <b>Sans réponse claire, on forme au hasard.</b></p></article>
+  <div class="fk">
+    <div class="fk-hd" aria-hidden="true"><span>Les symptômes</span><span></span><span>Le diagnostic</span><span></span><span>Le traitement</span></div>
+    <div class="fk-p fk-md"><p class="fk-t">Chez le médecin</p><div class="fk-g"><div class="fk-s"><span class="fk-i">''' + IC['thermo'] + '''</span><b>Vous êtes fatigué.</b><span>Fatigue, mauvais sommeil, baisse de forme.</span></div><svg class="fk-br" viewBox="0 0 44 100" preserveAspectRatio="none" aria-hidden="true"><path class="up" d="M0 50 H22 V25 H44" vector-effect="non-scaling-stroke"/><path class="lo" d="M22 50 V75 H44" vector-effect="non-scaling-stroke"/></svg><div class="fk-n fk-no fk-d1"><span class="fk-tag">Sans examen</span><span>Il ne vous examine pas.</span></div><span class="fk-a fk-no fk-a1" aria-hidden="true"></span><div class="fk-n fk-no fk-e1"><span class="fk-tag">Au hasard</span><span>Il vous prescrit des vitamines. Peut-être que ça ira mieux. Peut-être pas.</span><i class="fk-b" aria-label="résultat incertain">?</i></div><div class="fk-n fk-yes fk-d2"><span class="fk-tag">Avec examen</span><span>Il vous examine, vous pose des questions, demande des analyses.</span></div><span class="fk-a fk-yes fk-a2" aria-hidden="true"></span><div class="fk-n fk-yes fk-e2"><span class="fk-tag">Le bon traitement</span><span>Il prescrit ce dont vous avez besoin, ni plus ni moins.</span><i class="fk-b" aria-label="résultat adapté">✓</i></div></div></div>
+    <span class="fk-eq">c’est pareil</span>
+    <div class="fk-p fk-en"><p class="fk-t">Dans votre entreprise</p><div class="fk-g"><div class="fk-s"><span class="fk-i">''' + IC['team'] + '''</span><b>« Ça ne va pas. »</b><span>Tensions, départs, entretiens bâclés, managers débordés.</span></div><svg class="fk-br" viewBox="0 0 44 100" preserveAspectRatio="none" aria-hidden="true"><path class="up" d="M0 50 H22 V25 H44" vector-effect="non-scaling-stroke"/><path class="lo" d="M22 50 V75 H44" vector-effect="non-scaling-stroke"/></svg><div class="fk-n fk-no fk-d1"><span class="fk-tag">Sans diagnostic</span><span>Posture des managers, rituels, communication, conflit ? Pas de réponse claire.</span></div><span class="fk-a fk-no fk-a1" aria-hidden="true"></span><div class="fk-n fk-no fk-e1"><span class="fk-tag">Au hasard</span><span>On lance une formation au management. Elle traite les symptômes.</span><i class="fk-b" aria-label="résultat incertain">?</i></div><div class="fk-n fk-yes fk-dk fk-d2"><span class="fk-tag">Avec l’audit managérial</span><span>Un questionnaire pour chaque manager, des entretiens, l’analyse de vos pratiques.</span></div><span class="fk-a fk-yes fk-a2" aria-hidden="true"></span><div class="fk-n fk-yes fk-e2"><span class="fk-tag">Le plan d’action</span><span>La bonne formation, pour les bons managers, sur les bons sujets. Elle traite la cause.</span><i class="fk-b" aria-label="résultat adapté">✓</i></div></div></div>
   </div>
-  <h3 class="dg-h">Comme chez le médecin, dans le bon ordre</h3>
-  <ol class="dg-p">
-    <li class="dg-c"><span class="dg-ic">''' + IC['thermo'] + '''</span><span class="dg-n">1 · Les symptômes</span><h4>Ce que vous constatez</h4><p class="dg-e">Tensions, départs, entretiens bâclés, managers débordés.</p><p class="dg-d"><b>Chez le médecin :</b> fatigue, mauvais sommeil, baisse de forme.</p></li>
-    <li class="dg-c dark"><span class="dg-ic">''' + IC['stetho'] + '''</span><span class="dg-n">2 · Le diagnostic</span><h4>L’audit managérial</h4><p class="dg-e">Un questionnaire pour chaque manager, des entretiens, l’analyse de vos pratiques.</p><p class="dg-d"><b>Chez le médecin :</b> il vous examine, vous pose des questions, demande des analyses.</p></li>
-    <li class="dg-c"><span class="dg-ic">''' + IC['rx'] + '''</span><span class="dg-n">3 · Le traitement</span><h4>Le plan d’action</h4><p class="dg-e">La bonne formation, pour les bons managers, sur les bons sujets.</p><p class="dg-d"><b>Chez le médecin :</b> il prescrit ce dont vous avez besoin, ni plus ni moins.</p></li>
-  </ol>
   <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
   <h3 class="aud-h3">Comment se déroule l’audit</h3>
   ''' + steps(AUDIT_STEPS) + '''
@@ -217,39 +212,45 @@ CSS = '''
 .w3-f a:hover{text-decoration:underline;}
 @media (max-width:900px){.w3{grid-template-columns:minmax(0,1fr);gap:26px;max-width:560px;margin-inline:auto;} .w3-c + .w3-c::before{content:"↓";left:50%;top:-22px;transform:translateX(-50%);}}
 
-.dg-sc{max-width:1060px;margin:40px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;}
-.dg-s{position:relative;height:100%;padding:30px 30px 28px;border-radius:28px;background:var(--peach);font-size:17px;line-height:1.62;color:var(--ink);}
-.dg-s2{background:var(--mint);}
-.dg-s p{margin:0;} .dg-s b{color:var(--pine);}
-.dg-si{display:grid;place-items:center;width:54px;height:54px;margin-bottom:14px;border-radius:50%;background:#fff;color:var(--ember-ink);box-shadow:0 12px 24px -18px rgba(8,80,85,.7);}
-.dg-s2 .dg-si{color:var(--teal);}
-.dg-si svg{width:28px;height:28px;}
-.dg-s .dg-k{margin:0 0 8px;font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;color:var(--ember-ink);}
-.dg-s2 .dg-k{color:var(--teal);}
-.dg-eq{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--pine);color:#fff;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1;text-align:center;padding:12px;transform:rotate(-6deg);box-shadow:0 16px 30px -18px rgba(8,80,85,.8);}
-.dg-h{margin:72px 0 0;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.8vw,34px);color:var(--ink);text-wrap:balance;}
-.dg-p{list-style:none;margin:40px auto 0;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:stretch;}
-.dg-c{position:relative;display:flex;flex-direction:column;gap:10px;padding:30px 26px 0;border-radius:26px;background:var(--paper);border:2px solid var(--line);box-shadow:0 24px 40px -34px rgba(8,80,85,.6);overflow:visible;}
-.dg-c + .dg-c::before{content:"→";position:absolute;left:-36px;top:54px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;z-index:2;}
-.dg-c.dark::before{top:68px;}
-.dg-c.dark{background:var(--pine);border-color:var(--pine);color:#fff;transform:translateY(-14px);box-shadow:0 34px 50px -30px rgba(8,80,85,.9);}
-.dg-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--peach);color:var(--ember-ink);}
-.dg-c.dark .dg-ic{background:var(--ember);color:#2B1304;}
-.dg-ic svg{width:30px;height:30px;}
-.dg-n{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);}
-.dg-c.dark .dg-n{color:var(--ember);}
-.dg-c h4{margin:0;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.15;color:var(--ink);}
-.dg-c.dark h4{color:#fff;}
-.dg-e{margin:0;font-size:16px;line-height:1.55;color:var(--ink);}
-.dg-c.dark .dg-e{color:var(--on-pine);}
-.dg-d{margin:auto -26px 0;padding:14px 26px 18px;border-top:1.5px dashed var(--line);border-radius:0 0 24px 24px;background:var(--peach);font-size:14px;line-height:1.5;color:var(--muted);}
-.dg-d b{font-family:var(--hand);font-weight:700;font-size:19px;color:var(--ember-ink);}
-.dg-c.dark .dg-d{background:rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.22);color:var(--on-pine-soft);}
-.dg-c.dark .dg-d b{color:var(--ember);}
-.dg-c .dg-d{margin-top:auto;} .dg-e{margin-bottom:12px;}
-@media (max-width:900px){.dg-sc{grid-template-columns:minmax(0,1fr);max-width:600px;} .dg-eq{justify-self:center;width:88px;height:88px;font-size:21px;margin:-4px 0;}
-  .dg-p{grid-template-columns:minmax(0,1fr);max-width:560px;gap:34px;} .dg-c.dark{transform:none;}
-  .dg-c + .dg-c::before,.dg-c.dark::before{content:"↓";left:50%;top:-34px;transform:translateX(-50%);}}
+.fk{max-width:1120px;margin:44px auto 0;display:grid;}
+.fk-hd,.fk-g{display:grid;grid-template-columns:minmax(0,.85fr) 44px minmax(0,1fr) 40px minmax(0,1fr);}
+.fk-hd{padding:0 30px 12px;}
+.fk-hd span{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:center;}
+.fk-p{position:relative;padding:24px 30px 30px;border-radius:30px;background:var(--peach);}
+.fk-p.fk-en{background:var(--mint);}
+.fk-t{margin:0 0 14px;font-family:var(--hand);font-weight:700;font-size:32px;line-height:1;color:var(--ember-ink);}
+.fk-p.fk-en .fk-t{color:var(--teal);}
+.fk-g{grid-template-rows:1fr 1fr;row-gap:16px;}
+.fk-s{grid-column:1;grid-row:1/3;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;border-radius:22px;background:#fff;box-shadow:0 18px 30px -24px rgba(8,80,85,.6);}
+.fk-s b{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15;color:var(--ink);}
+.fk-s > span:last-child{font-size:15px;line-height:1.5;color:var(--muted);}
+.fk-i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:14px;background:var(--peach);color:var(--ember-ink);}
+.fk-p.fk-en .fk-i{background:var(--mint);color:var(--teal);}
+.fk-i svg{width:26px;height:26px;}
+.fk-br{grid-column:2;grid-row:1/3;width:100%;height:100%;overflow:visible;fill:none;stroke-width:2;}
+.fk-br .up{stroke:rgba(8,80,85,.35);stroke-dasharray:6 5;} .fk-br .lo{stroke:var(--pine);}
+.fk-d1{grid-column:3;grid-row:1;} .fk-a1{grid-column:4;grid-row:1;} .fk-e1{grid-column:5;grid-row:1;}
+.fk-d2{grid-column:3;grid-row:2;} .fk-a2{grid-column:4;grid-row:2;} .fk-e2{grid-column:5;grid-row:2;}
+.fk-n{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px 18px;border-radius:18px;font-size:15px;line-height:1.48;}
+.fk-n.fk-no{border:2px dashed rgba(8,80,85,.3);color:var(--muted);}
+.fk-n.fk-yes{background:#fff;border:2px solid #fff;color:var(--ink);box-shadow:0 18px 30px -24px rgba(8,80,85,.6);}
+.fk-n.fk-dk{background:var(--pine);border-color:var(--pine);color:var(--on-pine);box-shadow:0 22px 36px -22px rgba(8,80,85,.9);}
+.fk-tag{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;color:var(--muted);}
+.fk-n.fk-yes .fk-tag{color:var(--ember-ink);} .fk-p.fk-en .fk-n.fk-yes .fk-tag{color:var(--teal);} .fk-p.fk-en .fk-n.fk-dk .fk-tag{color:var(--ember);}
+.fk-b{position:absolute;top:-13px;right:-11px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:16px;line-height:1;}
+.fk-n.fk-no .fk-b{background:#fff;color:var(--muted);border:2px dashed rgba(8,80,85,.35);}
+.fk-n.fk-yes .fk-b{background:var(--ember);color:#2B1304;}
+.fk-a{position:relative;align-self:center;height:0;margin:0 9px 0 5px;border-top:2px solid var(--pine);color:var(--pine);}
+.fk-a.fk-no{border-top-style:dashed;border-top-color:rgba(8,80,85,.35);color:rgba(8,80,85,.35);}
+.fk-a::after{content:"";position:absolute;right:-9px;top:-8px;border:6px solid transparent;border-left:9px solid currentColor;border-right:0;}
+.fk-eq{justify-self:center;position:relative;z-index:2;margin:-15px 0;padding:7px 20px 9px;border-radius:999px;background:var(--pine);color:#fff;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1;transform:rotate(-3deg);box-shadow:0 12px 24px -14px rgba(8,80,85,.9);}
+@media (max-width:860px){.fk-hd,.fk-br{display:none;} .fk-p{padding:22px 18px 26px;}
+  .fk-g{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:0;}
+  .fk-s,.fk-d1,.fk-a1,.fk-e1,.fk-d2,.fk-a2,.fk-e2{grid-column:1;grid-row:auto;}
+  .fk-s{margin-bottom:18px;align-self:stretch;} .fk-d2{margin-top:22px;}
+  .fk-a{justify-self:center;width:0;height:26px;margin:0;border-top:0;border-left:2px solid var(--pine);}
+  .fk-a.fk-no{border-left-style:dashed;border-left-color:rgba(8,80,85,.35);}
+  .fk-a::after{right:auto;top:auto;left:-7px;bottom:-4px;border:6px solid transparent;border-top:9px solid currentColor;border-bottom:0;}}
 .par-p{max-width:760px;margin:40px auto 0;text-align:center;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--pine);}
 .par-p em{font-style:normal;color:var(--ember-ink);}
 .aud-h3{margin:72px 0 0;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.8vw,34px);color:var(--ink);}
@@ -314,7 +315,7 @@ CSS = '''
 @media (max-width:900px){.aud-r,.ref{grid-template-columns:minmax(0,1fr);} .prg{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:560px){.ref-p{grid-template-columns:minmax(0,1fr);}}
 '''
-main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?')
+main = main.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 i = head.rindex('</style>')
 head = head[:i] + CSS + head[i:]
 open(OUT, 'w', encoding='utf-8').write(head + header + '\n' + main + tail)
