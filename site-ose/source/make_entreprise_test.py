@@ -70,22 +70,12 @@ PROGRAMMES = [
  ('Prise de poste', [
   ('Naviguer en toute confiance', '2 jours · 14 h', 'Toutes les personnes ayant une fonction managériale.',
    ['Identifier les fondamentaux du management et de la fonction managériale', 'Développer l’engagement et la motivation des collaborateurs',
-    'Communiquer de manière claire et structurée', 'Animer des rituels managériaux', 'Gérer les fautes, les conflits et les erreurs']),
-  ('Du terrain au management : prendre sa place de responsable d’agence', '3 jours · 21 h · entièrement sur mesure',
-   'Responsables d’agence en prise de poste ou avec moins de 2 ans d’expérience managériale.',
-   ['Identifier les fondamentaux du management et de la fonction managériale', 'Structurer son temps et ses priorités de manager',
-    'Prioriser les missions de son équipe', 'Piloter les résultats de son équipe',
-    'Poser un cadre managérial équilibré entre bienveillance et exigence', 'Animer ses rituels managériaux'])]),
+    'Communiquer de manière claire et structurée', 'Animer des rituels managériaux', 'Gérer les fautes, les conflits et les erreurs'])]),
  ('Managers confirmés', [
   ('Naviguer vers l’excellence', '2 jours · 14 h', 'Managers avec plus de 6 mois d’expérience, après « Naviguer en toute confiance ».',
    ['Renforcer le leadership et l’influence managériale', 'Développer les compétences d’écoute active et de communication',
     'Optimiser l’impact des feedbacks', 'Gérer la motivation et l’engagement des équipes',
-    'Perfectionner la gestion de crise et les situations conflictuelles']),
-  ('De l’opérationnel au stratégique : affirmer sa posture de manager', '3 jours · 21 h · entièrement sur mesure',
-   'Responsables d’agence avec 2 ans d’expérience managériale.',
-   ['Renforcer son leadership et son influence managériale', 'Maîtriser l’art de la délégation',
-    'Piloter son agence avec une posture stratégique', 'Développer sa communication managériale',
-    'Prévenir les conflits et les situations de crise'])]),
+    'Perfectionner la gestion de crise et les situations conflictuelles'])]),
  ('Toute l’équipe', [
   ('Avancer ensemble : comprendre sa posture pour faire équipe', 'Une demi-journée · 3 h 30', 'Tous les collaborateurs de l’entreprise.',
    ['Comprendre l’impact de sa posture sur l’équipe', 'Adopter une posture proactive et constructive au quotidien',
@@ -106,8 +96,10 @@ def prog_card(title, dur, public, objs):
     return ('<article class="prg-c"><span class="trk-k">%s</span><h3>%s</h3><p class="prg-p"><b>Pour qui :</b> %s</p>%s'
             '<div class="prg-f"><span>Sur devis</span><a href="%s">Demander le programme %s</a></div></article>') % (dur, title, public, ul(objs), CONTACT, ARR)
 
-programmes = ''.join('<div class="prg-g"><p class="prg-gt">%s</p><div class="prg">%s</div></div>' % (g, ''.join(prog_card(*p) for p in ps))
-                     for g, ps in PROGRAMMES)
+# groups with a single programme sit side by side (3 per row), a group with two takes the whole row
+programmes = ('<div class="prg-w">' + ''.join('<div class="prg-g%s"><p class="prg-gt">%s</p><div class="prg">%s</div></div>'
+                                              % (' one' if len(ps) == 1 else '', g, ''.join(prog_card(*p) for p in ps))
+                                              for g, ps in PROGRAMMES) + '</div>')
 
 # « Comment se déroule l’audit »: the steps as tabs (visuel 5, chosen by Élodie).
 # Text from her document « Audit Managérial Entreprise » (déroulé J-15 to J+10, bloc 4, bloc 5), in her own words.
@@ -399,6 +391,11 @@ CSS = '''
 .prg-g{margin-top:48px;}
 .prg-gt{margin:0 0 16px;font-family:var(--hand);font-size:30px;line-height:1;color:var(--ember-ink);}
 .prg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.prg-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;}
+.prg-w .prg-g{grid-column:1 / -1;}
+.prg-w .prg-g.one{grid-column:auto;display:flex;flex-direction:column;}
+.prg-g.one .prg{flex:1;grid-template-columns:minmax(0,1fr);}
+@media (max-width:1020px){.prg-w{grid-template-columns:minmax(0,1fr);}}
 .prg-c{display:flex;flex-direction:column;gap:12px;padding:28px 28px 22px;border-radius:26px;background:var(--paper);border:2px solid var(--line);}
 .prg-c h3{margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;color:var(--ink);}
 .prg-p{margin:0;font-size:15px;color:var(--muted);}
