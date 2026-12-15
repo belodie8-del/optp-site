@@ -233,7 +233,9 @@ def audit_block():
             '<div class="fl">' + card(0) + ar +
             '<div class="fl-ter"><span class="fl-tk">Terrain</span>' + card(1) + card(2) + card(3) + '</div>' + ar +
             card(4, note='<p class="fl-n">croise les quatre sources</p>') + ar +
-            card(5, ' fl-end', '<p class="fl-n">Aucune obligation de formation</p>') + '</div>')
+            card(5, ' fl-end') + '</div>'
+            '<div class="fl-no"><span class="fl-ni" aria-hidden="true">%s</span>'
+            '<p>Un audit ne vous engage pas. <span class="mark">Aucune obligation de formation.</span></p></div>' % CHK)
 
 STEPS = [('Échange', 'On se parle.', '30 minutes pour comprendre votre contexte, vos managers et ce qui ne fonctionne plus.'),
          ('Analyse', 'J’analyse vos besoins.', 'Vos objectifs, vos situations concrètes, le profil de vos managers.'),
@@ -352,11 +354,14 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 .fl-ter .fl-h{font-size:17px;}
 .fl-end{background:var(--pine);} .fl-end .fl-i{background:var(--ember);color:#2B1304;} .fl-end .fl-k{color:#FFCFA3;}
 .fl-end .fl-h{color:#fff;} .fl-end .fl-n{color:#FFCFA3;}
-@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:580px;}
+.fl-no{margin-top:36px;display:flex;align-items:center;gap:20px;padding:26px clamp(22px,3vw,36px);border-radius:26px;background:var(--paper);border:2px solid var(--ember);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
+.fl-ni{flex:none;width:52px;height:52px;} .fl-ni svg{width:52px;height:52px;} .fl-ni circle{fill:var(--ember);} .fl-ni path{fill:none;stroke:#2B1304;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.fl-no p{margin:0;min-width:0;font-family:var(--display);font-size:clamp(23px,2.6vw,32px);line-height:1.2;color:var(--pine);text-wrap:balance;}
+@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:580px;} .fl-no{max-width:580px;margin-top:28px;}
   .fl-ar{justify-self:center;transform:rotate(90deg);} .fl-ter{margin-top:14px;padding-top:36px;}
   .fl > .fl-c{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 16px;padding:18px;text-align:left;}
   .fl > .fl-c .fl-n{grid-column:2;}}
-@media (max-width:560px){.fl-i,.fl-ter .fl-i{width:46px;height:46px;} .fl-i svg,.fl-ter .fl-i svg{width:22px;height:22px;}
+@media (max-width:560px){.fl-no{align-items:flex-start;gap:14px;padding:20px 18px;} .fl-ni,.fl-ni svg{width:40px;height:40px;} .fl-i,.fl-ter .fl-i{width:46px;height:46px;} .fl-i svg,.fl-ter .fl-i svg{width:22px;height:22px;}
   .fl > .fl-c,.fl-ter .fl-c{padding:16px 14px;gap:8px 12px;} .fl-ter{padding:32px 10px 10px;} .fl-h,.fl-ter .fl-h{font-size:17px;} .fl-n{font-size:22px;}}
 .w-me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;}
 .w-round{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -28px rgba(8,80,85,.45);}
