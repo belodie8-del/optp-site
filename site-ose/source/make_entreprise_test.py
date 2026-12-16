@@ -156,7 +156,7 @@ ME_STATS = [('+ de 10 ans', 'à manager des équipes'), ('66 managers', 'dans un
 RESULTS = ['Une photo manager par manager, pas une moyenne d’entreprise.',
            'L’écart entre ce qu’un manager pense faire et ce qu’il fait.',
            'Ce que vivent vos équipes, pas seulement ce qu’on en dit.',
-           'Ce qui répond aux critères de management, ce qui n’y répond pas encore, et dans quel ordre traiter.',
+           'Ce qui tient déjà chez vous, ce qui manque encore, et dans quel ordre traiter.',
            'Un plan d’action : chaque action a un responsable, une date et un indicateur.']
 
 def problem_block():
@@ -224,31 +224,34 @@ STEP_ICONS = [
     '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
 ]
 # STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
-# Élodie (16 Dec): « les phrases choisies pour expliquer l'audit sont trop light, on a l'impression que je ne fais pas grand
-# chose ». What she really does, taken from the text of her six steps (and « je dépouille avant de venir » from her document).
+# Élodie (16 Dec): « les phrases choisies pour expliquer l'audit sont trop light », then « on dit ce qu'on fait mais pas ce que ça
+# apporte ». Each step: what she does (one line), then what it brings (highlighted). From the text of her six steps; step 1's gain is
+# her document's « La journée sert à faire parler les gens, pas à lire des documents ». « critères de management » left out: she
+# asked « quels critères ? ». (what she does, what it brings)
 STEP_DETAILS = [
-    ['Avec la direction ou les RH, à partir de ce que vous vivez : tensions, départs, managers débordés.',
-     'Je dépouille vos documents avant de venir : fiches de poste, trames d’entretien, comptes rendus de réunion, indicateurs des 12 derniers mois.'],
-    ['Chaque manager le remplit en ligne.',
-     'Style dominant, maturité, points de vigilance : une photo manager par manager, pas une moyenne d’entreprise.'],
-    ['En situation réelle, en réunion d’équipe et en entretien individuel, avec ma grille construite à partir des critères de management.',
-     '<b>C’est là qu’apparaît l’écart entre ce qu’un manager pense faire et ce qu’il fait.</b>'],
-    ['Quelques collaborateurs, 30 minutes chacun, sans restitution nominative.',
-     'Vos managers ne sont plus les seuls à décrire leur propre management.'],
-    ['Il croise les quatre sources : vos documents, les questionnaires, mon observation et les entretiens.',
-     'Ce qui répond aux critères de management, ce qui n’y répond pas encore, et dans quel ordre traiter.'],
-    ['Construit ensemble lors de la restitution.',
-     'Chaque action a un responsable, une date et un indicateur, pour mesurer ce qui a changé.'],
+    ('Avec la direction ou les RH, je dépouille vos documents avant de venir : fiches de poste, comptes rendus de réunion, indicateurs des 12 derniers mois.',
+     'Le temps sur place sert à faire parler vos équipes, pas à lire des documents.'),
+    ('Chaque manager le remplit en ligne : style dominant, maturité, points de vigilance.',
+     'Une photo manager par manager, pas une moyenne d’entreprise.'),
+    ('Je les observe en situation réelle, en réunion d’équipe et en entretien individuel, avec ma grille d’observation.',
+     'Vous voyez l’écart entre ce qu’un manager pense faire et ce qu’il fait.'),
+    ('J’interroge quelques collaborateurs, 30 minutes chacun, sans restitution nominative.',
+     'Un rapport incontestable : vos managers ne sont plus les seuls à décrire leur management.'),
+    ('Il croise les quatre sources : vos documents, les questionnaires, mon observation et les entretiens.',
+     'Ce qui tient déjà chez vous, ce qui manque encore, et dans quel ordre traiter.'),
+    ('Construit ensemble lors de la restitution : chaque action a un responsable, une date et un indicateur.',
+     'Vous mesurez ce qui a changé.'),
 ]
 
 def audit_block():
     """Her 6 steps in three columns: 1 → « Terrain » (2, 3, 4) → 5 then 6. « Terrain » is her word (her note: step 4 could
-    merge into 3 « sous le titre Terrain »). Each card: label, her headline, then what she does (STEP_DETAILS)."""
+    merge into 3 « sous le titre Terrain »). Each card: label, her headline, what she does, what it brings."""
     def card(i, cls=''):
         k, h, t = AUDIT_STEPS6[i]
         return ('<div class="fl-c%s"><div class="fl-top"><span class="fl-i" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
-                '<span class="fl-k">%02d · %s</span></div><p class="fl-h">%s</p><ul class="fl-d">%s</ul></div>'
-                % (cls, STEP_ICONS[i], i + 1, k, h, ''.join('<li>%s</li>' % d for d in STEP_DETAILS[i])))
+                '<span class="fl-k">%02d · %s</span></div><p class="fl-h">%s</p><p class="fl-f">%s</p>'
+                '<p class="fl-a"><span aria-hidden="true">→</span>%s</p></div>'
+                % (cls, STEP_ICONS[i], i + 1, k, h, STEP_DETAILS[i][0], STEP_DETAILS[i][1]))
     ar = '<span class="fl-ar" aria-hidden="true">→</span>'
     return ('<span class="hand">L’audit, étape par étape</span><h2 class="h2">Comment se déroule l’audit</h2>'
             '<div class="fl">' + card(0) + ar +
@@ -365,24 +368,23 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 .fl-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .fl-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
 .fl-h{margin:0;font-family:var(--display);font-size:20px;line-height:1.22;color:var(--ink);text-wrap:balance;}
-.fl-d{list-style:none;margin:0;padding:10px 0 0;border-top:1.5px dashed var(--line);display:grid;gap:7px;}
-.fl-d li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.45;color:var(--muted);}
-.fl-d li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--teal);}
-.fl-d b{font-weight:800;color:var(--pine);}
+.fl-f{margin:0;padding-top:10px;border-top:1.5px dashed var(--line);font-size:14.5px;line-height:1.5;color:var(--muted);}
+.fl-a{margin:2px 0 0;display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;padding:11px 13px;border-radius:14px;background:var(--peach);font-weight:800;font-size:14.5px;line-height:1.45;color:var(--pine);}
+.fl-a span{color:var(--ember-ink);}
 .fl-ar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;line-height:1;}
 .fl-dn{justify-self:center;align-self:center;transform:rotate(90deg);}
 .fl-col{display:flex;flex-direction:column;align-items:stretch;gap:12px;} .fl-col .fl-dn{align-self:center;}
 .fl-ter{position:relative;display:flex;flex-direction:column;gap:12px;padding:34px 12px 12px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
 .fl-tk{position:absolute;top:-21px;left:22px;padding:0 12px;background:var(--mint);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;color:var(--teal);transform:rotate(-2deg);}
 .fl-end{background:var(--pine);} .fl-end .fl-i{background:var(--ember);color:#2B1304;} .fl-end .fl-k{color:#FFCFA3;}
-.fl-end .fl-h{color:#fff;} .fl-end .fl-d{border-color:rgba(255,255,255,.2);} .fl-end .fl-d li{color:#D5EBEB;} .fl-end .fl-d li::before{background:var(--ember);}
+.fl-end .fl-h{color:#fff;} .fl-end .fl-f{border-color:rgba(255,255,255,.2);color:#D5EBEB;} .fl-end .fl-a{background:rgba(255,255,255,.1);color:#FFE1C8;} .fl-end .fl-a span{color:var(--ember);}
 .fl-no{margin-top:36px;display:flex;align-items:center;gap:20px;padding:26px clamp(22px,3vw,36px);border-radius:26px;background:var(--paper);border:2px solid var(--ember);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
 .fl-ni{flex:none;width:52px;height:52px;} .fl-ni svg{width:52px;height:52px;} .fl-ni circle{fill:var(--ember);} .fl-ni path{fill:none;stroke:#2B1304;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .fl-no p{margin:0;min-width:0;font-family:var(--display);font-size:clamp(23px,2.6vw,32px);line-height:1.2;color:var(--pine);text-wrap:balance;}
 @media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:620px;} .fl-no{max-width:620px;margin-top:28px;}
   .fl-ar{justify-self:center;transform:rotate(90deg);} .fl-ter{margin-top:14px;padding-top:36px;}}
 @media (max-width:560px){.fl-no{align-items:flex-start;gap:14px;padding:20px 18px;} .fl-ni,.fl-ni svg{width:40px;height:40px;}
-  .fl-c{padding:18px 16px 16px;} .fl-ter{padding:32px 10px 10px;} .fl-h{font-size:18.5px;} .fl-d li{font-size:14px;}}
+  .fl-c{padding:18px 16px 16px;} .fl-ter{padding:32px 10px 10px;} .fl-h{font-size:18.5px;} .fl-f,.fl-a{font-size:14px;}}
 .w-me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;}
 .w-round{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -28px rgba(8,80,85,.45);}
 .w-creds{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px;}
