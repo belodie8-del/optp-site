@@ -224,19 +224,36 @@ STEP_ICONS = [
     '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
 ]
 # STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
+# Élodie (16 Dec): « les phrases choisies pour expliquer l'audit sont trop light, on a l'impression que je ne fais pas grand
+# chose ». What she really does, taken from the text of her six steps (and « je dépouille avant de venir » from her document).
+STEP_DETAILS = [
+    ['Avec la direction ou les RH, à partir de ce que vous vivez : tensions, départs, managers débordés.',
+     'Je dépouille vos documents avant de venir : fiches de poste, trames d’entretien, comptes rendus de réunion, indicateurs des 12 derniers mois.'],
+    ['Chaque manager le remplit en ligne.',
+     'Style dominant, maturité, points de vigilance : une photo manager par manager, pas une moyenne d’entreprise.'],
+    ['En situation réelle, en réunion d’équipe et en entretien individuel, avec ma grille construite à partir des critères de management.',
+     '<b>C’est là qu’apparaît l’écart entre ce qu’un manager pense faire et ce qu’il fait.</b>'],
+    ['Quelques collaborateurs, 30 minutes chacun, sans restitution nominative.',
+     'Vos managers ne sont plus les seuls à décrire leur propre management.'],
+    ['Il croise les quatre sources : vos documents, les questionnaires, mon observation et les entretiens.',
+     'Ce qui répond aux critères de management, ce qui n’y répond pas encore, et dans quel ordre traiter.'],
+    ['Construit ensemble lors de la restitution.',
+     'Chaque action a un responsable, une date et un indicateur, pour mesurer ce qui a changé.'],
+]
+
 def audit_block():
-    """Her 6 steps as a path: 1 → « Terrain » (2, 3, 4) → 5 → 6. « Terrain » is her word (her note: step 4 could merge
-    into 3 « sous le titre Terrain »); « croise les quatre sources » comes from her step 5 text."""
-    def card(i, cls='', note=''):
+    """Her 6 steps in three columns: 1 → « Terrain » (2, 3, 4) → 5 then 6. « Terrain » is her word (her note: step 4 could
+    merge into 3 « sous le titre Terrain »). Each card: label, her headline, then what she does (STEP_DETAILS)."""
+    def card(i, cls=''):
         k, h, t = AUDIT_STEPS6[i]
-        return ('<div class="fl-c%s"><span class="fl-i" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
-                '<div class="fl-x"><span class="fl-k">%02d · %s</span><p class="fl-h">%s</p></div>%s</div>' % (cls, STEP_ICONS[i], i + 1, k, h, note))
+        return ('<div class="fl-c%s"><div class="fl-top"><span class="fl-i" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
+                '<span class="fl-k">%02d · %s</span></div><p class="fl-h">%s</p><ul class="fl-d">%s</ul></div>'
+                % (cls, STEP_ICONS[i], i + 1, k, h, ''.join('<li>%s</li>' % d for d in STEP_DETAILS[i])))
     ar = '<span class="fl-ar" aria-hidden="true">→</span>'
     return ('<span class="hand">L’audit, étape par étape</span><h2 class="h2">Comment se déroule l’audit</h2>'
             '<div class="fl">' + card(0) + ar +
             '<div class="fl-ter"><span class="fl-tk">Terrain</span>' + card(1) + card(2) + card(3) + '</div>' + ar +
-            card(4, note='<p class="fl-n">croise les quatre sources</p>') + ar +
-            card(5, ' fl-end') + '</div>'
+            '<div class="fl-col">' + card(4) + '<span class="fl-ar fl-dn" aria-hidden="true">→</span>' + card(5, ' fl-end') + '</div></div>'
             '<div class="fl-no"><span class="fl-ni" aria-hidden="true">%s</span>'
             '<p>Un audit ne vous engage pas. <span class="mark">Aucune obligation de formation.</span></p></div>' % CHK)
 
@@ -341,31 +358,31 @@ CSS = '''
 #top .stp + .ctarow,#etapes .ctarow{justify-content:flex-start;}
 main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 /* « Comment se déroule l'audit »: the path 1 → Terrain (2, 3, 4) → 5 → 6 */
-.fl{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.45fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:0 10px;}
-.fl-c{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 20px 26px;border-radius:26px;background:var(--paper);text-align:center;box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
-.fl-i{display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:50%;background:var(--mint);color:var(--teal);}
-.fl-i svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.fl-x{min-width:0;display:flex;flex-direction:column;gap:6px;}
+.fl{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.1fr) 34px minmax(0,1fr);align-items:center;gap:0 12px;}
+.fl-c{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:24px;background:var(--paper);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
+.fl-top{display:flex;align-items:center;gap:12px;}
+.fl-i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--mint);color:var(--teal);}
+.fl-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .fl-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.fl-h{margin:0;font-family:var(--display);font-size:19px;line-height:1.25;color:var(--ink);text-wrap:balance;}
-.fl-n{margin:0;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.05;color:var(--teal);transform:rotate(-2deg);text-wrap:balance;}
+.fl-h{margin:0;font-family:var(--display);font-size:20px;line-height:1.22;color:var(--ink);text-wrap:balance;}
+.fl-d{list-style:none;margin:0;padding:10px 0 0;border-top:1.5px dashed var(--line);display:grid;gap:7px;}
+.fl-d li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.45;color:var(--muted);}
+.fl-d li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--teal);}
+.fl-d b{font-weight:800;color:var(--pine);}
 .fl-ar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;line-height:1;}
-.fl-ter{position:relative;display:flex;flex-direction:column;gap:12px;padding:34px 14px 14px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
+.fl-dn{justify-self:center;align-self:center;transform:rotate(90deg);}
+.fl-col{display:flex;flex-direction:column;align-items:stretch;gap:12px;} .fl-col .fl-dn{align-self:center;}
+.fl-ter{position:relative;display:flex;flex-direction:column;gap:12px;padding:34px 12px 12px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
 .fl-tk{position:absolute;top:-21px;left:22px;padding:0 12px;background:var(--mint);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;color:var(--teal);transform:rotate(-2deg);}
-.fl-ter .fl-c{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;text-align:left;border-radius:20px;}
-.fl-ter .fl-i{width:48px;height:48px;} .fl-ter .fl-i svg{width:22px;height:22px;}
-.fl-ter .fl-h{font-size:17px;}
 .fl-end{background:var(--pine);} .fl-end .fl-i{background:var(--ember);color:#2B1304;} .fl-end .fl-k{color:#FFCFA3;}
-.fl-end .fl-h{color:#fff;} .fl-end .fl-n{color:#FFCFA3;}
+.fl-end .fl-h{color:#fff;} .fl-end .fl-d{border-color:rgba(255,255,255,.2);} .fl-end .fl-d li{color:#D5EBEB;} .fl-end .fl-d li::before{background:var(--ember);}
 .fl-no{margin-top:36px;display:flex;align-items:center;gap:20px;padding:26px clamp(22px,3vw,36px);border-radius:26px;background:var(--paper);border:2px solid var(--ember);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
 .fl-ni{flex:none;width:52px;height:52px;} .fl-ni svg{width:52px;height:52px;} .fl-ni circle{fill:var(--ember);} .fl-ni path{fill:none;stroke:#2B1304;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .fl-no p{margin:0;min-width:0;font-family:var(--display);font-size:clamp(23px,2.6vw,32px);line-height:1.2;color:var(--pine);text-wrap:balance;}
-@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:580px;} .fl-no{max-width:580px;margin-top:28px;}
-  .fl-ar{justify-self:center;transform:rotate(90deg);} .fl-ter{margin-top:14px;padding-top:36px;}
-  .fl > .fl-c{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 16px;padding:18px;text-align:left;}
-  .fl > .fl-c .fl-n{grid-column:2;}}
-@media (max-width:560px){.fl-no{align-items:flex-start;gap:14px;padding:20px 18px;} .fl-ni,.fl-ni svg{width:40px;height:40px;} .fl-i,.fl-ter .fl-i{width:46px;height:46px;} .fl-i svg,.fl-ter .fl-i svg{width:22px;height:22px;}
-  .fl > .fl-c,.fl-ter .fl-c{padding:16px 14px;gap:8px 12px;} .fl-ter{padding:32px 10px 10px;} .fl-h,.fl-ter .fl-h{font-size:17px;} .fl-n{font-size:22px;}}
+@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:620px;} .fl-no{max-width:620px;margin-top:28px;}
+  .fl-ar{justify-self:center;transform:rotate(90deg);} .fl-ter{margin-top:14px;padding-top:36px;}}
+@media (max-width:560px){.fl-no{align-items:flex-start;gap:14px;padding:20px 18px;} .fl-ni,.fl-ni svg{width:40px;height:40px;}
+  .fl-c{padding:18px 16px 16px;} .fl-ter{padding:32px 10px 10px;} .fl-h{font-size:18.5px;} .fl-d li{font-size:14px;}}
 .w-me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;}
 .w-round{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -28px rgba(8,80,85,.45);}
 .w-creds{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px;}
