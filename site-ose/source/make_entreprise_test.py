@@ -41,8 +41,7 @@ DX_HEAD = ('<div class="dx-h" aria-hidden="true"><span></span><div class="dx-hq"
 DIAG = ('<div class="dx">' + DX_HEAD +
         dx_row('dx-med', '<span class="dx-cross">%s</span>Chez le médecin' % CROSS,
                [('thermo', 'Vous êtes fatigué', ''), ('stetho', 'Il vous examine', 'ex'), ('rx', 'Le bon traitement', '')]) +
-        dx_row('dx-no', 'Dans votre entreprise', [SYMPT, ('search', 'On n’examine pas', 'no'), ('dice', 'Une formation au hasard', 'off')],
-               '<p class="dx-red">Je ne peux pas faire manager par manager en 1 journée.</p>') +
+        dx_row('dx-no', 'Dans votre entreprise', [SYMPT, ('search', 'On n’examine pas', 'no'), ('dice', 'Une formation au hasard', 'off')]) +
         dx_row('dx-ok', 'Avec l’audit managérial', [SYMPT, ('search', 'L’audit managérial', 'on'), ('rx', 'Le plan d’action', '')]) +
         '</div>')
 
@@ -437,15 +436,18 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 .dx-t.no .dx-c{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;color:var(--ember-ink);}
 .dx-t.off .dx-o{background:transparent;border:3px dashed rgba(8,80,85,.35);color:var(--muted);box-shadow:none;}
 .dx-t.off .dx-c{color:var(--muted);}
-.dx-red{grid-column:2;justify-self:end;width:calc((100% - 120px) / 3);margin:-6px 0 0;text-align:center;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.1;color:#D2342A;transform:rotate(-2deg);}
+/* Élodie: « On n'examine pas = Une formation au hasard » in red */
+.dx-no .dx-t.no .dx-o{background:#FDECEA;border-color:#D2342A;color:rgba(210,52,42,.5);} .dx-no .dx-t.no .dx-o::after{background:#D2342A;}
+.dx-no .dx-t.no .dx-c{color:#D2342A;}
+.dx-no .dx-t.off .dx-o{background:#FDECEA;border-color:#D2342A;color:#D2342A;} .dx-no .dx-t.off .dx-c{color:#D2342A;}
+.dx-no .dx-op:nth-of-type(2){color:#D2342A;}
 .dx-ok{background:var(--mint);}
 .dx-t.on .dx-o{background:var(--pine);color:var(--ember);box-shadow:0 0 0 6px rgba(255,140,66,.35),0 18px 30px -16px rgba(8,80,85,.9);}
 .dx-t.on .dx-c{color:var(--pine);}
 @media (max-width:860px){.dx-r{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 16px 24px;} .dx-k{text-align:center;font-size:28px;}
   .dx-h{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px;} .dx-h > span{display:none;} .dx-hq span{font-size:10px;letter-spacing:.08em;} .dx-hq .dx-he{padding:5px 9px;}
   .dx-q,.dx-hq{gap:4px;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);} .dx-t.no .dx-c{font-size:16px;} .dx-o{width:76px;height:76px;padding:19px;} .dx-op{margin-top:18px;font-size:32px;} .dx-c{font-size:13.5px;}
-  .dx-cross{margin:0 auto 8px;width:36px;height:36px;padding:8px;} .dx-med .dx-c{font-size:19px;}
-  .dx-red{grid-column:1;justify-self:center;width:auto;margin:4px 0 0;font-size:23px;}}
+  .dx-cross{margin:0 auto 8px;width:36px;height:36px;padding:8px;} .dx-med .dx-c{font-size:19px;}}
 .par-p{max-width:760px;margin:40px auto 0;text-align:center;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--pine);}
 .par-p em{font-style:normal;color:var(--ember-ink);}
 .lg-band{background:var(--paper);border-bottom:1.5px dashed rgba(8,80,85,.16);padding-block:34px 38px;}
