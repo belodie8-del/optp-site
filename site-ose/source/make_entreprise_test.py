@@ -24,26 +24,25 @@ IC.update(search=_ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L2
                                                                               for xy in ((8.5, 8.5), (15.5, 15.5), (12, 12), (15.5, 8.5), (8.5, 15.5)))))
 CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 
-# « On ne soigne pas sans diagnostic » (version 6 B · 2, chosen by Élodie): the doctor's row as a prescription pad, then in
-# the company the same equation without a diagnosis (greyed) and with the audit managérial.
-def dx_row(cls, label, items, note=''):
-    cells = []
-    for i, (icon, txt, st) in enumerate(items):
-        if i:
-            cells.append('<span class="dx-op" aria-hidden="true">%s</span>' % ('+' if i == 1 else '='))
-        cells.append('<div class="dx-t %s"><span class="dx-o">%s</span><span class="dx-c">%s</span></div>' % (st, IC[icon], txt))
-    return '<div class="dx-r %s"><p class="dx-k">%s</p><div class="dx-q">%s</div>%s</div>' % (cls, label, ''.join(cells), note)
-SYMPT = ('team', 'Tensions, départs, managers débordés', '')
-# Élodie (16 Dec): « l'idée c'est de montrer qu'en entreprise on examine pas ». The three rows now share one column « L'examen »:
-# the doctor examines, the company does not (the magnifier struck out), the audit managérial is the examination.
-DX_HEAD = ('<div class="dx-h" aria-hidden="true"><span></span><div class="dx-hq"><span>Le symptôme</span><i></i>'
-           '<span class="dx-he">L’examen</span><i></i><span>Le traitement</span></div></div>')
-DIAG = ('<div class="dx">' + DX_HEAD +
-        dx_row('dx-med', '<span class="dx-cross">%s</span>Chez le médecin' % CROSS,
-               [('thermo', 'Vous êtes fatigué', ''), ('stetho', 'Il vous examine', 'ex'), ('rx', 'Le bon traitement', '')]) +
-        dx_row('dx-no', 'Dans votre entreprise', [SYMPT, ('search', 'On n’examine pas', 'no'), ('dice', 'Une solution au hasard<span class="dx-s">Résultat à très court terme</span>', 'off')]) +
-        dx_row('dx-ok', 'Avec l’audit managérial', [SYMPT, ('search', 'L’audit managérial', 'on'), ('rx', 'Un plan d’action adapté', '')]) +
-        '</div>')
+# « On ne soigne pas sans diagnostic »: visuel 1 « Les deux chemins », chosen by Élodie on 16 December. The doctor as a ribbon,
+# then in the company the same symptom leads to two results: without a diagnosis (red) and with the audit managérial.
+# Her words; the two path titles « Sans diagnostic » / « Avec l'audit managérial » are mine (flagged to her).
+def _da_o(icon, cls=''):
+    return '<span class="da-o %s" aria-hidden="true">%s</span>' % (cls, IC[icon])
+_DA_MED = ''.join('%s<span class="da-mi">%s<b>%s</b></span>' % ('<i aria-hidden="true">→</i>' if i else '', IC[ic], t)
+                  for i, (ic, t) in enumerate([('thermo', 'Vous êtes fatigué'), ('stetho', 'Il vous examine'), ('rx', 'Le bon traitement')]))
+DIAG = ('<div class="da">'
+        '<div class="da-med"><span class="da-mk"><span class="da-x" aria-hidden="true">%s</span>Chez le médecin</span><div class="da-ml">%s</div></div>'
+        '<div class="da-sym"><p class="da-k">Dans votre entreprise</p>%s<p class="da-t">Tensions, départs, managers débordés</p></div>'
+        '<div class="da-fork" aria-hidden="true"><span class="v0"></span><span class="h1"></span><span class="h2b"></span><span class="v1"></span><span class="v2"></span></div>'
+        '<div class="da-two">'
+        '<div class="da-p da-no"><p class="da-pk">Sans diagnostic</p>'
+        '<div class="da-s">%s<p class="da-t">On n’examine pas</p></div><span class="da-ar" aria-hidden="true">↓</span>'
+        '<div class="da-s">%s<p class="da-t">Une solution au hasard<span class="da-sub">Résultat à très court terme</span></p></div></div>'
+        '<div class="da-p da-ok"><p class="da-pk">Avec l’audit managérial</p>'
+        '<div class="da-s">%s<p class="da-t">L’audit managérial</p></div><span class="da-ar" aria-hidden="true">↓</span>'
+        '<div class="da-s">%s<p class="da-t">Un plan d’action adapté</p></div></div>'
+        '</div></div>') % (CROSS, _DA_MED, _da_o('team'), _da_o('search', 'no'), _da_o('dice', 'off'), _da_o('search', 'on'), _da_o('rx'))
 
 WP = open('/home/user/optp-site/deploy-winter-pack/index.html', encoding='utf-8').read()
 _q = WP.index('id="qui"')
@@ -192,7 +191,7 @@ def me_block():
             '<div><span class="hand">Pourquoi moi</span><h2 class="h2">J’ai dirigé avant de former.</h2>'
             '<p class="sub">Responsable d’agence, puis directrice de site chez Adecco, puis directrice adjointe d’un réseau de 500 collaborateurs et 66 managers, au comité de direction.</p>'
             '<div class="w-creds"><div><b>CNAM</b>Master en droit du travail</div><div><b>ESSEC</b>Certification management</div></div>'
-            '<p class="w-big">Je ne viens pas vous expliquer le management avec un modèle. Je viens regarder ce qui se passe chez vous, et vous le dire franchement.</p></div></div>'
+            '<p class="w-big">Un regard extérieur, par quelqu’un qui vient du terrain.</p></div></div>'
             '<ul class="w-stats">' + ''.join('<li><b>%s</b><span>%s</span></li>' % st for st in ME_STATS) + '</ul>')
 
 # The six steps Élodie sent on 14 December, word for word (apostrophes made typographic). They replace the dated steps above,
@@ -430,45 +429,45 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 @media (max-width:900px){.w3{grid-template-columns:minmax(0,1fr);gap:26px;max-width:560px;margin-inline:auto;} .w3-c + .w3-c::before{content:"↓";left:50%;top:-22px;transform:translateX(-50%);}}
 
 .aud-e .ctr .sub{max-width:760px;} .aud-e .ctr .sub b{color:var(--pine);}
-.dx{max-width:1000px;margin:44px auto 0;display:grid;gap:18px;}
-.dx-r,.dx-h{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:20px;padding:26px 30px;border-radius:30px;}
-.dx-h{padding-block:0;margin-bottom:-4px;}
-.dx-k{margin:0;font-family:var(--hand);font-weight:700;font-size:32px;line-height:1.05;color:var(--teal);}
-.dx-q,.dx-hq{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:start;gap:10px;}
-.dx-hq span{text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-.dx-hq .dx-he{justify-self:center;padding:7px 16px;border-radius:999px;background:var(--ember);color:#2B1304;}
-.dx-t{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
-.dx-o{position:relative;display:block;width:104px;height:104px;padding:26px;border-radius:50%;background:#fff;color:var(--teal);box-shadow:0 18px 30px -20px rgba(8,80,85,.7);}
-.dx-o svg,.dx-cross svg{display:block;width:100%;height:100%;}
-.dx-c{font-weight:800;font-size:16px;line-height:1.35;color:var(--ink);}
-.dx-op{align-self:start;margin-top:30px;text-align:center;font-family:var(--display);font-size:46px;line-height:1;color:var(--ember-ink);}
-.dx-med{border-radius:10px;border-top:10px solid var(--ember);background-color:#fff;background-image:repeating-linear-gradient(transparent 0 35px,rgba(8,80,85,.07) 35px 36px);
-  box-shadow:0 26px 44px -28px rgba(8,80,85,.7);transform:rotate(-.6deg);}
-.dx-med .dx-k{color:var(--ember-ink);}
-.dx-cross{display:block;width:42px;height:42px;margin-bottom:10px;padding:9px;border-radius:12px;background:var(--ember);color:#fff;}
-.dx-med .dx-o{background:var(--peach);color:var(--ember-ink);box-shadow:none;border:2px solid rgba(180,86,31,.25);}
-.dx-med .dx-c{font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.1;}
-.dx-no{background:#fff;border:2px dashed rgba(180,86,31,.45);}
-.dx-no .dx-k{color:var(--ember-ink);} .dx-no .dx-op{color:var(--muted);}
-.dx-med .dx-t.ex .dx-o{background:#fff;border-color:var(--ember);box-shadow:0 0 0 6px rgba(255,140,66,.3);}
-.dx-t.no .dx-o{background:var(--peach);border:3px dashed var(--ember);color:rgba(180,86,31,.55);box-shadow:none;}
-.dx-t.no .dx-o::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--ember-ink);transform:rotate(-45deg);}
-.dx-t.no .dx-c{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;color:var(--ember-ink);}
-.dx-t.off .dx-o{background:transparent;border:3px dashed rgba(8,80,85,.35);color:var(--muted);box-shadow:none;}
-.dx-t.off .dx-c{color:var(--muted);}
-/* Élodie: « On n’examine pas = Une solution au hasard » in red, with « Résultat à très court terme » */
-.dx-no .dx-t.no .dx-o{background:#FDECEA;border-color:#D2342A;color:rgba(210,52,42,.5);} .dx-no .dx-t.no .dx-o::after{background:#D2342A;}
-.dx-no .dx-t.no .dx-c{color:#D2342A;}
-.dx-no .dx-t.off .dx-o{background:#FDECEA;border-color:#D2342A;color:#D2342A;} .dx-no .dx-t.off .dx-c{color:#D2342A;}
-.dx-no .dx-op:nth-of-type(2){color:#D2342A;}
-.dx-s{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed rgba(210,52,42,.4);font-weight:700;font-size:14.5px;line-height:1.3;}
-.dx-ok{background:var(--mint);}
-.dx-t.on .dx-o{background:var(--pine);color:var(--ember);box-shadow:0 0 0 6px rgba(255,140,66,.35),0 18px 30px -16px rgba(8,80,85,.9);}
-.dx-t.on .dx-c{color:var(--pine);}
-@media (max-width:860px){.dx-r{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 16px 24px;} .dx-k{text-align:center;font-size:28px;}
-  .dx-h{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px;} .dx-h > span{display:none;} .dx-hq span{font-size:10px;letter-spacing:.08em;} .dx-hq .dx-he{padding:5px 9px;}
-  .dx-q,.dx-hq{gap:4px;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);} .dx-t.no .dx-c{font-size:16px;} .dx-o{width:76px;height:76px;padding:19px;} .dx-op{margin-top:18px;font-size:32px;} .dx-c{font-size:13.5px;}
-  .dx-cross{margin:0 auto 8px;width:36px;height:36px;padding:8px;} .dx-med .dx-c{font-size:19px;}}
+/* « On ne soigne pas sans diagnostic »: les deux chemins (visuel 1) */
+.da{max-width:960px;margin:40px auto 0;display:flex;flex-direction:column;align-items:center;}
+.da-o{position:relative;display:grid;place-items:center;flex:none;width:78px;height:78px;padding:19px;border-radius:50%;background:#fff;color:var(--teal);box-shadow:0 16px 28px -20px rgba(8,80,85,.7);}
+.da-o svg{display:block;width:100%;height:100%;}
+.da-o.no{background:#FDECEA;border:3px dashed #D2342A;color:rgba(210,52,42,.5);box-shadow:none;}
+.da-o.no::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;background:#D2342A;transform:rotate(-45deg);}
+.da-o.on{background:var(--pine);color:var(--ember);box-shadow:0 0 0 6px rgba(255,140,66,.35),0 16px 28px -16px rgba(8,80,85,.9);}
+.da-o.off{background:#FDECEA;border:3px dashed #D2342A;color:#D2342A;box-shadow:none;}
+.da-med{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;padding:16px 26px;border-radius:999px;background:var(--peach);border:1.5px solid rgba(180,86,31,.25);}
+.da-mk{display:flex;align-items:center;gap:10px;font-family:var(--hand);font-weight:700;font-size:26px;color:var(--ember-ink);}
+.da-x{display:block;width:32px;height:32px;padding:7px;border-radius:9px;background:var(--ember);color:#fff;} .da-x svg{display:block;width:100%;height:100%;}
+.da-ml{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;}
+.da-mi{display:inline-flex;align-items:center;gap:8px;color:var(--ember-ink);} .da-mi svg{width:24px;height:24px;flex:none;}
+.da-mi b{font-family:var(--hand);font-weight:700;font-size:23px;line-height:1;color:var(--ink);}
+.da-ml i{font-style:normal;font-weight:800;color:var(--ember-ink);}
+.da-sym{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.da-k{margin:0;font-family:var(--hand);font-weight:700;font-size:32px;line-height:1;color:var(--teal);}
+.da-t{margin:0;font-weight:800;font-size:16.5px;line-height:1.35;color:var(--ink);max-width:22ch;}
+.da-fork{position:relative;width:100%;max-width:820px;height:64px;margin-top:18px;}
+.da-fork span{position:absolute;display:block;}
+.da-fork .v0{left:50%;top:0;height:50%;border-left:3px solid var(--line);margin-left:-1.5px;}
+.da-fork .h1{left:24.3%;right:50%;top:50%;border-top:3px dashed #D2342A;}
+.da-fork .h2b{left:50%;right:24.3%;top:50%;border-top:3px solid var(--teal);}
+.da-fork .v1{left:24.3%;top:50%;bottom:0;border-left:3px dashed #D2342A;margin-left:-1.5px;}
+.da-fork .v2{left:75.7%;top:50%;bottom:0;border-left:3px solid var(--teal);margin-left:-1.5px;}
+.da-two{width:100%;max-width:820px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.da-p{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 20px 30px;border-radius:30px;text-align:center;min-width:0;}
+.da-no{background:#fff;border:2px dashed rgba(210,52,42,.45);}
+.da-ok{background:var(--mint);}
+.da-pk{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+.da-no .da-pk{color:#D2342A;} .da-ok .da-pk{color:var(--pine);}
+.da-s{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.da-ar{font-family:var(--display);font-size:30px;line-height:1;}
+.da-no .da-ar,.da-no .da-t{color:#D2342A;} .da-ok .da-ar{color:var(--ember-ink);} .da-ok .da-t{color:var(--pine);}
+.da-sub{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed rgba(210,52,42,.4);font-weight:700;font-size:14.5px;}
+@media (max-width:640px){.da-med{border-radius:24px;padding:14px 16px;gap:10px;} .da-mk{font-size:23px;} .da-mi b{font-size:20px;}
+  .da-two{gap:10px;} .da-p{padding:20px 10px 22px;border-radius:22px;} .da-pk{font-size:10.5px;letter-spacing:.08em;} .da-t{font-size:14.5px;}
+  .da-p .da-o{width:64px;height:64px;padding:16px;} .da-sub{font-size:13px;} .da-fork{height:48px;max-width:none;}
+  .da-ml{flex-direction:column;gap:2px;} .da-ml i{transform:rotate(90deg);}}
 .par-p{max-width:760px;margin:40px auto 0;text-align:center;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--pine);}
 .par-p em{font-style:normal;color:var(--ember-ink);}
 .lg-band{background:var(--paper);border-bottom:1.5px dashed rgba(8,80,85,.16);padding-block:34px 38px;}
