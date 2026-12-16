@@ -200,7 +200,7 @@ def me_block():
 AUDIT_STEPS6 = [
     ('Cadrage', 'Nous définissons ensemble les objectifs et les managers concernés.',
      'Avec la direction ou les RH, nous définissons les objectifs, le périmètre et les managers concernés, à partir de ce que vous vivez : tensions, départs, managers débordés. Vous me transmettez vos fiches de poste, vos trames d’entretien, vos comptes rendus de réunion et vos indicateurs des 12 derniers mois.'),
-    ('Questionnaire', 'Le profil de chacun de vos managers.',
+    ('Audit en ligne', 'Le profil de chacun de vos managers.',
      'Chaque manager remplit le questionnaire en ligne : style dominant, maturité, points de vigilance. Vous ne recevez pas une moyenne d’entreprise, mais une photo manager par manager.'),
     ('Observation', 'Un regard extérieur sur le travail de vos managers.',
      'J’observe vos managers en situation réelle, en réunion d’équipe et en entretien individuel, avec ma grille d’observation construite à partir des critères de management. C’est là qu’apparaît l’écart entre ce qu’un manager pense faire et ce qu’il fait.'),
@@ -224,27 +224,27 @@ STEP_ICONS = [
     '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
 ]
 # STEP_ICONS stays: make_audit_camembert_variants.py and make_audit_steps_modern.py read it.
-# Élodie (16 Dec): « les phrases choisies pour expliquer l'audit sont trop light », then « on dit ce qu'on fait mais pas ce que ça
-# apporte ». Each step: what she does (one line), then what it brings (highlighted). From the text of her six steps; step 1's gain is
-# her document's « La journée sert à faire parler les gens, pas à lire des documents ». « critères de management » left out: she
-# asked « quels critères ? ». (what she does, what it brings)
+# Élodie (16 Dec): « trop light », then « on dit ce qu'on fait mais pas ce que ça apporte », then « dépouille c'est moche, je peux
+# pas tout décortiquer, questionnaire c'est trop light : audit en ligne, observation pas bon non plus, réfléchis ».
+# The thread is her own line from her document: « Je regarde ce qui est écrit, ce qui est dit, et ce qui se passe réellement »,
+# and her « l'écart entre le déclaré et le constaté ». (what she does, what it brings)
 STEP_DETAILS = [
-    ('Avec la direction ou les RH, je dépouille vos documents avant de venir : fiches de poste, comptes rendus de réunion, indicateurs des 12 derniers mois.',
-     'Le temps sur place sert à faire parler vos équipes, pas à lire des documents.'),
-    ('Chaque manager le remplit en ligne : style dominant, maturité, points de vigilance.',
-     'Une photo manager par manager, pas une moyenne d’entreprise.'),
-    ('Je les observe en situation réelle, en réunion d’équipe et en entretien individuel, avec ma grille d’observation.',
-     'Vous voyez l’écart entre ce qu’un manager pense faire et ce qu’il fait.'),
+    ('Vous me transmettez vos fiches de poste, vos trames d’entretien et vos comptes rendus de réunion.',
+     'Je sais ce qui est écrit chez vous avant de voir ce qui se passe réellement.'),
+    ('Chaque manager passe l’audit en ligne : style dominant, maturité, points de vigilance.',
+     'Vous voyez comment chacun se voit manager : une photo manager par manager, pas une moyenne d’entreprise.'),
+    ('Je regarde ce qui se passe réellement, en réunion d’équipe et en entretien individuel, avec ma grille d’observation.',
+     'L’écart entre le déclaré et le constaté : ce qu’un manager pense faire, et ce qu’il fait.'),
     ('J’interroge quelques collaborateurs, 30 minutes chacun, sans restitution nominative.',
      'Un rapport incontestable : vos managers ne sont plus les seuls à décrire leur management.'),
-    ('Il croise les quatre sources : vos documents, les questionnaires, mon observation et les entretiens.',
+    ('Il croise ce qui est écrit, ce qui est dit et ce qui se passe réellement.',
      'Ce qui tient déjà chez vous, ce qui manque encore, et dans quel ordre traiter.'),
     ('Construit ensemble lors de la restitution : chaque action a un responsable, une date et un indicateur.',
      'Vous mesurez ce qui a changé.'),
 ]
 
 def audit_block():
-    """Her 6 steps in three columns: 1 → « Terrain » (2, 3, 4) → 5 then 6. « Terrain » is her word (her note: step 4 could
+    """Her 6 steps in three columns: 1, 2 → « Terrain » (3, 4) → 5, 6. « Terrain » is her word (her note: step 4 could
     merge into 3 « sous le titre Terrain »). Each card: label, her headline, what she does, what it brings."""
     def card(i, cls=''):
         k, h, t = AUDIT_STEPS6[i]
@@ -253,10 +253,11 @@ def audit_block():
                 '<p class="fl-a"><span aria-hidden="true">→</span>%s</p></div>'
                 % (cls, STEP_ICONS[i], i + 1, k, h, STEP_DETAILS[i][0], STEP_DETAILS[i][1]))
     ar = '<span class="fl-ar" aria-hidden="true">→</span>'
+    dn = '<span class="fl-ar fl-dn" aria-hidden="true">→</span>'
     return ('<span class="hand">L’audit, étape par étape</span><h2 class="h2">Comment se déroule l’audit</h2>'
-            '<div class="fl">' + card(0) + ar +
-            '<div class="fl-ter"><span class="fl-tk">Terrain</span>' + card(1) + card(2) + card(3) + '</div>' + ar +
-            '<div class="fl-col">' + card(4) + '<span class="fl-ar fl-dn" aria-hidden="true">→</span>' + card(5, ' fl-end') + '</div></div>'
+            '<div class="fl"><div class="fl-col">' + card(0) + dn + card(1) + '</div>' + ar +
+            '<div class="fl-ter"><span class="fl-tk">Terrain</span>' + card(2) + dn + card(3) + '</div>' + ar +
+            '<div class="fl-col">' + card(4) + dn + card(5, ' fl-end') + '</div></div>'
             '<div class="fl-no"><span class="fl-ni" aria-hidden="true">%s</span>'
             '<p>Un audit ne vous engage pas. <span class="mark">Aucune obligation de formation.</span></p></div>' % CHK)
 
@@ -300,7 +301,7 @@ main = '''<main id="top">
     <li class="w3-c dark"><span class="w3-n">1</span><span class="w3-v">Comprendre</span><span class="nv">Nouveau</span>
       <h3>L’audit managérial</h3>
       <p class="w3-w">Pour savoir ce qui ne fonctionne pas dans le management de vos équipes, avant d’agir.</p>
-      <ul><li>Questionnaire, observation, entretiens et rapport</li><li>Un plan d’action concret</li><li>Aucune obligation de formation</li></ul>
+      <ul><li>Audit en ligne, observation, entretiens et rapport</li><li>Un plan d’action concret</li><li>Aucune obligation de formation</li></ul>
       <div class="w3-f"><b>Sur devis</b><a href="#audit">Découvrir l’audit ''' + ARR + '''</a></div></li>
     <li class="w3-c"><span class="w3-n">2</span><span class="w3-v">Former</span>
       <h3>Les formations sur mesure</h3>
@@ -361,7 +362,7 @@ CSS = '''
 #top .stp + .ctarow,#etapes .ctarow{justify-content:flex-start;}
 main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 /* « Comment se déroule l'audit »: the path 1 → Terrain (2, 3, 4) → 5 → 6 */
-.fl{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.1fr) 34px minmax(0,1fr);align-items:center;gap:0 12px;}
+.fl{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:0 12px;}
 .fl-c{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:24px;background:var(--paper);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
 .fl-top{display:flex;align-items:center;gap:12px;}
 .fl-i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--mint);color:var(--teal);}
@@ -373,8 +374,8 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 .fl-a span{color:var(--ember-ink);}
 .fl-ar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;line-height:1;}
 .fl-dn{justify-self:center;align-self:center;transform:rotate(90deg);}
-.fl-col{display:flex;flex-direction:column;align-items:stretch;gap:12px;} .fl-col .fl-dn{align-self:center;}
-.fl-ter{position:relative;display:flex;flex-direction:column;gap:12px;padding:34px 12px 12px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
+.fl-col{display:flex;flex-direction:column;align-items:stretch;gap:12px;} .fl-col .fl-dn,.fl-ter .fl-dn{align-self:center;}
+.fl-ter{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:34px 12px 12px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
 .fl-tk{position:absolute;top:-21px;left:22px;padding:0 12px;background:var(--mint);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;color:var(--teal);transform:rotate(-2deg);}
 .fl-end{background:var(--pine);} .fl-end .fl-i{background:var(--ember);color:#2B1304;} .fl-end .fl-k{color:#FFCFA3;}
 .fl-end .fl-h{color:#fff;} .fl-end .fl-f{border-color:rgba(255,255,255,.2);color:#D5EBEB;} .fl-end .fl-a{background:rgba(255,255,255,.1);color:#FFE1C8;} .fl-end .fl-a span{color:var(--ember);}
