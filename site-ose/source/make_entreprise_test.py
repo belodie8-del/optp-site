@@ -359,6 +359,7 @@ CSS = '''
 #top .stp + .ctarow,#etapes .ctarow{justify-content:flex-start;}
 main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 /* « Comment se déroule l'audit »: the path 1 → Terrain (2, 3, 4) → 5 → 6 */
+#offres .h2{max-width:none!important;} /* « 3 façons de travailler ensemble » on one line (Élodie, 16 December) */
 /* « Comment se déroule l'audit »: the table (visuel 3) */
 .tb{margin-top:40px;border-radius:30px;background:var(--paper);box-shadow:0 26px 44px -32px rgba(8,80,85,.45);overflow:hidden;}
 .tb-hd,.tb-r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);}
