@@ -198,7 +198,7 @@ def me_block():
 # The six steps Élodie sent on 14 December, word for word (apostrophes made typographic). They replace the dated steps above,
 # which stay only because make_audit_steps_visuals.py reads them. (label, headline, text)
 AUDIT_STEPS6 = [
-    ('Cadrage', 'L’audit part de vos enjeux.',
+    ('Cadrage', 'Nous définissons ensemble les objectifs et les managers concernés.',
      'Avec la direction ou les RH, nous définissons les objectifs, le périmètre et les managers concernés, à partir de ce que vous vivez : tensions, départs, managers débordés. Vous me transmettez vos fiches de poste, vos trames d’entretien, vos comptes rendus de réunion et vos indicateurs des 12 derniers mois.'),
     ('Questionnaire', 'Le profil de chacun de vos managers.',
      'Chaque manager remplit le questionnaire en ligne : style dominant, maturité, points de vigilance. Vous ne recevez pas une moyenne d’entreprise, mais une photo manager par manager.'),
