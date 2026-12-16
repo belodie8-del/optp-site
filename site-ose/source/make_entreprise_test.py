@@ -244,20 +244,17 @@ STEP_DETAILS = [
 ]
 
 def audit_block():
-    """Her 6 steps in three columns: 1, 2 → « Terrain » (3, 4) → 5, 6. « Terrain » is her word (her note: step 4 could
-    merge into 3 « sous le titre Terrain »). Each card: label, her headline, what she does, what it brings."""
-    def card(i, cls=''):
-        k, h, t = AUDIT_STEPS6[i]
-        return ('<div class="fl-c%s"><div class="fl-top"><span class="fl-i" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
-                '<span class="fl-k">%02d · %s</span></div><p class="fl-h">%s</p><p class="fl-f">%s</p>'
-                '<p class="fl-a"><span aria-hidden="true">→</span>%s</p></div>'
-                % (cls, STEP_ICONS[i], i + 1, k, h, STEP_DETAILS[i][0], STEP_DETAILS[i][1]))
-    ar = '<span class="fl-ar" aria-hidden="true">→</span>'
-    dn = '<span class="fl-ar fl-dn" aria-hidden="true">→</span>'
+    """Her 6 steps as a table (visuel 3, chosen by Élodie on 16 December): the step, what I do, what it brings
+    (« on dit ce qu'on fait mais pas ce que ça apporte »). The column « Ce que je fais » is my label, flagged to her."""
+    rows = ''.join('<div class="tb-r%s"><div class="tb-s"><span class="tb-i" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
+                   '<div><span class="tb-k">%02d · %s</span><p class="tb-h">%s</p></div></div>'
+                   '<div class="tb-f"><span class="tb-m">Ce que je fais</span><p>%s</p></div>'
+                   '<div class="tb-a"><span class="tb-m">Ce que ça vous apporte</span><p><span aria-hidden="true">→</span>%s</p></div></div>'
+                   % (' tb-last' if i == 5 else '', STEP_ICONS[i], i + 1, AUDIT_STEPS6[i][0], AUDIT_STEPS6[i][1], STEP_DETAILS[i][0], STEP_DETAILS[i][1])
+                   for i in range(6))
     return ('<span class="hand">L’audit, étape par étape</span><h2 class="h2">Comment se déroule l’audit</h2>'
-            '<div class="fl"><div class="fl-col">' + card(0) + dn + card(1) + '</div>' + ar +
-            '<div class="fl-ter"><span class="fl-tk">Terrain</span>' + card(2) + dn + card(3) + '</div>' + ar +
-            '<div class="fl-col">' + card(4) + dn + card(5, ' fl-end') + '</div></div>'
+            '<div class="tb"><div class="tb-hd" aria-hidden="true"><span>Étape</span><span>Ce que je fais</span><span>Ce que ça vous apporte</span></div>'
+            + rows + '</div>'
             '<div class="fl-no"><span class="fl-ni" aria-hidden="true">%s</span>'
             '<p>Un audit ne vous engage pas. <span class="mark">Aucune obligation de formation.</span></p></div>' % CHK)
 
@@ -362,30 +359,32 @@ CSS = '''
 #top .stp + .ctarow,#etapes .ctarow{justify-content:flex-start;}
 main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 /* « Comment se déroule l'audit »: the path 1 → Terrain (2, 3, 4) → 5 → 6 */
-.fl{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:0 12px;}
-.fl-c{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:24px;background:var(--paper);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
-.fl-top{display:flex;align-items:center;gap:12px;}
-.fl-i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--mint);color:var(--teal);}
-.fl-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.fl-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
-.fl-h{margin:0;font-family:var(--display);font-size:20px;line-height:1.22;color:var(--ink);text-wrap:balance;}
-.fl-f{margin:0;padding-top:10px;border-top:1.5px dashed var(--line);font-size:14.5px;line-height:1.5;color:var(--muted);}
-.fl-a{margin:2px 0 0;display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;padding:11px 13px;border-radius:14px;background:var(--peach);font-weight:800;font-size:14.5px;line-height:1.45;color:var(--pine);}
-.fl-a span{color:var(--ember-ink);}
-.fl-ar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ember);color:#2B1304;font-weight:800;font-size:16px;line-height:1;}
-.fl-dn{justify-self:center;align-self:center;transform:rotate(90deg);}
-.fl-col{display:flex;flex-direction:column;align-items:stretch;gap:12px;} .fl-col .fl-dn,.fl-ter .fl-dn{align-self:center;}
-.fl-ter{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:34px 12px 12px;border:2.5px dashed rgba(8,80,85,.32);border-radius:30px;}
-.fl-tk{position:absolute;top:-21px;left:22px;padding:0 12px;background:var(--mint);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;color:var(--teal);transform:rotate(-2deg);}
-.fl-end{background:var(--pine);} .fl-end .fl-i{background:var(--ember);color:#2B1304;} .fl-end .fl-k{color:#FFCFA3;}
-.fl-end .fl-h{color:#fff;} .fl-end .fl-f{border-color:rgba(255,255,255,.2);color:#D5EBEB;} .fl-end .fl-a{background:rgba(255,255,255,.1);color:#FFE1C8;} .fl-end .fl-a span{color:var(--ember);}
+/* « Comment se déroule l'audit »: the table (visuel 3) */
+.tb{margin-top:40px;border-radius:30px;background:var(--paper);box-shadow:0 26px 44px -32px rgba(8,80,85,.45);overflow:hidden;}
+.tb-hd,.tb-r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);}
+.tb-hd span{padding:18px 26px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.tb-hd span:last-child{background:var(--ember);color:#2B1304;}
+.tb-r{border-top:1.5px dashed var(--line);}
+.tb-s{display:flex;gap:14px;align-items:flex-start;padding:22px 26px;} .tb-s > div{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.tb-i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--mint);color:var(--teal);}
+.tb-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.tb-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-ink);}
+.tb-h{margin:0;font-family:var(--display);font-size:20px;line-height:1.22;color:var(--ink);text-wrap:balance;}
+.tb-f{padding:22px 26px;} .tb-f p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);}
+.tb-a{padding:22px 26px;background:var(--peach);} .tb-a p{margin:0;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;font-weight:800;font-size:15.5px;line-height:1.45;color:var(--pine);}
+.tb-a p span{color:var(--ember-ink);}
+.tb-r:not(.tb-last) .tb-a{border-top:1.5px dashed rgba(180,86,31,.18);margin-top:-1.5px;}
+.tb-m{display:none;}
+.tb-last{background:var(--pine);border-top-color:transparent;} .tb-last .tb-h{color:#fff;} .tb-last .tb-k{color:#FFCFA3;} .tb-last .tb-i{background:var(--ember);color:#2B1304;}
+.tb-last .tb-f p{color:#D5EBEB;} .tb-last .tb-a{background:rgba(255,255,255,.08);} .tb-last .tb-a p{color:#FFE1C8;} .tb-last .tb-a p span{color:var(--ember);}
+@media (max-width:860px){.tb-hd{display:none;} .tb-r{grid-template-columns:minmax(0,1fr);} .tb-s{padding:20px 18px 6px;} .tb-f{padding:8px 18px 12px;} .tb-a{margin:0 14px 16px;padding:12px 14px;border-radius:14px;}
+  .tb-m{display:block;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-ink);} .tb-last .tb-m{color:#FFCFA3;}
+  .tb-r:not(.tb-last) .tb-a{border-top:0;margin-top:0;} .tb{border-radius:26px;}}
 .fl-no{margin-top:36px;display:flex;align-items:center;gap:20px;padding:26px clamp(22px,3vw,36px);border-radius:26px;background:var(--paper);border:2px solid var(--ember);box-shadow:0 18px 40px -30px rgba(29,42,40,.45);}
 .fl-ni{flex:none;width:52px;height:52px;} .fl-ni svg{width:52px;height:52px;} .fl-ni circle{fill:var(--ember);} .fl-ni path{fill:none;stroke:#2B1304;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .fl-no p{margin:0;min-width:0;font-family:var(--display);font-size:clamp(23px,2.6vw,32px);line-height:1.2;color:var(--pine);text-wrap:balance;}
-@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr);gap:12px;max-width:620px;} .fl-no{max-width:620px;margin-top:28px;}
-  .fl-ar{justify-self:center;transform:rotate(90deg);} .fl-ter{margin-top:14px;padding-top:36px;}}
-@media (max-width:560px){.fl-no{align-items:flex-start;gap:14px;padding:20px 18px;} .fl-ni,.fl-ni svg{width:40px;height:40px;}
-  .fl-c{padding:18px 16px 16px;} .fl-ter{padding:32px 10px 10px;} .fl-h{font-size:18.5px;} .fl-f,.fl-a{font-size:14px;}}
+@media (max-width:980px){.fl-no{margin-top:28px;}}
+@media (max-width:560px){.fl-no{align-items:flex-start;gap:14px;padding:20px 18px;} .fl-ni,.fl-ni svg{width:40px;height:40px;}}
 .w-me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;}
 .w-round{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -28px rgba(8,80,85,.45);}
 .w-creds{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px;}
