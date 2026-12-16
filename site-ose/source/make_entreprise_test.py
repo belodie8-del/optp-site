@@ -42,7 +42,7 @@ DIAG = ('<div class="dx">' + DX_HEAD +
         dx_row('dx-med', '<span class="dx-cross">%s</span>Chez le médecin' % CROSS,
                [('thermo', 'Vous êtes fatigué', ''), ('stetho', 'Il vous examine', 'ex'), ('rx', 'Le bon traitement', '')]) +
         dx_row('dx-no', 'Dans votre entreprise', [SYMPT, ('search', 'On n’examine pas', 'no'), ('dice', 'Une solution au hasard<span class="dx-s">Résultat à très court terme</span>', 'off')]) +
-        dx_row('dx-ok', 'Avec l’audit managérial', [SYMPT, ('search', 'L’audit managérial', 'on'), ('rx', 'Le plan d’action', '')]) +
+        dx_row('dx-ok', 'Avec l’audit managérial', [SYMPT, ('search', 'L’audit managérial', 'on'), ('rx', 'Un plan d’action adapté', '')]) +
         '</div>')
 
 WP = open('/home/user/optp-site/deploy-winter-pack/index.html', encoding='utf-8').read()
@@ -298,7 +298,7 @@ main = '''<main id="top">
 <section class="room" id="audit"><div class="wrap aud-e">
   <div class="ctr"><span class="nv">Nouveau</span><span class="hand">L’audit managérial</span><h2 class="h2">On ne soigne pas sans diagnostic.</h2><p class="sub">Aucun médecin ne vous prescrit un traitement sans vous avoir examiné : il pose d’abord un diagnostic. <b>Pour vos managers, c’est pareil.</b> Avant de les former, il faut savoir ce qui ne fonctionne pas.</p></div>
   ''' + DIAG + '''
-  <p class="par-p">Sans diagnostic, une formation traite les symptômes. <em>Avec, elle traite la cause.</em></p>
+  <p class="par-p">Sans diagnostic, une solution traite les symptômes. <em>Avec, elle traite la cause.</em></p>
   ''' + problem_block() + '''
 </div></section>
 <section class="room mint w-band" id="audit-etapes"><div class="wrap">''' + audit_block() + '''</div></section>
