@@ -41,7 +41,7 @@ DX_HEAD = ('<div class="dx-h" aria-hidden="true"><span></span><div class="dx-hq"
 DIAG = ('<div class="dx">' + DX_HEAD +
         dx_row('dx-med', '<span class="dx-cross">%s</span>Chez le médecin' % CROSS,
                [('thermo', 'Vous êtes fatigué', ''), ('stetho', 'Il vous examine', 'ex'), ('rx', 'Le bon traitement', '')]) +
-        dx_row('dx-no', 'Dans votre entreprise', [SYMPT, ('search', 'On n’examine pas', 'no'), ('dice', 'Une formation au hasard', 'off')]) +
+        dx_row('dx-no', 'Dans votre entreprise', [SYMPT, ('search', 'On n’examine pas', 'no'), ('dice', 'Une solution au hasard<span class="dx-s">Résultat à très court terme</span>', 'off')]) +
         dx_row('dx-ok', 'Avec l’audit managérial', [SYMPT, ('search', 'L’audit managérial', 'on'), ('rx', 'Le plan d’action', '')]) +
         '</div>')
 
@@ -436,11 +436,12 @@ main > .room.w-band{padding-block:clamp(64px,8vw,104px);}
 .dx-t.no .dx-c{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;color:var(--ember-ink);}
 .dx-t.off .dx-o{background:transparent;border:3px dashed rgba(8,80,85,.35);color:var(--muted);box-shadow:none;}
 .dx-t.off .dx-c{color:var(--muted);}
-/* Élodie: « On n'examine pas = Une formation au hasard » in red */
+/* Élodie: « On n’examine pas = Une solution au hasard » in red, with « Résultat à très court terme » */
 .dx-no .dx-t.no .dx-o{background:#FDECEA;border-color:#D2342A;color:rgba(210,52,42,.5);} .dx-no .dx-t.no .dx-o::after{background:#D2342A;}
 .dx-no .dx-t.no .dx-c{color:#D2342A;}
 .dx-no .dx-t.off .dx-o{background:#FDECEA;border-color:#D2342A;color:#D2342A;} .dx-no .dx-t.off .dx-c{color:#D2342A;}
 .dx-no .dx-op:nth-of-type(2){color:#D2342A;}
+.dx-s{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed rgba(210,52,42,.4);font-weight:700;font-size:14.5px;line-height:1.3;}
 .dx-ok{background:var(--mint);}
 .dx-t.on .dx-o{background:var(--pine);color:var(--ember);box-shadow:0 0 0 6px rgba(255,140,66,.35),0 18px 30px -16px rgba(8,80,85,.9);}
 .dx-t.on .dx-c{color:var(--pine);}
